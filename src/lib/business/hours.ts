@@ -96,3 +96,39 @@ export function isBusinessOpenNow(
   const { dayOfWeek, minutesSinceMidnight } = zonedParts(now, timezone);
   return computeIsOpen(dayOfWeek, minutesSinceMidnight, hours);
 }
+
+/**
+ * What the shell shows next to the open switch: when the current shift ends,
+ * or when today's next one starts. Pure for the same reason as computeIsOpen.
+ */
+export function shiftInfo(
+  dayOfWeek: number,
+  minutesSinceMidnight: number,
+  hours: BusinessHourRow[],
+): { inShift: boolean; closesAt: string | null; opensAt: string | null } {
+  const yesterday = (dayOfWeek + 6) % 7;
+  const hhmm = (t: string) => t.slice(0, 5);
+
+  for (const row of hours) {
+    const opens = toMinutes(row.opens_at);
+    const closes = toMinutes(row.closes_at);
+    const wraps = closes <= opens;
+    const today = row.day_of_week === dayOfWeek;
+    if (today && (wraps ? minutesSinceMidnight >= opens : minutesSinceMidnight >= opens && minutesSinceMidnight < closes)) {
+      return { inShift: true, closesAt: hhmm(row.closes_at), opensAt: null };
+    }
+    if (row.day_of_week === yesterday && wraps && minutesSinceMidnight < closes) {
+      return { inShift: true, closesAt: hhmm(row.closes_at), opensAt: null };
+    }
+  }
+
+  const later = hours
+    .filter((r) => r.day_of_week === dayOfWeek && toMinutes(r.opens_at) > minutesSinceMidnight)
+    .sort((a, b) => toMinutes(a.opens_at) - toMinutes(b.opens_at))[0];
+  return { inShift: false, closesAt: null, opensAt: later ? hhmm(later.opens_at) : null };
+}
+
+export function shiftInfoNow(timezone: string, hours: BusinessHourRow[], now: Date = new Date()) {
+  const { dayOfWeek, minutesSinceMidnight } = zonedParts(now, timezone);
+  return shiftInfo(dayOfWeek, minutesSinceMidnight, hours);
+}

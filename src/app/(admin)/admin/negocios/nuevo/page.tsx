@@ -16,7 +16,7 @@ export default async function NewBusinessPage() {
         <Link href="/admin" className="text-sm text-brand underline underline-offset-2">
           ← Negocios
         </Link>
-        <h1 className="font-display text-xl font-bold tracking-tight text-ink-900">
+        <h1 className="display text-4xl text-ink-900 sm:text-5xl">
           Nuevo negocio
         </h1>
       </div>

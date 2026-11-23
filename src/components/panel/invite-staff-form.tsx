@@ -16,7 +16,7 @@ export function InviteStaffForm({
   const formRef = useRef<HTMLFormElement>(null);
 
   return (
-    <div className="rounded-card border border-ink-200 bg-white p-4">
+    <div className="rounded-2xl border border-ink-200 bg-surface p-5">
       <h2 className="mb-3 font-semibold text-ink-900">Invitar empleado</h2>
 
       {result?.ok ? (

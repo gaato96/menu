@@ -58,8 +58,8 @@ export default async function OrderHistoryPage({
   const isToday = from === today && to === today;
 
   return (
-    <main className="flex flex-1 flex-col gap-4 p-3 sm:p-4">
-      <h1 className="font-display text-lg font-bold tracking-tight text-ink-900 sm:text-xl">
+    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 sm:px-8 sm:py-9">
+      <h1 className="display text-4xl text-ink-900 sm:text-5xl">
         {isToday ? "Resumen de hoy" : "Historial de pedidos"}
       </h1>
 
@@ -76,7 +76,7 @@ export default async function OrderHistoryPage({
         <SummaryCard label="Cancelados" value={String(summary.cancelledCount)} />
       </div>
 
-      <form className="grid grid-cols-2 gap-3 rounded-card border border-ink-200 bg-white p-3 sm:grid-cols-5 sm:items-end">
+      <form className="grid grid-cols-2 gap-3 rounded-xl border border-ink-200 bg-surface p-4 sm:grid-cols-5 sm:items-end">
         <Field label="Desde">
           <input
             type="date"
@@ -118,7 +118,7 @@ export default async function OrderHistoryPage({
         </Button>
       </form>
 
-      <div className="overflow-hidden rounded-card border border-ink-200 bg-white">
+      <div className="overflow-hidden rounded-card border border-ink-200 bg-surface">
         {orders.length === 0 ? (
           <p className="p-6 text-center text-sm text-ink-500">
             No hay pedidos en ese rango con esos filtros.
@@ -174,7 +174,7 @@ export default async function OrderHistoryPage({
 
 function SummaryCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-card border border-ink-200 bg-white p-3">
+    <div className="rounded-xl border border-ink-200 bg-surface p-4">
       <p className="text-xs text-ink-500">{label}</p>
       <p className="font-mono text-lg font-semibold text-ink-900">{value}</p>
     </div>

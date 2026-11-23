@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
+import { EmptyState, Figure, PageFrame, PageHeader, SectionTitle } from "@/components/ui/page-header";
 import { requireModule, requireStaff } from "@/lib/auth/context";
 import { businessRangeUtc, businessTodayDateStr } from "@/lib/business/date-range";
 import { formatMoney } from "@/lib/money";
@@ -90,156 +91,150 @@ export default async function CashReportsPage({
 
   const netDifference = sessions.reduce((total, s) => total + (s.difference_cents ?? 0), 0);
 
+  const methodColors: Record<string, string> = {
+    cash: "bg-ember",
+    transfer: "bg-[#1f4a38]",
+    mercadopago: "bg-status-confirmed",
+    card: "bg-ink-700",
+    other: "bg-ink-300",
+  };
+
   return (
-    <main className="flex flex-1 flex-col gap-4 p-3 sm:p-4">
-      <Link
-        href="/panel/caja"
-        className="flex items-center gap-1 text-sm text-ink-500 hover:text-ink-900"
-      >
-        <ArrowLeft className="size-4" aria-hidden />
+    <PageFrame>
+      <Link href="/panel/caja" className="eyebrow inline-flex items-center gap-1 hover:text-ink-900">
+        <ArrowLeft className="size-3.5" aria-hidden />
         Volver a la caja
       </Link>
+      <PageHeader
+        className="mt-3"
+        title="Turnos y arqueos"
+        description="Lo cobrado, por medio de pago, y cómo cerró cada caja."
+        actions={
+          <form className="flex flex-wrap items-end gap-2">
+            <div className="w-40">
+              <Field label="Desde">
+                <Input type="date" name="from" defaultValue={from} />
+              </Field>
+            </div>
+            <div className="w-40">
+              <Field label="Hasta">
+                <Input type="date" name="to" defaultValue={to} />
+              </Field>
+            </div>
+            <Button type="submit" variant="outline">
+              Ver
+            </Button>
+          </form>
+        }
+      />
 
-      <h1 className="font-display text-lg font-bold tracking-tight text-ink-900 sm:text-xl">
-        Reportes de caja
-      </h1>
-
-      <form className="flex flex-wrap items-end gap-3 rounded-card border border-ink-200 bg-white p-4">
-        <div className="w-40">
-          <Field label="Desde">
-            <Input type="date" name="from" defaultValue={from} />
-          </Field>
-        </div>
-        <div className="w-40">
-          <Field label="Hasta">
-            <Input type="date" name="to" defaultValue={to} />
-          </Field>
-        </div>
-        <Button type="submit" variant="outline" size="sm">
-          Ver
-        </Button>
-      </form>
-
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Pedidos cobrados" value={String(payments.length)} />
-        <Stat label="Bruto" value={formatMoney(gross, { currency })} />
-        <Stat label="Descuentos" value={formatMoney(discounts, { currency })} />
-        <Stat label="Propinas" value={formatMoney(tips, { currency })} />
-      </div>
-
-      <div className="rounded-card border border-ink-200 bg-white p-4">
-        <p className="text-xs text-ink-500">Total cobrado</p>
-        <p className="mt-0.5 font-mono text-2xl font-semibold text-ink-900">
-          {formatMoney(collected, { currency })}
-        </p>
-        <p className="mt-1 text-xs text-ink-500">
-          Bruto menos descuentos, más propinas. Las propinas no son facturación del local.
-        </p>
-      </div>
-
-      <section className="rounded-card border border-ink-200 bg-white p-4">
-        <h2 className="font-semibold text-ink-900">Por medio de pago</h2>
-        {byMethod.length === 0 ? (
-          <Empty />
-        ) : (
-          <ul className="mt-3 divide-y divide-ink-100">
-            {byMethod.map((row) => (
-              <li key={row.method} className="flex items-baseline justify-between gap-3 py-2">
-                <span className="text-sm text-ink-700">
-                  {METHOD_LABELS[row.method]}{" "}
-                  <span className="text-ink-500">
-                    · {row.count} {row.count === 1 ? "pedido" : "pedidos"}
-                  </span>
-                </span>
-                <span className="font-mono text-sm text-ink-900">
-                  {formatMoney(row.cents, { currency })}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="rounded-card border border-ink-200 bg-white p-4">
-        <h2 className="font-semibold text-ink-900">Movimientos de caja</h2>
-        {byMovement.length === 0 ? (
-          <Empty />
-        ) : (
-          <ul className="mt-3 divide-y divide-ink-100">
-            {byMovement.map((row) => (
-              <li key={row.kind} className="flex items-baseline justify-between gap-3 py-2">
-                <span className="text-sm text-ink-700">
-                  {MOVEMENT_LABELS[row.kind]} <span className="text-ink-500">· {row.count}</span>
-                </span>
-                <span className="font-mono text-sm text-ink-900">
-                  {row.kind === "income" ? "+" : "−"}
-                  {formatMoney(row.cents, { currency })}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section className="rounded-card border border-ink-200 bg-white p-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-semibold text-ink-900">Cierres</h2>
-          {sessions.length > 0 && (
-            <p className="text-sm text-ink-600">
-              Diferencia acumulada:{" "}
-              <span className={netDifference < 0 ? "text-danger" : "text-ink-900"}>
-                {formatMoney(netDifference, { currency })}
-              </span>
-            </p>
+      <section className="mt-8 grid gap-8 border-y border-ink-200 py-6 lg:grid-cols-[1.4fr_1fr]">
+        <div>
+          <Figure
+            size="xl"
+            label="Total cobrado"
+            value={formatMoney(collected, { currency })}
+            hint="Bruto menos descuentos, más propinas. Las propinas no son facturación del local."
+          />
+          {collected > 0 && (
+            <div className="mt-5">
+              <div className="flex h-3 overflow-hidden rounded-full bg-ink-100">
+                {byMethod.map((row) => (
+                  <span
+                    key={row.method}
+                    className={methodColors[row.method]}
+                    style={{ width: `${(row.cents / collected) * 100}%` }}
+                  />
+                ))}
+              </div>
+              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                {byMethod.map((row) => (
+                  <li key={row.method} className="flex items-center gap-1.5 text-sm text-ink-700">
+                    <span className={`size-2.5 rounded-full ${methodColors[row.method]}`} aria-hidden />
+                    {METHOD_LABELS[row.method]}
+                    <span className="num text-ink-900">{formatMoney(row.cents, { currency })}</span>
+                    <span className="num text-xs text-ink-500">({row.count})</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </div>
-
-        {sessions.length === 0 ? (
-          <Empty />
-        ) : (
-          <ul className="mt-3 divide-y divide-ink-100">
-            {sessions.map((session) => (
-              <li key={session.id} className="py-2">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-sm text-ink-700">
-                    {new Date(session.closed_at!).toLocaleString("es-AR", {
-                      timeZone: staff.business.timezone,
-                      dateStyle: "short",
-                      timeStyle: "short",
-                    })}
-                  </span>
-                  <span
-                    className={`font-mono text-sm ${
-                      (session.difference_cents ?? 0) < 0 ? "text-danger" : "text-ink-900"
-                    }`}
-                  >
-                    {(session.difference_cents ?? 0) === 0
-                      ? "sin diferencia"
-                      : formatMoney(session.difference_cents ?? 0, { currency })}
-                  </span>
-                </div>
-                <p className="mt-0.5 text-xs text-ink-500">
-                  Contado {formatMoney(session.counted_cents ?? 0, { currency })} · esperado{" "}
-                  {formatMoney(session.expected_cents ?? 0, { currency })}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-5">
+          <Figure label="Pedidos cobrados" value={String(payments.length)} />
+          <Figure label="Bruto" value={formatMoney(gross, { currency })} />
+          <Figure label="Descuentos" value={formatMoney(discounts, { currency })} />
+          <Figure label="Propinas" value={formatMoney(tips, { currency })} />
+        </div>
       </section>
-    </main>
-  );
-}
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-card border border-ink-200 bg-white p-3">
-      <p className="text-xs text-ink-500">{label}</p>
-      <p className="mt-0.5 font-mono text-lg font-semibold text-ink-900">{value}</p>
-    </div>
-  );
-}
+      <div className="mt-8 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+        <section>
+          <SectionTitle
+            aside={
+              sessions.length > 0 ? (
+                <span className={netDifference < 0 ? "text-danger" : "text-success"}>
+                  Diferencia acumulada {formatMoney(netDifference, { currency })}
+                </span>
+              ) : undefined
+            }
+          >
+            Cierres
+          </SectionTitle>
+          {sessions.length === 0 ? (
+            <EmptyState className="mt-4" title="Sin cierres en este rango" description="Probá con otras fechas." />
+          ) : (
+            <ul className="mt-3 divide-y divide-ink-200 border-t border-ink-200">
+              {sessions.map((session) => {
+                const diff = session.difference_cents ?? 0;
+                return (
+                  <li key={session.id} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 py-3">
+                    <span className="num text-sm font-semibold text-ink-900">
+                      {new Date(session.closed_at!).toLocaleString("es-AR", {
+                        timeZone: staff.business.timezone,
+                        dateStyle: "short",
+                        timeStyle: "short",
+                      })}
+                    </span>
+                    <span
+                      className={`num text-sm font-semibold ${
+                        diff < 0 ? "text-danger" : diff > 0 ? "text-success" : "text-ink-500"
+                      }`}
+                    >
+                      {diff === 0 ? "justo" : `${diff > 0 ? "+" : "−"}${formatMoney(Math.abs(diff), { currency })}`}
+                    </span>
+                    <span className="num col-span-2 text-xs text-ink-500">
+                      Contado {formatMoney(session.counted_cents ?? 0, { currency })} · esperado{" "}
+                      {formatMoney(session.expected_cents ?? 0, { currency })}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
 
-function Empty() {
-  return <p className="mt-3 text-sm text-ink-500">Sin datos en este rango.</p>;
+        <section>
+          <SectionTitle>Movimientos</SectionTitle>
+          {byMovement.length === 0 ? (
+            <p className="mt-3 text-sm text-ink-500">Sin movimientos en este rango.</p>
+          ) : (
+            <ul className="mt-3 divide-y divide-ink-200 border-t border-ink-200">
+              {byMovement.map((row) => (
+                <li key={row.kind} className="flex items-baseline justify-between gap-3 py-2.5">
+                  <span className="text-sm text-ink-700">
+                    {MOVEMENT_LABELS[row.kind]} <span className="num text-ink-500">· {row.count}</span>
+                  </span>
+                  <span className="num text-sm text-ink-900">
+                    {row.kind === "income" ? "+" : "−"}
+                    {formatMoney(row.cents, { currency })}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+    </PageFrame>
+  );
 }

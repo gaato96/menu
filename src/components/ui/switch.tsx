@@ -27,7 +27,7 @@ export function Switch({
           "disabled:opacity-50",
         )}
       >
-        <SwitchPrimitive.Thumb className="block size-5 translate-x-0.5 rounded-full bg-white shadow transition-transform data-[state=checked]:translate-x-[18px]" />
+        <SwitchPrimitive.Thumb className="block size-5 translate-x-0.5 rounded-full bg-surface shadow transition-transform data-[state=checked]:translate-x-[18px]" />
       </SwitchPrimitive.Root>
       {label && <span className="text-sm text-ink-700">{label}</span>}
     </label>

@@ -20,7 +20,7 @@ export default async function ImportMenuPage() {
         <Link href="/panel/menu" className="inline-flex items-center gap-1 text-sm text-ink-600 hover:text-ink-900">
           <ArrowLeft className="size-4" aria-hidden /> Menú
         </Link>
-        <h1 className="mt-1 font-display text-lg font-bold tracking-tight text-ink-900 sm:text-xl">
+        <h1 className="mt-1 display text-4xl text-ink-900 sm:text-5xl">
           Importar la carta
         </h1>
         <p className="text-sm text-ink-600">

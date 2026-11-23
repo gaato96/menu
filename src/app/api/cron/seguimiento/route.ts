@@ -25,6 +25,14 @@ export async function GET(request: Request) {
   }
 
   const admin = createAdminClient();
+
+  // Products paused from the board ("se terminó") go back on sale every
+  // morning. Runs before the trial check so a failure there never skips it.
+  await admin
+    .from("products")
+    .update({ is_available: true, restore_at: null })
+    .lte("restore_at", new Date().toISOString());
+
   const { data, error } = await admin
     .from("subscriptions")
     .select("business_id, status, trial_ends_at, trial_reminder_sent_at, trial_ended_notified_at")

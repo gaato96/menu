@@ -69,7 +69,7 @@ export default async function BusinessDetailPage({
           <Link href="/admin" className="text-sm text-brand underline underline-offset-2">
             ← Negocios
           </Link>
-          <h1 className="font-display text-xl font-bold tracking-tight text-ink-900">
+          <h1 className="display text-4xl text-ink-900 sm:text-5xl">
             {business.name}
           </h1>
           <Link
@@ -94,7 +94,7 @@ export default async function BusinessDetailPage({
         </div>
       </div>
 
-      <section className="rounded-card border border-ink-200 bg-white p-4">
+      <section className="rounded-2xl border border-ink-200 bg-surface p-5">
         <h2 className="mb-3 font-semibold text-ink-900">Datos del negocio</h2>
         <ActionForm action={updateBusiness.bind(null, business.id)} className="space-y-3">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -115,7 +115,7 @@ export default async function BusinessDetailPage({
         </ActionForm>
       </section>
 
-      <section className="rounded-card border border-ink-200 bg-white p-4">
+      <section className="rounded-2xl border border-ink-200 bg-surface p-5">
         <h2 className="mb-3 font-semibold text-ink-900">Suscripción</h2>
         <ActionForm action={updateSubscription.bind(null, business.id)} className="space-y-3">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -166,7 +166,7 @@ export default async function BusinessDetailPage({
         </ActionForm>
       </section>
 
-      <section className="rounded-card border border-ink-200 bg-white p-4">
+      <section className="rounded-2xl border border-ink-200 bg-surface p-5">
         <h2 className="mb-3 font-semibold text-ink-900">Módulos premium</h2>
         <ul className="divide-y divide-ink-100">
           {MODULE_KEYS.map((key) => (
@@ -181,7 +181,7 @@ export default async function BusinessDetailPage({
         </ul>
       </section>
 
-      <section className="rounded-card border border-ink-200 bg-white p-4">
+      <section className="rounded-2xl border border-ink-200 bg-surface p-5">
         <h2 className="mb-3 font-semibold text-ink-900">Usuarios</h2>
         {staff.length === 0 ? (
           <p className="text-sm text-ink-500">Sin usuarios todavía.</p>
@@ -200,7 +200,7 @@ export default async function BusinessDetailPage({
         )}
       </section>
 
-      <section className="rounded-card border border-danger bg-white p-4">
+      <section className="rounded-card border border-danger bg-surface p-4">
         <h2 className="mb-2 font-semibold text-danger">Zona de riesgo</h2>
         <p className="mb-3 text-xs text-ink-500">
           Borra el negocio y todo su menú, pedidos y usuarios. No hay vuelta atrás.

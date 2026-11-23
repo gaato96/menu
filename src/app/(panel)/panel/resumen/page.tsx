@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 
+import { Figure, PageFrame, PageHeader, SectionTitle } from "@/components/ui/page-header";
+import { TicketEdge } from "@/components/ui/ticket-edge";
 import { requireStaff } from "@/lib/auth/context";
 import { canConfigure } from "@/lib/auth/roles";
 import { businessRangeUtc, businessTodayDateStr } from "@/lib/business/date-range";
@@ -8,6 +10,7 @@ import {
   summarizeWeek,
   summaryHeadlines,
   WEEKDAY_NAMES,
+  weeklyInsights,
   type SummaryItemRow,
   type SummaryOrderRow,
 } from "@/lib/orders/weekly-summary";
@@ -87,7 +90,6 @@ export default async function WeeklySummaryPage() {
 
   const money = (cents: number) => formatMoney(cents, { currency: staff.business.currency });
   const headlines = summaryHeadlines(summary, money);
-  const maxHour = Math.max(1, ...summary.byHour);
   const activeHours = summary.byHour
     .map((count, hour) => ({ hour, count }))
     .filter((h, i, all) => {
@@ -96,88 +98,158 @@ export default async function WeeklySummaryPage() {
       return first >= 0 && i >= first && i <= last;
     });
 
+  const insights = weeklyInsights(summary);
+  const maxCell = Math.max(1, ...summary.byWeekdayHour.flat());
+  // Columns of the heatmap: the hours that had at least one order, padded to
+  // a contiguous range so the gaps read as gaps.
+  const hourCols = activeHours.map((h) => h.hour);
+  const weekdayOrder = [1, 2, 3, 4, 5, 6, 0];
+  const fulfillmentTotal =
+    summary.byFulfillment.delivery + summary.byFulfillment.pickup + summary.byFulfillment.dine_in;
+
   const change = (value: number | null) =>
     value === null ? (
-      <span className="text-ink-400">sin semana anterior</span>
+      <span className="text-ink-500">sin semana anterior para comparar</span>
     ) : (
-      <span className={value < 0 ? "text-danger" : "text-success"}>
+      <span className={value < 0 ? "font-semibold text-danger" : "font-semibold text-success"}>
         {value > 0 ? "+" : ""}
-        {value}% vs. semana anterior
+        {value}% contra la semana anterior
       </span>
     );
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-4 p-3 sm:p-4">
-      <div>
-        <h1 className="font-display text-lg font-bold tracking-tight text-ink-900 sm:text-xl">Resumen semanal</h1>
-        <p className="text-sm text-ink-500">
-          Del {shortDate(from)} al {shortDate(today)}, comparado con los 7 días anteriores.
-        </p>
-      </div>
+    <PageFrame>
+      <PageHeader
+        eyebrow={`Del ${shortDate(from)} al ${shortDate(today)}`}
+        title="Cómo te fue la semana"
+        description="Los últimos 7 días, comparados con los 7 anteriores."
+      />
 
-      <section className="rounded-card border border-ink-200 bg-white p-4">
-        <ul className="space-y-1 text-ink-900">
-          {headlines.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
+      <section className="mt-8 grid gap-8 border-y border-ink-200 py-8 lg:grid-cols-[1.5fr_1fr]">
+        <div>
+          <p className="eyebrow">Vendiste</p>
+          <p className="num mt-2 text-6xl leading-none font-semibold text-ink-900 sm:text-7xl">
+            {money(summary.current.revenueCents)}
+          </p>
+          <p className="mt-3 text-sm">{change(summary.revenueChangePct)}</p>
+          <ul className="mt-5 space-y-1 text-[15px] text-ink-700">
+            {headlines.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-1 lg:gap-y-5 lg:border-l lg:border-ink-200 lg:pl-8">
+          <Figure label="Pedidos" value={String(summary.current.orders)} hint={change(summary.ordersChangePct)} />
+          <Figure
+            label="Ticket promedio"
+            value={money(summary.current.avgTicketCents)}
+            hint={`antes ${money(summary.previous.avgTicketCents)}`}
+          />
+          <Figure
+            label="Clientes que volvieron"
+            value={String(summary.repeatCustomers)}
+            hint={`${summary.newCustomers} nuevos`}
+          />
+          <Figure label="Cancelados" value={String(summary.current.cancelled)} hint={`antes ${summary.previous.cancelled}`} />
+        </div>
       </section>
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {[
-          { label: "Ventas", value: money(summary.current.revenueCents), extra: change(summary.revenueChangePct) },
-          { label: "Pedidos", value: String(summary.current.orders), extra: change(summary.ordersChangePct) },
-          {
-            label: "Ticket promedio",
-            value: money(summary.current.avgTicketCents),
-            extra: <span className="text-ink-400">antes {money(summary.previous.avgTicketCents)}</span>,
-          },
-          {
-            label: "Cancelados",
-            value: String(summary.current.cancelled),
-            extra: <span className="text-ink-400">antes {summary.previous.cancelled}</span>,
-          },
-        ].map((tile) => (
-          <div key={tile.label} className="rounded-card border border-ink-200 bg-white p-3">
-            <p className="text-xs text-ink-500">{tile.label}</p>
-            <p className="mt-1 font-mono text-xl font-semibold text-ink-900">{tile.value}</p>
-            <p className="mt-1 text-xs">{tile.extra}</p>
-          </div>
-        ))}
-      </section>
-
-      <div className="grid gap-3 lg:grid-cols-2">
-        <section className="rounded-card border border-ink-200 bg-white p-4">
-          <h2 className="mb-3 font-semibold text-ink-900">Pedidos por hora</h2>
-          {activeHours.length === 0 ? (
-            <p className="text-sm text-ink-500">Sin pedidos esta semana.</p>
-          ) : (
-            <ul className="space-y-1">
-              {activeHours.map(({ hour, count }) => (
-                <li key={hour} className="flex items-center gap-2 text-xs">
-                  <span className="w-10 shrink-0 font-mono text-ink-500">{String(hour).padStart(2, "0")} h</span>
-                  <span className="h-4 rounded-sm bg-brand" style={{ width: `${(count / maxHour) * 100}%`, minWidth: count ? 4 : 0 }} />
-                  <span className="font-mono text-ink-700">{count}</span>
+      {insights.length > 0 && (
+        <section className="mt-8 [--notch:var(--color-ink-50)]">
+          <div className="ticket rounded-t-[14px] py-5 shadow-ticket">
+            <p className="eyebrow">Para tener en cuenta</p>
+            <div className="perf my-3" />
+            <ul className="space-y-3">
+              {insights.map((text) => (
+                <li key={text} className="max-w-[70ch] text-[15px] leading-relaxed text-ink-900">
+                  {text}
                 </li>
               ))}
             </ul>
-          )}
+          </div>
+          <TicketEdge />
         </section>
+      )}
 
-        <section className="rounded-card border border-ink-200 bg-white p-4">
-          <h2 className="mb-3 font-semibold text-ink-900">Lo más pedido</h2>
+      <section className="mt-10">
+        <SectionTitle
+          aside={
+            summary.peakHour !== null
+              ? `pico ${String(summary.peakHour).padStart(2, "0")} h`
+              : undefined
+          }
+        >
+          Pedidos por hora
+        </SectionTitle>
+        {hourCols.length === 0 ? (
+          <p className="mt-3 text-sm text-ink-500">Sin pedidos esta semana.</p>
+        ) : (
+          <div className="mt-4 overflow-x-auto">
+            <table className="border-separate border-spacing-1">
+              <thead>
+                <tr>
+                  <th />
+                  {hourCols.map((h) => (
+                    <th key={h} className="num w-9 text-center text-[11px] font-medium text-ink-500">
+                      {String(h).padStart(2, "0")}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {weekdayOrder.map((day) => (
+                  <tr key={day}>
+                    <th className="pr-2 text-left text-xs font-medium text-ink-500 capitalize">
+                      {WEEKDAY_NAMES[day].slice(0, 3)}
+                    </th>
+                    {hourCols.map((h) => {
+                      const count = summary.byWeekdayHour[day][h];
+                      const intensity = count / maxCell;
+                      return (
+                        <td
+                          key={h}
+                          title={`${WEEKDAY_NAMES[day]} ${h} h: ${count} pedido${count === 1 ? "" : "s"}`}
+                          className="num h-8 w-9 rounded-md text-center text-[11px] font-semibold"
+                          style={{
+                            backgroundColor:
+                              count === 0
+                                ? "var(--color-ink-100)"
+                                : `color-mix(in srgb, var(--color-ember-ink) ${Math.round(18 + intensity * 82)}%, var(--color-ink-50))`,
+                            color: intensity > 0.55 ? "#fff" : "var(--color-ink-700)",
+                          }}
+                        >
+                          {count || ""}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <div className="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <section>
+          <SectionTitle>Lo más pedido</SectionTitle>
           {summary.topProducts.length === 0 ? (
-            <p className="text-sm text-ink-500">Sin pedidos esta semana.</p>
+            <p className="mt-3 text-sm text-ink-500">Sin pedidos esta semana.</p>
           ) : (
-            <ol className="space-y-2">
+            <ol className="mt-3 divide-y divide-ink-200 border-t border-ink-200">
               {summary.topProducts.map((p, i) => (
-                <li key={p.name} className="flex items-baseline justify-between gap-2 text-sm">
-                  <span className="text-ink-900">
-                    <span className="mr-2 font-mono text-ink-400">{i + 1}</span>
-                    {p.name}
-                  </span>
-                  <span className="shrink-0 font-mono text-ink-700">
-                    {p.quantity} · {money(p.revenueCents)}
+                <li key={p.name} className="grid grid-cols-[2rem_1fr_auto] items-center gap-3 py-3">
+                  <span className="display text-2xl text-ink-300">{i + 1}</span>
+                  <div className="min-w-0">
+                    <p className="truncate font-medium text-ink-900">{p.name}</p>
+                    <span
+                      className="mt-1.5 block h-1.5 rounded-full bg-ember-ink/70"
+                      style={{ width: `${(p.quantity / summary.topProducts[0].quantity) * 100}%` }}
+                    />
+                  </div>
+                  <span className="num text-right text-sm text-ink-700">
+                    <span className="font-semibold text-ink-900">{p.quantity}</span> u.
+                    <span className="block text-xs text-ink-500">{money(p.revenueCents)}</span>
                   </span>
                 </li>
               ))}
@@ -185,47 +257,46 @@ export default async function WeeklySummaryPage() {
           )}
         </section>
 
-        <section className="rounded-card border border-ink-200 bg-white p-4">
-          <h2 className="mb-3 font-semibold text-ink-900">Cómo pidieron</h2>
-          <dl className="grid grid-cols-3 gap-2 text-center">
-            {[
-              ["Delivery", summary.byFulfillment.delivery],
-              ["Retiro", summary.byFulfillment.pickup],
-              ["Mesa", summary.byFulfillment.dine_in],
-            ].map(([label, value]) => (
-              <div key={label as string} className="rounded-lg bg-ink-50 p-2">
-                <dt className="text-xs text-ink-500">{label}</dt>
-                <dd className="font-mono text-lg font-semibold text-ink-900">{value}</dd>
+        <section>
+          <SectionTitle>Cómo pidieron</SectionTitle>
+          {fulfillmentTotal === 0 ? (
+            <p className="mt-3 text-sm text-ink-500">Sin pedidos esta semana.</p>
+          ) : (
+            <>
+              <div className="mt-4 flex h-4 overflow-hidden rounded-full bg-ink-100">
+                <span className="bg-ember" style={{ width: `${(summary.byFulfillment.delivery / fulfillmentTotal) * 100}%` }} />
+                <span className="bg-[#1f4a38]" style={{ width: `${(summary.byFulfillment.pickup / fulfillmentTotal) * 100}%` }} />
+                <span className="bg-status-confirmed" style={{ width: `${(summary.byFulfillment.dine_in / fulfillmentTotal) * 100}%` }} />
               </div>
-            ))}
-          </dl>
+              <ul className="mt-3 space-y-1.5 text-sm">
+                {[
+                  ["Delivery", summary.byFulfillment.delivery, "bg-ember"],
+                  ["Retiro", summary.byFulfillment.pickup, "bg-[#1f4a38]"],
+                  ["Mesa", summary.byFulfillment.dine_in, "bg-status-confirmed"],
+                ].map(([label, value, color]) => (
+                  <li key={label as string} className="flex items-center gap-2 text-ink-700">
+                    <span className={`size-2.5 rounded-full ${color}`} aria-hidden />
+                    {label}
+                    <span className="leader" aria-hidden />
+                    <span className="num text-ink-900">{value}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           {summary.bestWeekday !== null && (
-            <p className="mt-3 text-xs text-ink-500">
-              Día más fuerte: {WEEKDAY_NAMES[summary.bestWeekday]} ({summary.byWeekday[summary.bestWeekday]} pedidos).
+            <p className="mt-4 text-sm text-ink-500">
+              Día más fuerte: <span className="font-semibold text-ink-900">{WEEKDAY_NAMES[summary.bestWeekday]}</span> (
+              {summary.byWeekday[summary.bestWeekday]} pedidos).
             </p>
           )}
-        </section>
-
-        <section className="rounded-card border border-ink-200 bg-white p-4">
-          <h2 className="mb-3 font-semibold text-ink-900">Clientes</h2>
-          <dl className="grid grid-cols-2 gap-2 text-center">
-            <div className="rounded-lg bg-ink-50 p-2">
-              <dt className="text-xs text-ink-500">Volvieron</dt>
-              <dd className="font-mono text-lg font-semibold text-ink-900">{summary.repeatCustomers}</dd>
-            </div>
-            <div className="rounded-lg bg-ink-50 p-2">
-              <dt className="text-xs text-ink-500">Nuevos</dt>
-              <dd className="font-mono text-lg font-semibold text-ink-900">{summary.newCustomers}</dd>
-            </div>
-          </dl>
           {summary.unconfirmed > 0 && (
-            <p className="mt-3 text-xs text-warning">
+            <p className="mt-2 text-sm text-warning">
               {summary.unconfirmed} pedido{summary.unconfirmed === 1 ? "" : "s"} no se confirmaron por WhatsApp.
-              Conviene escribirles desde el tablero.
             </p>
           )}
         </section>
       </div>
-    </main>
+    </PageFrame>
   );
 }

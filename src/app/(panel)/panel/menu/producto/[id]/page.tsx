@@ -55,14 +55,14 @@ export default async function ProductDetailPage({
   const aiRemaining = Math.max(0, AI_IMAGES_MONTHLY_QUOTA - (aiUsed.data ?? 0));
 
   return (
-    <main className="flex flex-1 flex-col gap-4 p-3 sm:p-4">
+    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 sm:px-8 sm:py-9">
       <Link href="/panel/menu" className="flex items-center gap-1 text-sm text-ink-500 hover:text-ink-900">
         <ArrowLeft className="size-4" aria-hidden />
         Volver al menú
       </Link>
 
-      <div className="rounded-card border border-ink-200 bg-white p-4">
-        <h1 className="mb-3 font-display text-lg font-bold tracking-tight text-ink-900">
+      <div className="rounded-2xl border border-ink-200 bg-surface p-5">
+        <h1 className="mb-3 display text-3xl text-ink-900">
           {product.name}
         </h1>
 
@@ -124,7 +124,7 @@ export default async function ProductDetailPage({
       </div>
 
       {staff.modules.has("inventory") && (
-        <div className="rounded-card border border-ink-200 bg-white p-4">
+        <div className="rounded-2xl border border-ink-200 bg-surface p-5">
           <h2 className="mb-3 font-semibold text-ink-900">Stock</h2>
           <form action={updateProductStock.bind(null, product.id)} className="flex flex-wrap gap-3">
             <Field label="Cantidad" hint="Vacío = sin seguimiento">
@@ -150,9 +150,9 @@ export default async function ProductDetailPage({
         </div>
       )}
 
-      <div className="rounded-card border border-ink-200 bg-white p-4">
+      <div className="rounded-2xl border border-ink-200 bg-surface p-5">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-semibold text-ink-900">Variantes y agregados</h2>
+          <h2 className="display text-2xl text-ink-900">Variantes y agregados</h2>
         </div>
 
         {product.groups.length === 0 && (

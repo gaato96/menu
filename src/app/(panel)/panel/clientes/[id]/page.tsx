@@ -28,14 +28,14 @@ export default async function CustomerDetailPage({
   if (!customer) notFound();
 
   return (
-    <main className="flex flex-1 flex-col gap-4 p-3 sm:p-4">
+    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 sm:px-8 sm:py-9">
       <Link href="/panel/clientes" className="flex items-center gap-1 text-sm text-ink-500 hover:text-ink-900">
         <ArrowLeft className="size-4" aria-hidden />
         Volver a clientes
       </Link>
 
-      <div className="rounded-card border border-ink-200 bg-white p-4">
-        <h1 className="font-display text-lg font-bold tracking-tight text-ink-900">{customer.name}</h1>
+      <div className="rounded-2xl border border-ink-200 bg-surface p-5">
+        <h1 className="display text-3xl text-ink-900">{customer.name}</h1>
         <p className="font-mono text-sm text-ink-500">{customer.phone}</p>
 
         <div className="mt-3 grid grid-cols-2 gap-3">
@@ -52,7 +52,7 @@ export default async function CustomerDetailPage({
         </div>
       </div>
 
-      <div className="rounded-card border border-ink-200 bg-white p-4">
+      <div className="rounded-2xl border border-ink-200 bg-surface p-5">
         <h2 className="mb-3 font-semibold text-ink-900">Historial</h2>
         {orders.length === 0 ? (
           <p className="text-sm text-ink-500">Sin pedidos todavía.</p>

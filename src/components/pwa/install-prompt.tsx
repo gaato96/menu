@@ -100,7 +100,7 @@ export function InstallPrompt({ label, storageKey, className }: InstallPromptPro
     <>
       <div
         className={cn(
-          "flex items-center gap-3 rounded-card border border-ink-200 bg-white px-4 py-3 shadow-sm",
+          "flex items-center gap-3 rounded-card border border-ink-200 bg-surface px-4 py-3 shadow-sm",
           className,
         )}
       >
@@ -132,11 +132,11 @@ export function InstallPrompt({ label, storageKey, className }: InstallPromptPro
           role="dialog"
           aria-modal="true"
           aria-labelledby="ios-install-title"
-          className="fixed inset-0 z-50 flex items-end justify-center bg-ink-950/50 p-4 sm:items-center"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#100e0c]/50 p-4 sm:items-center"
           onClick={() => setShowIosHelp(false)}
         >
           <div
-            className="w-full max-w-sm rounded-card bg-white p-5 shadow-xl"
+            className="w-full max-w-sm rounded-card bg-surface p-5 shadow-xl"
             onClick={(event) => event.stopPropagation()}
           >
             <h2 id="ios-install-title" className="text-base font-semibold text-ink-900">

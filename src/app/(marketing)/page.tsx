@@ -272,7 +272,7 @@ export default async function LandingPage() {
                     <span className="text-xs text-ink-500">Efectivo</span>
                   </div>
                 </div>
-                <TicketEdge fill="var(--color-ink-50)" />
+                <TicketEdge fill="white" />
               </div>
             }
           />

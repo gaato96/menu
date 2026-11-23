@@ -270,7 +270,7 @@ export function WaiterOrder({
           ) : (
             visibleCategories.map((category) => (
               <section key={category.id}>
-                <h2 className="mb-2 font-display text-base font-bold tracking-tight text-ink-900">
+                <h2 className="mb-2 display text-xl text-ink-900">
                   {category.name}
                 </h2>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
@@ -285,7 +285,7 @@ export function WaiterOrder({
                         disabled={!product.is_available || disabled}
                         onClick={() => onProductTap(product)}
                         className={cn(
-                          "relative flex min-h-touch-lg flex-col items-start justify-between rounded-card border border-ink-200 bg-white p-2.5 text-left transition-colors sm:p-3",
+                          "relative flex min-h-touch-lg flex-col items-start justify-between rounded-card border border-ink-200 bg-surface p-2.5 text-left transition-colors sm:p-3",
                           product.is_available && !disabled
                             ? "hover:border-brand hover:bg-brand-soft active:bg-brand-soft"
                             : "opacity-40",
@@ -317,7 +317,7 @@ export function WaiterOrder({
         </div>
 
         {/* Desktop cart: a real column, sticky under the panel header. */}
-        <aside className="sticky top-24 hidden max-h-[calc(100vh-8rem)] flex-col overflow-hidden rounded-card border border-ink-200 bg-white lg:flex">
+        <aside className="sticky top-24 hidden max-h-[calc(100vh-8rem)] flex-col overflow-hidden rounded-card border border-ink-200 bg-surface lg:flex">
           <div className="flex items-center justify-between gap-2 border-b border-ink-100 px-3 py-2">
             <h2 className="text-sm font-semibold text-ink-900">Comanda</h2>
             <span className="text-xs text-ink-500">{tableLabel}</span>
@@ -341,7 +341,7 @@ export function WaiterOrder({
           mozo asks for it — the old version kept a scrolling line list open
           permanently and ate a third of the screen while they were still
           choosing. */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-ink-200 bg-white shadow-ticket lg:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-ink-200 bg-surface shadow-ticket lg:hidden">
         {cartOpen && lines.length > 0 && (
           <div className="max-h-[45vh] overflow-y-auto border-b border-ink-100 px-3 pb-2">
             {cartBody}
@@ -437,10 +437,10 @@ function OptionPicker({
   }
 
   return (
-    <div className="fixed inset-0 z-40 flex items-end justify-center bg-ink-950/40 sm:items-center">
-      <div className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-card bg-white p-4 sm:rounded-card">
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-[#100e0c]/40 sm:items-center">
+      <div className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-t-card bg-surface p-4 sm:rounded-card">
         <div className="mb-3 flex items-start justify-between gap-3">
-          <h2 className="font-display text-lg font-bold tracking-tight text-ink-900">
+          <h2 className="display text-2xl text-ink-900">
             {product.name}
           </h2>
           <button
@@ -472,7 +472,7 @@ function OptionPicker({
                       "flex min-h-touch items-center gap-2 rounded-lg border px-3 text-sm",
                       chosen.includes(option.id)
                         ? "border-brand bg-brand-soft"
-                        : "border-ink-200 bg-white",
+                        : "border-ink-200 bg-surface",
                       !option.is_available && "opacity-40",
                     )}
                   >

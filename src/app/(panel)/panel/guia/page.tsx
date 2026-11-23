@@ -85,7 +85,7 @@ export default async function GuidePage() {
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 p-3 sm:p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <h1 className="font-display text-lg font-bold tracking-tight text-ink-900 sm:text-xl">Guía de uso</h1>
+          <h1 className="display text-4xl text-ink-900 sm:text-5xl">Guía de uso</h1>
           <p className="text-sm text-ink-600">Todo lo que hace falta para el primer pedido y para el día a día.</p>
         </div>
         {isManager && (
@@ -98,8 +98,8 @@ export default async function GuidePage() {
       </div>
 
       {isManager && (
-        <section className="rounded-card border border-ink-200 bg-white p-4">
-          <h2 className="font-semibold text-ink-900">
+        <section className="rounded-2xl border border-ink-200 bg-surface p-5">
+          <h2 className="display text-2xl text-ink-900">
             Puesta en marcha · {doneCount} de {checks.length}
           </h2>
           <ul className="mt-3 space-y-2">
@@ -246,7 +246,7 @@ export default async function GuidePage() {
         )}
       </div>
 
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-ink-200 bg-white p-4">
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-ink-200 bg-surface p-5">
         <p className="text-sm text-ink-700">¿Algo no anda o no sabés cómo se hace? Escribinos.</p>
         <a
           href={SUPPORT_WHATSAPP}
@@ -264,7 +264,7 @@ export default async function GuidePage() {
 
 function GuideItem({ title, open, children }: { title: string; open?: boolean; children: React.ReactNode }) {
   return (
-    <details open={open} className="group rounded-card border border-ink-200 bg-white p-4">
+    <details open={open} className="group rounded-2xl border border-ink-200 bg-surface p-5">
       <summary className="cursor-pointer font-semibold text-ink-900 marker:text-ink-400">{title}</summary>
       <div className="mt-2 text-sm text-ink-700">{children}</div>
     </details>

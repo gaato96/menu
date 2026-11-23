@@ -72,7 +72,23 @@ export function useAudioAlert() {
     timerRef.current = setInterval(playChime, 1400);
   }, [playChime]);
 
+  const snoozeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** "Silenciar 5 min": stops the chime now and keeps it quiet for a while,
+   *  then turns itself back on so a forgotten mute never costs an order. */
+  const snooze = useCallback(
+    (ms: number = 5 * 60_000) => {
+      stopAlert();
+      setMuted(true);
+      if (snoozeRef.current) clearTimeout(snoozeRef.current);
+      snoozeRef.current = setTimeout(() => setMuted(false), ms);
+    },
+    [stopAlert],
+  );
+
   useEffect(() => stopAlert, [stopAlert]);
+  useEffect(() => () => {
+    if (snoozeRef.current) clearTimeout(snoozeRef.current);
+  }, []);
 
   return {
     unlocked,
@@ -82,5 +98,6 @@ export function useAudioAlert() {
     toggleMuted: () => setMuted((m) => !m),
     startAlert,
     stopAlert,
+    snooze,
   };
 }

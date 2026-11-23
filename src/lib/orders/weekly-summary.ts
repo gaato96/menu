@@ -46,6 +46,8 @@ export interface WeeklySummary {
   peakHour: number | null;
   /** Orders per weekday, 0 = domingo. */
   byWeekday: number[];
+  /** Orders per [weekday][hour], local time. The heatmap. */
+  byWeekdayHour: number[][];
   bestWeekday: number | null;
   repeatCustomers: number;
   newCustomers: number;
@@ -109,6 +111,7 @@ export function summarizeWeek(input: {
   const byFulfillment = { delivery: 0, pickup: 0, dine_in: 0 };
   const byHour = Array.from({ length: 24 }, () => 0);
   const byWeekday = Array.from({ length: 7 }, () => 0);
+  const byWeekdayHour = Array.from({ length: 7 }, () => Array.from({ length: 24 }, () => 0));
   const phonesThisWeek = new Set<string>();
   let unconfirmed = 0;
 
@@ -118,7 +121,10 @@ export function summarizeWeek(input: {
     }
     const { hour, weekday } = localParts(order.created_at, input.timeZone);
     byHour[hour] += 1;
-    if (weekday >= 0) byWeekday[weekday] += 1;
+    if (weekday >= 0) {
+      byWeekday[weekday] += 1;
+      byWeekdayHour[weekday][hour] += 1;
+    }
     if (order.customer_phone) phonesThisWeek.add(order.customer_phone.replace(/\D/g, ""));
     if (order.fulfillment_type !== "dine_in" && !order.whatsapp_opened_at) unconfirmed += 1;
   }
@@ -149,6 +155,7 @@ export function summarizeWeek(input: {
     byHour,
     peakHour: argmax(byHour),
     byWeekday,
+    byWeekdayHour,
     bestWeekday: argmax(byWeekday),
     repeatCustomers,
     newCustomers: phonesThisWeek.size - repeatCustomers,
@@ -189,4 +196,52 @@ export function summaryHeadlines(summary: WeeklySummary, formatMoney: (cents: nu
   if (top) lines.push(`Lo más pedido: ${top.name} (${top.quantity}).`);
 
   return lines;
+}
+
+/**
+ * One or two plain-language observations for the owner, from fixed rules (no
+ * AI, nothing guessed). Each one states a fact from the week and what it
+ * points at; none promises a result.
+ */
+export function weeklyInsights(summary: WeeklySummary): string[] {
+  const out: string[] = [];
+  const total = summary.current.orders;
+  if (total < 5) return out;
+
+  // The busiest single hour of the week.
+  let best = { day: -1, hour: -1, count: 0 };
+  summary.byWeekdayHour.forEach((hours, day) =>
+    hours.forEach((count, hour) => {
+      if (count > best.count) best = { day, hour, count };
+    }),
+  );
+  const share = best.count / total;
+  if (best.count >= 3 && share >= 0.1) {
+    out.push(
+      `El ${WEEKDAY_NAMES[best.day]} de ${best.hour} a ${(best.hour + 1) % 24} entró el ${Math.round(share * 100)}% de los pedidos de la semana. Es la hora para tener todo listo antes: la mise en place, el cambio y quién reparte.`,
+    );
+  }
+
+  const confirmable = summary.byFulfillment.delivery + summary.byFulfillment.pickup;
+  if (confirmable >= 5 && summary.unconfirmed / confirmable >= 0.2) {
+    out.push(
+      `${summary.unconfirmed} de ${confirmable} pedidos para llevar no se confirmaron por WhatsApp. En el tablero, la tarjeta tiene el botón "Pedir confirmación" para escribirles en un toque.`,
+    );
+  }
+
+  const all = total + summary.current.cancelled;
+  if (out.length < 2 && all >= 10 && summary.current.cancelled / all >= 0.1) {
+    out.push(
+      `Se cancelaron ${summary.current.cancelled} de ${all} pedidos. El motivo de cada uno queda en Pedidos: vale mirar si se repite.`,
+    );
+  }
+
+  if (out.length < 2 && summary.repeatCustomers > 0 && summary.repeatCustomers + summary.newCustomers > 0) {
+    const pctRepeat = Math.round(
+      (summary.repeatCustomers / (summary.repeatCustomers + summary.newCustomers)) * 100,
+    );
+    out.push(`${pctRepeat}% de los clientes de la semana ya te habían pedido antes.`);
+  }
+
+  return out.slice(0, 2);
 }

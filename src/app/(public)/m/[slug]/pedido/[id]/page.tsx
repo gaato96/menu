@@ -51,7 +51,7 @@ export default async function OrderConfirmationPage({
         </div>
 
         {/* The one place the torn-edge ticket motif appears: this IS a receipt. */}
-        <div className="rounded-t-card bg-white px-5 pt-5 shadow-ticket">
+        <div className="rounded-t-card bg-surface px-5 pt-5 shadow-ticket">
           <div className="flex items-baseline justify-between border-b border-dashed border-ink-200 pb-4">
             <span className="text-xs uppercase tracking-wide text-ink-500">Pedido nº</span>
             <span className="font-mono text-xl font-semibold tracking-wide text-ink-900">

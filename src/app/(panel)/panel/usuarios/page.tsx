@@ -28,12 +28,12 @@ export default async function UsersPage() {
     .order("created_at");
 
   return (
-    <main className="flex flex-1 flex-col gap-4 p-3 sm:p-4">
-      <h1 className="font-display text-lg font-bold tracking-tight text-ink-900 sm:text-xl">Usuarios</h1>
+    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 sm:px-8 sm:py-9">
+      <h1 className="display text-4xl text-ink-900 sm:text-5xl">Usuarios</h1>
 
       <InviteStaffForm action={inviteStaff} />
 
-      <div className="rounded-card border border-ink-200 bg-white">
+      <div className="rounded-card border border-ink-200 bg-surface">
         <ul className="divide-y divide-ink-100">
           {(profiles ?? []).map((profile) => (
             <li key={profile.id} className="flex items-center gap-3 px-4 py-3">

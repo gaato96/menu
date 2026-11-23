@@ -32,9 +32,9 @@ export default async function MenuPage() {
   const categories = await fetchStaffMenu(supabase, staff.business.id);
 
   return (
-    <main className="flex flex-1 flex-col gap-4 p-3 sm:p-4">
+    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 sm:px-8 sm:py-9">
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-lg font-bold tracking-tight text-ink-900 sm:text-xl">Menú</h1>
+        <h1 className="display text-4xl text-ink-900 sm:text-5xl">Menú</h1>
         {canConfigure(staff.role) && (
           <Link href="/panel/menu/importar" className={buttonVariants({ variant: "outline", size: "sm" })}>
             <FileUp className="size-4" aria-hidden />
@@ -43,7 +43,7 @@ export default async function MenuPage() {
         )}
       </div>
 
-      <form action={createCategory} className="flex items-end gap-2 rounded-card border border-ink-200 bg-white p-3">
+      <form action={createCategory} className="flex items-end gap-2 rounded-xl border border-ink-200 bg-surface p-4">
         <div className="flex-1">
           <label className="mb-1 block text-sm font-medium text-ink-900">Nueva categoría</label>
           <Input name="name" placeholder="Ej: Postres" required />
@@ -65,7 +65,7 @@ export default async function MenuPage() {
           <details
             key={category.id}
             open
-            className="overflow-hidden rounded-card border border-ink-200 bg-white"
+            className="overflow-hidden rounded-card border border-ink-200 bg-surface"
           >
             <summary className="flex cursor-pointer list-none items-center gap-2 border-b border-ink-100 bg-ink-50 px-3 py-2">
               <div className="flex shrink-0 flex-col">

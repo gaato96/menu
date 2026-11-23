@@ -3,9 +3,9 @@ export default function KitchenLoading() {
   return (
     <main className="flex flex-1 flex-col gap-3 p-4" aria-busy="true">
       <span className="sr-only">Cargando…</span>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="flex gap-5 overflow-hidden">
         {Array.from({ length: 3 }).map((_, index) => (
-          <div key={index} className="h-40 animate-pulse rounded-card bg-white/10" />
+          <div key={index} className="skeleton h-96 w-[22rem] shrink-0 rounded-2xl" />
         ))}
       </div>
     </main>

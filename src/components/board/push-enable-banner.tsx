@@ -24,10 +24,10 @@ export function PushEnableBanner({ show }: { show: boolean }) {
   if (!show || dismissed || state !== "default") return null;
 
   return (
-    <div className="flex items-center gap-3 rounded-card border border-ink-200 bg-white px-4 py-3 shadow-sm">
-      <Bell className="size-5 shrink-0 text-brand" aria-hidden />
+    <div className="flex items-center gap-3 rounded-xl border border-ink-200 bg-surface px-4 py-2.5">
+      <Bell className="size-5 shrink-0 text-ember" aria-hidden />
       <div className="flex-1">
-        <p className="text-sm font-semibold text-ink-900">Activar notificaciones</p>
+        <p className="text-sm font-semibold text-ink-900">Activá las notificaciones en este dispositivo</p>
         <p className="text-xs text-ink-500">
           Te avisamos de un pedido nuevo aunque tengas la app cerrada o la tablet bloqueada.
         </p>
@@ -43,7 +43,7 @@ export function PushEnableBanner({ show }: { show: boolean }) {
           setState(result.ok ? "granted" : "denied");
           if (result.ok) setDismissed(true);
         }}
-        className="min-h-touch shrink-0 rounded-lg bg-brand px-4 text-sm font-semibold text-brand-fg disabled:opacity-60"
+        className="min-h-touch shrink-0 rounded-[10px] bg-ember px-4 text-sm font-semibold text-[#241b14] disabled:opacity-60"
       >
         {enabling ? "Activando…" : "Activar"}
       </button>

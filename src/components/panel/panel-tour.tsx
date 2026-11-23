@@ -39,13 +39,22 @@ function stepsFor(businessName: string, menuUrl: string): Step[] {
     {
       target: "tab-mas",
       title: "Menú, Configuración y Resumen",
-      body: "En Más cambiás precios y fotos, marcás algo como agotado, cargás horarios y zonas de delivery, y cada lunes mirás el resumen de la semana.",
+      body: "En Negocio (en el celular, en Más) cambiás precios y fotos, marcás algo como agotado, cargás horarios y zonas de delivery, y cada lunes mirás el resumen de la semana.",
     },
     {
       title: "Listo para empezar",
       body: "Antes del primer pedido revisá tu carta y tus horarios. En la Guía de uso tenés la lista de puesta en marcha y cómo poner el link en WhatsApp paso a paso.",
     },
   ];
+}
+
+/** The sidebar and the phone's bottom bar both carry the same targets; only one
+ *  of them is on screen at a time, and a hidden one measures as 0×0. */
+function visibleTarget(target: string | undefined): HTMLElement | null {
+  if (!target) return null;
+  const all = document.querySelectorAll<HTMLElement>(`[data-tour="${target}"]`);
+  for (const el of all) if (el.getClientRects().length > 0) return el;
+  return null;
 }
 
 type Rect = { top: number; left: number; width: number; height: number };
@@ -69,7 +78,7 @@ export function PanelTour({
   const step = steps[index];
 
   const measure = useCallback(() => {
-    const el = step.target ? document.querySelector<HTMLElement>(`[data-tour="${step.target}"]`) : null;
+    const el = visibleTarget(step.target);
     if (!el) return setRect(null);
     const r = el.getBoundingClientRect();
     setRect({ top: r.top, left: r.left, width: r.width, height: r.height });
@@ -81,7 +90,7 @@ export function PanelTour({
     // and the measurement runs after scrollIntoView moved the tab row.
     const frame = requestAnimationFrame(() => {
       if (step.target) {
-        const el = document.querySelector<HTMLElement>(`[data-tour="${step.target}"]`);
+        const el = visibleTarget(step.target);
         // Skip steps whose target is not on screen for this role/module set.
         if (!el) return setIndex((i) => Math.min(i + 1, steps.length - 1));
         // The tab row scrolls sideways on a phone: bring the target into view.
@@ -131,13 +140,13 @@ export function PanelTour({
       <div
         className={
           rect
-            ? "absolute w-[min(340px,calc(100vw-24px))] rounded-card bg-white p-4 shadow-xl"
-            : "absolute top-1/2 left-1/2 w-[min(380px,calc(100vw-24px))] -translate-x-1/2 -translate-y-1/2 rounded-card bg-white p-5 shadow-xl"
+            ? "absolute w-[min(340px,calc(100vw-24px))] rounded-card bg-surface p-4 shadow-xl"
+            : "absolute top-1/2 left-1/2 w-[min(380px,calc(100vw-24px))] -translate-x-1/2 -translate-y-1/2 rounded-card bg-surface p-5 shadow-xl"
         }
         style={rect ? { top: cardTop, left: cardLeft } : undefined}
       >
         <div className="flex items-start justify-between gap-3">
-          <p id="tour-title" className="font-display text-base font-bold text-ink-900">
+          <p id="tour-title" className="display text-xl text-ink-900">
             {step.title}
           </p>
           <button

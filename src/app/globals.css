@@ -90,6 +90,13 @@
      default — closer to a cut card than an app icon. */
   --radius-card: 0.625rem;
 
+  /* Surfaces (Plancha & Papel, 2026-11-23). On Papel `surface` is a warm
+     near-white card; inside `.plancha` it becomes the grill-dark panel. Use
+     these (and the ink scale, which `.plancha` also flips) instead of bg-white
+     so a component works on both sides without a second variant. */
+  --color-surface: #fffdf8;
+  --color-paper: #faf6ee;
+
   /* Touch targets. 44px is the floor; the board uses 56px because the person
      tapping it has one hand free and grease on their fingers. */
   --spacing-touch: 2.75rem;
@@ -100,6 +107,224 @@
   --background: var(--color-ink-50);
   --foreground: var(--color-ink-900);
   color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+   Plancha & Papel (rediseño 2026-11-23)
+
+   PAPEL is the default above: kraft cream, back office, daytime.
+   PLANCHA is live service at night: the same components, re-inked. Instead of
+   a dark variant per component, `.plancha` flips the ink scale itself, so
+   `text-ink-900` still means "the strongest text" and `bg-ink-50` still means
+   "the canvas", just on a grill-dark surface. `.papel` restores the light
+   values, which is how a comanda stays a cream paper ticket on the dark board.
+--------------------------------------------------------------------------- */
+.plancha {
+  --color-ink-950: #faf6ee;
+  --color-ink-900: #f1ebdd;
+  --color-ink-800: #e6dcc8;
+  --color-ink-700: #d6c9b2;
+  --color-ink-600: #c2b49b;
+  --color-ink-500: #a89a88;
+  --color-ink-400: #85776a;
+  --color-ink-300: #625547;
+  --color-ink-200: #3b3128;
+  --color-ink-100: #2a221b;
+  --color-ink-50: #100e0c;
+  --color-surface: #1c1712;
+
+  --color-brand-soft: color-mix(in srgb, var(--color-brand) 30%, #1c1712);
+
+  --color-status-pending: #e3b55a;
+  --color-status-pending-soft: #3a2c12;
+  --color-status-confirmed: #8db9e3;
+  --color-status-confirmed-soft: #17283a;
+  --color-status-kitchen: #f08552;
+  --color-status-kitchen-soft: #3d1c0d;
+  --color-status-transit: #86c9a6;
+  --color-status-transit-soft: #143024;
+  --color-status-done: #a89a88;
+  --color-status-done-soft: #2a221b;
+  --color-status-cancelled: #e8909c;
+  --color-status-cancelled-soft: #3a1a1f;
+  --color-danger: #f08a94;
+  --color-danger-soft: #3a1a1f;
+  --color-warning: #e3b55a;
+  --color-warning-soft: #3a2c12;
+  --color-success: #86c9a6;
+  --color-success-soft: #143024;
+  --color-ember-ink: #f0a04b;
+
+  --background: var(--color-ink-50);
+  --foreground: var(--color-ink-900);
+  color-scheme: dark;
+  background-color: var(--color-ink-50);
+  color: var(--color-ink-900);
+}
+
+.papel {
+  --color-ink-950: #1c1611;
+  --color-ink-900: #241b14;
+  --color-ink-800: #33281e;
+  --color-ink-700: #4a3c2f;
+  --color-ink-600: #5b4d3f;
+  --color-ink-500: #6b5d4f;
+  --color-ink-400: #8f8070;
+  --color-ink-300: #b8a98f;
+  --color-ink-200: #ded2bd;
+  --color-ink-100: #ece3d1;
+  --color-ink-50: #f1ebdd;
+  --color-surface: #fffdf8;
+  --color-brand-soft: color-mix(in srgb, var(--color-brand) 14%, white);
+  --color-status-pending: #93650a;
+  --color-status-pending-soft: #f5e7c4;
+  --color-status-confirmed: #2a5c8a;
+  --color-status-confirmed-soft: #dbe7f0;
+  --color-status-kitchen: #b33607;
+  --color-status-kitchen-soft: #f5dcc9;
+  --color-status-transit: #1f4a38;
+  --color-status-transit-soft: #dfe9e2;
+  --color-status-done: #6b5d4f;
+  --color-status-done-soft: #ece3d1;
+  --color-status-cancelled: #8c2f3c;
+  --color-status-cancelled-soft: #f0dcdf;
+  --color-danger: #a02a3a;
+  --color-danger-soft: #f0dcdf;
+  --color-warning: #93650a;
+  --color-warning-soft: #f5e7c4;
+  --color-success: #1f4a38;
+  --color-success-soft: #dfe9e2;
+  --color-ember-ink: #8a3d0c;
+  color-scheme: light;
+  color: var(--color-ink-900);
+}
+
+/* Display headline: the counter sign. One per section. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+/* Ticket data: prices, codes, quantities, times. Always tabular so a column
+   of totals lines up like a receipt. */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A small spaced mono label, the "printed" caption above a figure. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-500);
+}
+
+/* The comanda: cream paper in both modes. */
+.ticket {
+  --ticket-px: 1.25rem;
+  background-color: var(--color-paper);
+  color: var(--color-ink-900);
+  padding-inline: var(--ticket-px);
+}
+
+/* Perforation between a ticket's header and its items: a dashed rule with a
+   half-circle notch punched on each side. The notch takes the colour of
+   whatever is behind the ticket (--notch), like light through a real hole. */
+.perf {
+  position: relative;
+  height: 0;
+  margin-inline: calc(var(--ticket-px, 1.25rem) * -1);
+  border-top: 2px dashed var(--color-ink-200);
+}
+.perf::before,
+.perf::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--notch, #100e0c);
+}
+.perf::before {
+  left: -8px;
+}
+.perf::after {
+  right: -8px;
+}
+
+/* Dotted leader between a label and its amount on a receipt line. */
+.leader {
+  flex: 1;
+  min-width: 1rem;
+  border-bottom: 1px dotted var(--color-ink-300);
+  transform: translateY(-0.3em);
+}
+
+/* Ember glow behind the one live element that matters most on a Plancha
+   screen. Soft, never neon. */
+.glow-ember {
+  background-image: radial-gradient(
+    ellipse 70% 45% at 50% 0%,
+    color-mix(in srgb, var(--color-ember) 16%, transparent),
+    transparent 75%
+  );
+}
+
+/* The calm perpetual loop on live things (a new order's dot, the live
+   clock). Opacity only — cheap on a tablet left on all night. */
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.animate-breathe {
+  animation: breathe 2s ease-in-out infinite;
+}
+
+/* A late timer pulses once per second, ember. */
+@keyframes late-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ember) 55%, transparent);
+  }
+  60% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-ember) 0%, transparent);
+  }
+}
+.animate-late {
+  animation: late-pulse 1s ease-out infinite;
+}
+
+/* Skeleton shimmer for loading states (never a spinner). */
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-ink-100) 25%,
+    color-mix(in srgb, var(--color-ink-100) 55%, var(--color-ink-200)) 50%,
+    var(--color-ink-100) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+  border-radius: 0.5rem;
 }
 
 html {

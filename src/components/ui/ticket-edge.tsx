@@ -1,19 +1,19 @@
 /**
  * The torn bottom edge of a ticket, as a real SVG shape rather than a CSS
  * mask — deterministic, and safe on iOS where mask-composite support is
- * unreliable. `fill` is the colour of whatever sits BEHIND the card (usually
- * the page background), because the teeth work by matching that colour, the
- * same way a torn receipt shows the counter through the gaps.
+ * unreliable.
  *
- * Sits flush under a card that has square bottom corners; the card's own
- * background should stop exactly where this begins.
+ * The polygon is the row of paper teeth hanging under the card, so `fill` is
+ * the colour of the TICKET (cream paper by default); the gaps between teeth
+ * are transparent and show whatever is behind, like a real torn receipt.
+ * Sits flush under a card with square bottom corners.
  */
 export function TicketEdge({
-  fill,
-  teeth = 12,
+  fill = "var(--color-paper)",
+  teeth = 14,
   className,
 }: {
-  fill: string;
+  fill?: string;
   teeth?: number;
   className?: string;
 }) {
@@ -30,7 +30,7 @@ export function TicketEdge({
       viewBox="0 0 100 10"
       preserveAspectRatio="none"
       className={className}
-      style={{ display: "block", width: "100%", height: "0.625rem" }}
+      style={{ display: "block", width: "100%", height: "0.625rem", marginTop: "-1px" }}
       aria-hidden
     >
       <polygon points={`0,0 ${points} 100,0`} fill={fill} />

@@ -17,7 +17,7 @@ export function MenuHeader({
 }) {
   if (!coverImageUrl) {
     return (
-      <header className="border-b border-ink-100 bg-white px-5 pb-5 pt-6">
+      <header className="border-b border-ink-100 bg-surface px-5 pb-5 pt-6">
         <div className="flex items-start gap-4">
           {logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- tiny per-tenant logo, not worth the Image pipeline's LCP budget
@@ -42,7 +42,7 @@ export function MenuHeader({
   }
 
   return (
-    <header className="border-b border-ink-100 bg-white">
+    <header className="border-b border-ink-100 bg-surface">
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-ink-100 sm:aspect-[21/9]">
         {/* eslint-disable-next-line @next/next/no-img-element -- full-bleed hero, decorative, not the LCP text below it */}
         <img src={coverImageUrl} alt="" className="size-full object-cover" />

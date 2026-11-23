@@ -94,8 +94,8 @@ export function MenuImportFlow({
 
   if (done) {
     return (
-      <div className="rounded-card border border-ink-200 bg-white p-6 text-center">
-        <p className="font-display text-lg font-bold text-ink-900">
+      <div className="rounded-card border border-ink-200 bg-surface p-6 text-center">
+        <p className="display text-2xl text-ink-900">
           Listo: {done.products} producto{done.products === 1 ? "" : "s"} en {done.categories} categoría
           {done.categories === 1 ? "" : "s"}.
         </p>
@@ -116,7 +116,7 @@ export function MenuImportFlow({
     return (
       <div className="space-y-3">
         <label
-          className={`flex cursor-pointer flex-col items-center gap-2 rounded-card border-2 border-dashed border-ink-200 bg-white p-8 text-center ${reading ? "pointer-events-none opacity-70" : "hover:border-ink-400"}`}
+          className={`flex cursor-pointer flex-col items-center gap-2 rounded-card border-2 border-dashed border-ink-200 bg-surface p-8 text-center ${reading ? "pointer-events-none opacity-70" : "hover:border-ink-400"}`}
         >
           {reading ? (
             <>
@@ -152,7 +152,7 @@ export function MenuImportFlow({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-start gap-2 rounded-card border border-ink-200 bg-white p-3 text-sm text-ink-700">
+      <div className="flex items-start gap-2 rounded-xl border border-ink-200 bg-surface p-4 text-sm text-ink-700">
         <Sparkles className="mt-0.5 size-4 shrink-0 text-ink-500" aria-hidden />
         <p>
           Esto es lo que leyó la IA. Corregí lo que haga falta y destildá lo que no quieras cargar. No se cambia ni se
@@ -161,7 +161,7 @@ export function MenuImportFlow({
       </div>
 
       {draft.categories.map((category, categoryIndex) => (
-        <section key={categoryIndex} className="rounded-card border border-ink-200 bg-white p-3">
+        <section key={categoryIndex} className="rounded-xl border border-ink-200 bg-surface p-4">
           <Input
             value={category.name}
             onChange={(event) => renameCategory(categoryIndex, event.target.value)}
@@ -223,7 +223,7 @@ export function MenuImportFlow({
 
       {error && <p className="text-sm font-medium text-red-700">{error}</p>}
 
-      <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-2 rounded-card border border-ink-200 bg-white p-3 shadow-lg">
+      <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ink-200 bg-surface p-4 shadow-lg">
         <p className="text-sm text-ink-700">
           {included} producto{included === 1 ? "" : "s"} para cargar
           {unclear > 0 && <span className="text-amber-700"> · {unclear} sin precio claro</span>}

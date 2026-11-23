@@ -13,6 +13,7 @@ const QUICK_REASONS = [
   "No hay stock",
   "Error al cargar el pedido",
   "No contesta el cliente",
+  "Fuera de la zona de envío",
 ] as const;
 
 /**
@@ -45,7 +46,7 @@ export function CancelOrderDialog({
         onOpenChange(open);
       }}
       title={`Cancelar ${order?.code ?? ""}`}
-      description="Elegí un motivo — queda guardado en el historial del pedido."
+      description="Elegí un motivo. Queda guardado en el historial del pedido."
       footer={
         <Button
           variant="danger"
@@ -66,7 +67,7 @@ export function CancelOrderDialog({
             className={cn(
               "min-h-touch w-full rounded-lg border px-3 text-left text-sm",
               selected === r
-                ? "border-brand bg-brand-soft font-medium text-brand"
+                ? "border-danger bg-danger-soft font-medium text-danger"
                 : "border-ink-200 text-ink-700",
             )}
           >
@@ -80,7 +81,7 @@ export function CancelOrderDialog({
           className={cn(
             "min-h-touch w-full rounded-lg border px-3 text-left text-sm",
             selected === "other"
-              ? "border-brand bg-brand-soft font-medium text-brand"
+              ? "border-danger bg-danger-soft font-medium text-danger"
               : "border-ink-200 text-ink-700",
           )}
         >

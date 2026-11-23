@@ -194,7 +194,7 @@ export function AiImageForm({
       */}
       <div className="mt-3 flex flex-wrap gap-2">
         <label
-          className={`inline-flex min-h-touch cursor-pointer items-center rounded-lg bg-white px-3 text-sm font-medium text-ink-700 ring-1 ring-ink-200 ring-inset ${
+          className={`inline-flex min-h-touch cursor-pointer items-center rounded-lg bg-surface px-3 text-sm font-medium text-ink-700 ring-1 ring-ink-200 ring-inset ${
             blocked || pending ? "pointer-events-none opacity-50" : "hover:bg-ink-100"
           }`}
         >
@@ -212,7 +212,7 @@ export function AiImageForm({
         </label>
 
         <label
-          className={`inline-flex min-h-touch cursor-pointer items-center rounded-lg bg-white px-3 text-sm font-medium text-ink-700 ring-1 ring-ink-200 ring-inset ${
+          className={`inline-flex min-h-touch cursor-pointer items-center rounded-lg bg-surface px-3 text-sm font-medium text-ink-700 ring-1 ring-ink-200 ring-inset ${
             blocked || pending ? "pointer-events-none opacity-50" : "hover:bg-ink-100"
           }`}
         >

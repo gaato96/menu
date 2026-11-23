@@ -2,10 +2,12 @@
 
 import { Volume2, VolumeX } from "lucide-react";
 
+import { cn } from "@/lib/utils";
+
 /**
- * Persistent until the operator taps it — browsers block audio playback
- * without a real user gesture, so a silent tablet needs an obvious, blocking
- * reason why, not a toast that scrolls away.
+ * Browsers block audio until a real tap, so a silent tablet needs an obvious
+ * reason why: a full-width strip that stays until somebody touches it. Once
+ * unlocked it shrinks to a small sound toggle on the board's toolbar.
  */
 export function SoundUnlockBanner({
   unlocked,
@@ -23,10 +25,11 @@ export function SoundUnlockBanner({
       <button
         type="button"
         onClick={onUnlock}
-        className="flex min-h-touch w-full items-center justify-center gap-2 bg-danger px-4 text-sm font-semibold text-white"
+        className="flex min-h-touch w-full items-center gap-3 rounded-xl border border-ember/40 bg-ember/10 px-4 text-left text-sm font-semibold text-ink-900"
       >
-        <VolumeX className="size-4" aria-hidden />
-        El sonido está desactivado — tocá acá para activarlo
+        <VolumeX className="size-5 shrink-0 text-ember" aria-hidden />
+        <span className="flex-1">Tocá para activar el sonido de los pedidos</span>
+        <span className="eyebrow !text-ember">Activar</span>
       </button>
     );
   }
@@ -35,17 +38,14 @@ export function SoundUnlockBanner({
     <button
       type="button"
       onClick={onToggleMuted}
-      className="flex min-h-9 items-center gap-1.5 self-end rounded-lg px-2 text-xs text-ink-500 hover:bg-ink-100"
-    >
-      {muted ? (
-        <>
-          <VolumeX className="size-4" aria-hidden /> Silenciado
-        </>
-      ) : (
-        <>
-          <Volume2 className="size-4" aria-hidden /> Sonido activo
-        </>
+      aria-pressed={muted}
+      aria-label={muted ? "Activar el sonido" : "Silenciar"}
+      className={cn(
+        "flex size-touch items-center justify-center rounded-lg border",
+        muted ? "border-danger/50 text-danger" : "border-ink-200 text-ink-700 hover:bg-ink-100",
       )}
+    >
+      {muted ? <VolumeX className="size-5" aria-hidden /> : <Volume2 className="size-5" aria-hidden />}
     </button>
   );
 }

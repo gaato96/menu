@@ -24,7 +24,7 @@ export function ProductCard({
       onClick={onSelect}
       disabled={!product.is_available}
       className={cn(
-        "flex w-full items-center gap-3 rounded-card border border-ink-100 bg-white p-3 text-left transition-colors",
+        "flex w-full items-center gap-3 rounded-card border border-ink-100 bg-surface p-3 text-left transition-colors",
         product.is_available ? "active:bg-ink-50" : "opacity-60",
       )}
     >

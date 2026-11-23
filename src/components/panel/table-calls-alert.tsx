@@ -90,7 +90,7 @@ export function TableCallsAlert({
           disabled={busyId === call.id}
           onClick={() => void attend(call)}
           className={cn(
-            "flex min-h-touch shrink-0 items-center gap-2 rounded-lg border border-warning bg-white px-3 text-left",
+            "flex min-h-touch shrink-0 items-center gap-2 rounded-lg border border-warning bg-surface px-3 text-left",
             busyId === call.id && "opacity-50",
           )}
         >

@@ -183,8 +183,26 @@ type Subscription = {
   trial_reminder_sent_at: string | null;
   /** "Trial ended, follow up" push already sent. */
   trial_ended_notified_at: string | null;
+  /** One of the first 5 locales: locked price for 12 months. */
+  is_founder: boolean;
+  /** Last day of the locked founder price. */
+  price_locked_until: string | null;
   created_at: string;
   updated_at: string;
+};
+
+/** A monthly payment VivoMenu received from a local (transfer or cash). */
+type SubscriptionPayment = {
+  id: string;
+  business_id: string;
+  /** First day of the month it covers, e.g. "2026-11-01". */
+  period: string;
+  amount_cents: number;
+  method: "transfer" | "cash" | "other";
+  paid_at: string;
+  notes: string | null;
+  created_by: string | null;
+  created_at: string;
 };
 
 type BusinessModule = {
@@ -256,6 +274,9 @@ type Product = {
   /** null = not tracked. Inventory module only; see D.2 migration. */
   stock_quantity: number | null;
   low_stock_threshold: number;
+  /** Paused from the board ("agotar"): the daily cron puts it back on sale at
+   *  or after this time. Null = not on a timer. */
+  restore_at: string | null;
 };
 
 type OptionGroup = {
@@ -592,6 +613,11 @@ export type Database = {
         AiImageGeneration,
         Insertable<AiImageGeneration, "business_id" | "prompt_variant" | "cost_usd_millis">,
         Partial<AiImageGeneration>
+      >;
+      subscription_payments: TableShape<
+        SubscriptionPayment,
+        Insertable<SubscriptionPayment, "business_id" | "period" | "amount_cents" | "method">,
+        Partial<SubscriptionPayment>
       >;
       admin_push_subscriptions: TableShape<
         AdminPushSubscription,

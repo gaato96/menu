@@ -40,7 +40,7 @@ export default async function SalonPage({
     // right now is occupied, full stop. See orders_open_table_idx.
     supabase
       .from("orders")
-      .select("table_id")
+      .select("table_id, created_at, total_cents")
       .eq("business_id", staff.business.id)
       .not("table_id", "is", null)
       .in("status", ACTIVE_STATUSES),
@@ -48,6 +48,20 @@ export default async function SalonPage({
   ]);
 
   const callingTableIds = new Set(pendingCalls.map((call) => call.tableId));
+  // "La cuenta" outranks "el mozo": it is the one that frees the table.
+  const callKind = new Map<string, "bill" | "waiter">();
+  for (const call of pendingCalls) {
+    if (callKind.get(call.tableId) !== "bill") callKind.set(call.tableId, call.kind);
+  }
+  const openByTable = new Map<string, { since: string; totalCents: number }>();
+  for (const o of openOrdersResult.data ?? []) {
+    if (!o.table_id) continue;
+    const cur = openByTable.get(o.table_id);
+    openByTable.set(o.table_id, {
+      since: cur && cur.since < o.created_at ? cur.since : o.created_at,
+      totalCents: (cur?.totalCents ?? 0) + o.total_cents,
+    });
+  }
 
   const occupiedTableIds = new Set((openOrdersResult.data ?? []).map((o) => o.table_id));
   const tables = tablesResult.data ?? [];
@@ -57,29 +71,32 @@ export default async function SalonPage({
   const canEdit = canConfigure(staff.role);
 
   return (
-    <main className="flex flex-1 flex-col gap-4 p-3 sm:p-4">
-      <div className="flex items-center justify-between gap-2">
+    <main className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-5 px-3 py-5 sm:px-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="font-display text-lg font-bold tracking-tight text-ink-900 sm:text-xl">
-            Salón
-          </h1>
-          <p className="truncate text-sm text-ink-500">
-            Mesas del local y su estado en este momento.
+          <h1 className="display text-5xl text-ink-900">Salón</h1>
+          <p className="num mt-1 text-sm text-ink-500">
+            {occupiedTableIds.size} ocupada{occupiedTableIds.size === 1 ? "" : "s"} ·{" "}
+            {tables.filter((t) => t.is_active).length - occupiedTableIds.size} libre
+            {tables.filter((t) => t.is_active).length - occupiedTableIds.size === 1 ? "" : "s"}
+            {pendingCalls.length > 0 && (
+              <span className="text-ember-ink"> · {pendingCalls.length} llamando</span>
+            )}
           </p>
         </div>
         {tables.length > 0 && canEdit && (
           <Link
             href="/panel/salon/qr"
-            className="flex min-h-touch shrink-0 items-center gap-1.5 rounded-lg border border-ink-200 px-3 text-sm font-medium text-ink-700 hover:bg-ink-50"
+            className="flex min-h-touch shrink-0 items-center gap-1.5 rounded-lg border border-ink-200 px-3 text-sm font-semibold text-ink-700 hover:bg-ink-100"
           >
             <QrCode className="size-4" aria-hidden />
-            <span className="hidden sm:inline">Hoja de QR</span>
+            QR de las mesas
           </Link>
         )}
       </div>
 
       {enviado && (
-        <p className="flex items-center gap-2 rounded-card border border-success bg-success-soft px-3 py-2 text-sm font-medium text-success">
+        <p className="flex items-center gap-2 rounded-xl border border-success/40 bg-success-soft px-3 py-2.5 text-sm font-medium text-success">
           <CheckCircle2 className="size-4 shrink-0" aria-hidden />
           Comanda <span className="font-mono">{enviado}</span> enviada a cocina.
         </p>
@@ -90,8 +107,8 @@ export default async function SalonPage({
           below it. Under lg they stack, and the admin half collapses into a
           <details> — on a phone during service the only thing that matters is
           the room, and everything after it was pure scrolling. */}
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-        <div className="rounded-card border border-ink-200 bg-white p-3 sm:p-4">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+        <div>
           <FloorPlan
             tables={tables.map((table) => ({
               id: table.id,
@@ -107,6 +124,9 @@ export default async function SalonPage({
               isActive: table.is_active,
               isOccupied: occupiedTableIds.has(table.id),
               isCalling: callingTableIds.has(table.id),
+              callKind: callKind.get(table.id) ?? null,
+              openSince: openByTable.get(table.id)?.since ?? null,
+              totalCents: openByTable.get(table.id)?.totalCents,
             }))}
             move={moveTable}
             canArrange={canEdit}
@@ -119,9 +139,9 @@ export default async function SalonPage({
           // fold away to a single row — and it has to do that without JS,
           // without a media query, and without an open/closed state that
           // renders differently on the server than in the browser.
-          <details open className="group rounded-card border border-ink-200 bg-white">
-            <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-2 px-3 text-sm font-semibold text-ink-900">
-              Administrar mesas
+          <details open className="group rounded-2xl border border-ink-200 bg-surface">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-2 px-4 [&::-webkit-details-marker]:hidden">
+              <span className="display text-xl text-ink-900">Administrar mesas</span>
               <span className="text-xs font-normal text-ink-500">
                 {tables.length} cargada{tables.length === 1 ? "" : "s"} · {" "}
                 <span className="group-open:hidden">mostrar</span>
@@ -129,7 +149,7 @@ export default async function SalonPage({
               </span>
             </summary>
 
-            <div className="flex flex-col gap-3 border-t border-ink-100 p-3">
+            <div className="flex flex-col gap-3 border-t border-ink-200 p-4">
               <form action={createTable} className="flex flex-wrap items-end gap-2">
                 <div className="w-20">
                   <label className="mb-1 block text-xs font-medium text-ink-700">Mesa</label>
@@ -151,7 +171,7 @@ export default async function SalonPage({
                   Todavía no cargaste ninguna mesa.
                 </p>
               ) : (
-                <ul className="divide-y divide-ink-100 overflow-hidden rounded-card border border-ink-200">
+                <ul className="divide-y divide-ink-200 overflow-hidden rounded-xl border border-ink-200">
                   {tables.map((table) => {
                     const occupied = occupiedTableIds.has(table.id);
                     return (

@@ -18,5 +18,5 @@ export async function generateMetadata({
 }
 
 export default function PublicMenuLayout({ children }: { children: React.ReactNode }) {
-  return <div className="flex min-h-full flex-1 flex-col bg-white">{children}</div>;
+  return <div className="flex min-h-full flex-1 flex-col bg-surface">{children}</div>;
 }

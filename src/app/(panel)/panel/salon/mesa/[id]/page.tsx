@@ -64,7 +64,7 @@ export default async function WaiterOrderPage({ params }: { params: Promise<{ id
           <ArrowLeft className="size-5" aria-hidden />
         </Link>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-lg font-bold tracking-tight text-ink-900 sm:text-xl">
+          <h1 className="display truncate text-4xl text-ink-900">
             {tableName}
           </h1>
           <p className="flex items-center gap-1.5 text-xs text-ink-500">
@@ -97,7 +97,7 @@ export default async function WaiterOrderPage({ params }: { params: Promise<{ id
           waiter opens a table is almost always to ADD something, and the
           account only matters when somebody asks for it. */}
       {openOrders.length > 0 && (
-        <details className="group rounded-card border border-ink-200 bg-white">
+        <details className="group rounded-card border border-ink-200 bg-surface">
           <summary className="flex min-h-touch cursor-pointer list-none items-center justify-between gap-2 px-3 text-sm font-semibold text-ink-900">
             Lo que ya pidió la mesa
             <span className="text-xs font-normal text-ink-500">

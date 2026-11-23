@@ -22,7 +22,7 @@ export default async function AdminImportMenuPage({ params }: { params: Promise<
         <Link href={`/admin/negocios/${business.id}`} className="text-sm text-brand underline underline-offset-2">
           ← {business.name}
         </Link>
-        <h1 className="mt-1 font-display text-xl font-bold tracking-tight text-ink-900">Importar carta con IA</h1>
+        <h1 className="mt-1 display text-4xl text-ink-900 sm:text-5xl">Importar carta con IA</h1>
         <p className="text-sm text-ink-600">
           Lo pagás vos, no el local, y no tiene tope mensual. Sirve para armar la demo de un prospecto con su carta
           real antes de escribirle.

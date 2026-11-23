@@ -63,10 +63,10 @@ export default async function ConfigPage() {
   const settings = staff.settings;
 
   return (
-    <main className="flex flex-1 flex-col gap-4 p-3 sm:p-4">
-      <h1 className="font-display text-lg font-bold tracking-tight text-ink-900 sm:text-xl">Configuración</h1>
+    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 sm:px-8 sm:py-9">
+      <h1 className="display text-4xl text-ink-900 sm:text-5xl">Configuración</h1>
 
-      <section className="flex items-center justify-between rounded-card border border-ink-200 bg-white p-4">
+      <section className="flex items-center justify-between rounded-2xl border border-ink-200 bg-surface p-5">
         <div>
           <p className="font-medium text-ink-900">Local abierto ahora</p>
           <p className="text-xs text-ink-500">
@@ -77,7 +77,7 @@ export default async function ConfigPage() {
         <AsyncToggle checked={staff.business.is_open_manual} action={toggleOpenManual} />
       </section>
 
-      <section className="rounded-card border border-ink-200 bg-white p-4">
+      <section className="rounded-2xl border border-ink-200 bg-surface p-5">
         <h2 className="mb-3 font-semibold text-ink-900">Imagen del local</h2>
         <div className="space-y-4">
           <div>
@@ -91,7 +91,7 @@ export default async function ConfigPage() {
         </div>
       </section>
 
-      <section className="flex items-center justify-between rounded-card border border-ink-200 bg-white p-4">
+      <section className="flex items-center justify-between rounded-2xl border border-ink-200 bg-surface p-5">
         <div>
           <p className="font-medium text-ink-900">Catálogo scroll</p>
           <p className="text-xs text-ink-500">
@@ -102,7 +102,7 @@ export default async function ConfigPage() {
         <AsyncToggle checked={settings.catalog_view_enabled} action={toggleCatalogView} />
       </section>
 
-      <section className="flex items-center justify-between gap-3 rounded-card border border-ink-200 bg-white p-4">
+      <section className="flex items-center justify-between gap-3 rounded-2xl border border-ink-200 bg-surface p-5">
         <div>
           <p className="font-medium text-ink-900">Abrir el menú en el catálogo</p>
           <p className="text-xs text-ink-500">
@@ -114,7 +114,7 @@ export default async function ConfigPage() {
         <AsyncToggle checked={settings.catalog_is_default} action={toggleCatalogDefault} />
       </section>
 
-      <section className="rounded-card border border-ink-200 bg-white p-4">
+      <section className="rounded-2xl border border-ink-200 bg-surface p-5">
         <h2 className="mb-3 font-semibold text-ink-900">Entrega y pago</h2>
         <ActionForm action={updateSettings} className="space-y-3">
           <div className="flex flex-wrap gap-4">
@@ -165,8 +165,8 @@ export default async function ConfigPage() {
       </section>
 
       {staff.modules.has("mercadopago") && (
-        <section className="rounded-card border border-ink-200 bg-white p-4">
-          <h2 className="font-semibold text-ink-900">Mercado Pago</h2>
+        <section className="rounded-2xl border border-ink-200 bg-surface p-5">
+          <h2 className="display text-2xl text-ink-900">Mercado Pago</h2>
           {mpAccount ? (
             <div className="mt-2 space-y-3">
               <p className="text-sm text-ink-700">
@@ -204,8 +204,8 @@ export default async function ConfigPage() {
       )}
 
       {staff.modules.has("kitchen_printing") && (
-        <section className="rounded-card border border-ink-200 bg-white p-4">
-          <h2 className="font-semibold text-ink-900">Impresión de comandas</h2>
+        <section className="rounded-2xl border border-ink-200 bg-surface p-5">
+          <h2 className="display text-2xl text-ink-900">Impresión de comandas</h2>
           <p className="mt-1 text-xs text-ink-500">
             Imprime en la impresora térmica que ya usa esta tablet o compu (USB, Bluetooth o red). Para que imprima sin
             preguntar, abrí Chrome con la opción --kiosk-printing.
@@ -231,7 +231,7 @@ export default async function ConfigPage() {
         </section>
       )}
 
-      <section className="rounded-card border border-ink-200 bg-white p-4">
+      <section className="rounded-2xl border border-ink-200 bg-surface p-5">
         <h2 className="mb-3 font-semibold text-ink-900">Zonas de delivery</h2>
         <ul className="mb-3 divide-y divide-ink-100">
           {zones.map((zone: Tables<"delivery_zones">) => (
@@ -264,7 +264,7 @@ export default async function ConfigPage() {
         </form>
       </section>
 
-      <section className="rounded-card border border-ink-200 bg-white p-4">
+      <section className="rounded-2xl border border-ink-200 bg-surface p-5">
         <h2 className="mb-3 font-semibold text-ink-900">Horarios</h2>
         <ul className="mb-3 divide-y divide-ink-100">
           {hours.map((h: Tables<"business_hours">) => (

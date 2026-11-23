@@ -16,9 +16,9 @@ export default async function CustomersPage() {
   const customers = await fetchCustomers(supabase, staff.business.id);
 
   return (
-    <main className="flex flex-1 flex-col gap-4 p-3 sm:p-4">
+    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 sm:px-8 sm:py-9">
       <div>
-        <h1 className="font-display text-lg font-bold tracking-tight text-ink-900 sm:text-xl">Clientes</h1>
+        <h1 className="display text-4xl text-ink-900 sm:text-5xl">Clientes</h1>
         <p className="text-sm text-ink-500">
           Se arman solos a partir del teléfono de cada pedido — nadie se carga a mano acá.
         </p>
@@ -29,7 +29,7 @@ export default async function CustomersPage() {
           Todavía no hay clientes. Van a aparecer apenas entre el primer pedido.
         </p>
       ) : (
-        <div className="overflow-hidden rounded-card border border-ink-200 bg-white">
+        <div className="overflow-hidden rounded-card border border-ink-200 bg-surface">
           <ul className="divide-y divide-ink-100">
             {customers.map((customer) => (
               <li key={customer.customer_id}>

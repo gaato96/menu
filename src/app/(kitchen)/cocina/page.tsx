@@ -23,6 +23,8 @@ export default async function KitchenPage() {
       role={staff.role}
       initialOrders={initialOrders}
       tableNames={tableNames}
+      prepMinutes={staff.settings.prep_time_minutes}
+      timeZone={staff.business.timezone}
     />
   );
 }

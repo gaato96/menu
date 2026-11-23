@@ -168,7 +168,9 @@ export async function updateProduct(productId: string, formData: FormData) {
 
 export async function toggleProductAvailable(productId: string, isAvailable: boolean) {
   const supabase = await createClient();
-  await supabase.from("products").update({ is_available: isAvailable }).eq("id", productId);
+  // A manual toggle wins over a board pause: clearing restore_at means a
+  // product the owner turned off on purpose never comes back on its own.
+  await supabase.from("products").update({ is_available: isAvailable, restore_at: null }).eq("id", productId);
   revalidatePath("/panel/menu");
   revalidatePath(`/panel/menu/producto/${productId}`);
 }

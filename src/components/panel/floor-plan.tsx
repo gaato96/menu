@@ -2,11 +2,12 @@
 
 import { DndContext, PointerSensor, useDraggable, useSensor, useSensors } from "@dnd-kit/core";
 import type { DragEndEvent } from "@dnd-kit/core";
-import { BellRing, Move, Users } from "lucide-react";
+import { BellRing, Receipt, Move, Users } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
+import { useNow } from "@/hooks/use-now";
 import { cn } from "@/lib/utils";
 import type { FloorShape } from "@/types/database";
 
@@ -19,6 +20,12 @@ export interface PlanTable {
   positionY: number | null;
   isActive: boolean;
   isOccupied: boolean;
+  /** When the oldest open order of the table came in. */
+  openSince?: string | null;
+  /** The table's running total across its open orders. */
+  totalCents?: number;
+  /** What the table asked for, when it is calling. */
+  callKind?: "bill" | "waiter" | null;
   /** Has an open "la cuenta" / "llamo al mozo" right now. */
   isCalling?: boolean;
 }
@@ -134,8 +141,8 @@ export function FloorPlan({
         <div
           ref={areaRef}
           className={cn(
-            "dot-grid relative mx-auto aspect-4/3 w-full max-w-2xl overflow-hidden rounded-card border bg-ink-50",
-            editing ? "border-brand border-dashed" : "border-ink-200",
+            "dot-grid relative mx-auto aspect-4/3 w-full max-w-4xl overflow-hidden rounded-2xl border bg-ink-50",
+            editing ? "border-ember border-dashed" : "border-ink-200",
           )}
         >
           {tables.map((table, index) => (
@@ -157,10 +164,11 @@ export function FloorPlan({
       </DndContext>
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-ink-600">
-        <Legend className="bg-white ring-ink-300" label="Libre" />
-        <Legend className="bg-brand-soft ring-brand" label="Ocupada" />
+        <Legend className="bg-transparent ring-ink-300" label="Libre" />
+        <Legend className="bg-paper ring-paper" label="Ocupada" />
+        <Legend className="bg-transparent ring-success" label="Pidió la cuenta" />
+        <Legend className="bg-transparent ring-ember" label="Llama al mozo" />
         <Legend className="bg-ink-100 ring-ink-200" label="Desactivada" />
-        <Legend className="bg-white ring-warning" label="Llamando" />
         {tables.length > 0 && (
           <span className="ml-auto font-mono text-ink-500">
             {occupied} ocupada{occupied === 1 ? "" : "s"} · {free} libre{free === 1 ? "" : "s"}
@@ -196,6 +204,13 @@ function PlanPiece({
     disabled: !editing,
   });
 
+  const now = useNow(30_000);
+  const minutes = table.openSince ? Math.max(0, Math.round((now - Date.parse(table.openSince)) / 60_000)) : null;
+  const total =
+    table.totalCents !== undefined && table.totalCents > 0
+      ? `$${Math.round(table.totalCents / 100).toLocaleString("es-AR")}`
+      : null;
+
   return (
     <button
       ref={setNodeRef}
@@ -203,18 +218,20 @@ function PlanPiece({
       onClick={editing ? undefined : onOpen}
       aria-label={`${table.label}, ${table.seats} lugares, ${
         !table.isActive ? "desactivada" : table.isOccupied ? "ocupada" : "libre"
-      }${table.isCalling ? ", está llamando" : ""}`}
+      }${table.isCalling ? (table.callKind === "bill" ? ", pidió la cuenta" : ", llama al mozo") : ""}`}
       className={cn(
-        "absolute flex size-14 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center ring-2 ring-inset transition-colors sm:size-16",
-        table.shape === "round" ? "rounded-full" : "rounded-lg",
+        "absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center transition-colors",
+        table.isOccupied ? "size-20 sm:size-24" : "size-16 sm:size-20",
+        table.shape === "round" ? "rounded-full" : "rounded-xl",
         !table.isActive
-          ? "bg-ink-100 text-ink-400 ring-ink-200"
+          ? "bg-ink-100 text-ink-400 ring-2 ring-ink-200 ring-inset"
           : table.isOccupied
-            ? "bg-brand-soft text-brand ring-brand"
-            : "bg-white text-ink-900 ring-ink-300",
-        editing ? "cursor-grab" : "cursor-pointer hover:ring-brand",
+            ? "papel bg-paper text-ink-900 shadow-ticket"
+            : "border-2 border-dashed border-ink-300 text-ink-700",
+        editing ? "cursor-grab" : "cursor-pointer hover:ring-2 hover:ring-ember",
         // A table with its hand up outranks every other state on the plan.
-        table.isCalling && "z-10 ring-4 ring-warning",
+        table.isCalling && table.callKind === "bill" && "z-10 ring-4 ring-success",
+        table.isCalling && table.callKind !== "bill" && "animate-late z-10 ring-4 ring-ember",
         isDragging && "z-10 cursor-grabbing opacity-90 shadow-ticket",
       )}
       style={{
@@ -228,15 +245,27 @@ function PlanPiece({
       {...attributes}
     >
       {table.isCalling && (
-        <span className="absolute -top-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full bg-warning text-white">
-          <BellRing className="size-3" aria-hidden />
+        <span
+          className={cn(
+            "absolute -top-2 -right-2 flex size-7 items-center justify-center rounded-full text-[#241b14]",
+            table.callKind === "bill" ? "bg-[#86c9a6]" : "bg-ember",
+          )}
+        >
+          {table.callKind === "bill" ? <Receipt className="size-4" aria-hidden /> : <BellRing className="size-4" aria-hidden />}
         </span>
       )}
-      <span className="font-display text-base leading-none font-bold">{table.label}</span>
-      <span className="mt-0.5 inline-flex items-center gap-0.5 text-[10px] opacity-70">
-        <Users className="size-2.5" aria-hidden />
-        {table.seats}
-      </span>
+      <span className="display text-2xl leading-none">{table.label}</span>
+      {table.isOccupied && table.isActive ? (
+        <>
+          {minutes !== null && <span className="num mt-1 text-[11px] text-ink-500">{minutes} min</span>}
+          {total && <span className="num text-xs font-semibold">{total}</span>}
+        </>
+      ) : (
+        <span className="mt-1 inline-flex items-center gap-0.5 text-[11px] opacity-70">
+          <Users className="size-3" aria-hidden />
+          {table.seats}
+        </span>
+      )}
     </button>
   );
 }

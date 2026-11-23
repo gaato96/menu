@@ -10,10 +10,13 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { WifiOff } from "lucide-react";
+import { useDroppable } from "@dnd-kit/core";
+import { Ban, CheckCheck, WifiOff } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { setProductPaused } from "@/app/(panel)/panel/_actions/agotar";
+import { AgotarDialog, PausedStrip, type PausedProduct } from "@/components/board/agotar";
 import { BoardColumn } from "@/components/board/board-column";
 import { CancelOrderDialog } from "@/components/board/cancel-order-dialog";
 import { NewOrderAlert } from "@/components/board/new-order-alert";
@@ -36,7 +39,9 @@ import {
   type StaffRole,
 } from "@/lib/orders/status";
 import { updateOrderStatus } from "@/lib/orders/update-status";
+import { canReverseOrders } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/client";
+import { cn } from "@/lib/utils";
 
 export function Board({
   businessId,
@@ -48,6 +53,8 @@ export function Board({
   tableNames,
   printing,
   timeZone,
+  prepMinutes,
+  initialPaused,
 }: {
   businessId: string;
   businessName: string;
@@ -59,6 +66,10 @@ export function Board({
   /** Null when the kitchen_printing module is off. */
   printing: { paperMm: PaperWidth; auto: PrintAuto } | null;
   timeZone: string;
+  /** business_settings.prep_time_minutes — past this a comanda is "demorada". */
+  prepMinutes: number;
+  /** Products paused from the board that come back tomorrow. */
+  initialPaused: PausedProduct[];
 }) {
   const { orders, setOrders, connected, setOnNewOrder } = useOrderRealtime(
     businessId,
@@ -73,6 +84,41 @@ export function Board({
   const [cancelTarget, setCancelTarget] = useState<BoardOrder | null>(null);
   const [detailTarget, setDetailTarget] = useState<BoardOrder | null>(null);
   const [supabase] = useState(() => createClient());
+  const [agotarOpen, setAgotarOpen] = useState(false);
+  const [paused, setPaused] = useState<PausedProduct[]>(initialPaused);
+  const canPause = role !== "waiter";
+
+  function onPausedChange(product: PausedProduct, isPaused: boolean) {
+    setPaused((cur) => {
+      const rest = cur.filter((p) => p.id !== product.id);
+      return isPaused ? [...rest, product] : rest;
+    });
+  }
+
+  async function restoreProduct(product: PausedProduct) {
+    const result = await setProductPaused(product.id, false);
+    if (!result.ok) {
+      toast.error(result.message);
+      return;
+    }
+    onPausedChange(product, false);
+    toast.success(`${product.name} volvió a la carta.`);
+  }
+
+  // "A" opens Agotar from anywhere on the board (not while typing).
+  useEffect(() => {
+    if (!canPause) return;
+    function onKey(e: KeyboardEvent) {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      if (e.key.toLowerCase() === "a" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setAgotarOpen(true);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [canPause]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
@@ -118,7 +164,7 @@ export function Board({
     let on = false;
     const interval = setInterval(() => {
       on = !on;
-      document.title = on ? `🔔 Pedido nuevo — ${alertQueue[0].code}` : originalTitle;
+      document.title = on ? `● Pedido nuevo ${alertQueue[0].code}` : originalTitle;
     }, 1000);
     return () => {
       clearInterval(interval);
@@ -211,37 +257,73 @@ export function Board({
 
   const currentAlert = alertQueue[0] ?? null;
 
+  const live = orders.filter((o) => columnForStatus(o.status) !== "completed");
+  const liveTotal = live.reduce((sum, o) => sum + o.total_cents, 0);
+  const mainColumns = BOARD_COLUMNS.filter((c) => c.id !== "completed");
+  const doneColumn = BOARD_COLUMNS.find((c) => c.id === "completed");
+
   return (
     <div className="flex flex-1 flex-col">
-      <div className="flex items-center justify-between gap-2 border-b border-ink-100 bg-white px-3 py-1.5">
-        {!connected && (
-          <span className="flex items-center gap-1.5 text-xs font-medium text-warning">
-            <WifiOff className="size-3.5" aria-hidden />
-            Reconectando…
-          </span>
+      <div className="space-y-2 px-3 pt-3 sm:px-5">
+        {!audio.unlocked && (
+          <SoundUnlockBanner
+            unlocked={audio.unlocked}
+            muted={audio.muted}
+            onUnlock={audio.unlock}
+            onToggleMuted={audio.toggleMuted}
+          />
         )}
-        <span className="ml-auto text-xs text-ink-400">
-          {orders.length} pedido{orders.length === 1 ? "" : "s"} activo
-          {orders.length === 1 ? "" : "s"} · Hoy: {formatMoney(
-            orders.reduce((sum, o) => sum + o.total_cents, 0),
-            { currency },
-          )}
-        </span>
-        <SoundUnlockBanner
-          unlocked={audio.unlocked}
-          muted={audio.muted}
-          onUnlock={audio.unlock}
-          onToggleMuted={audio.toggleMuted}
-        />
-      </div>
-
-      <div className="px-3 pt-2">
         <PushEnableBanner show={everReceivedOrder} />
+
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex min-w-0 items-center gap-3 rounded-xl border border-ink-200 bg-surface px-3 py-2">
+            <span
+              className={cn("size-2 shrink-0 rounded-full", connected ? "animate-breathe bg-success" : "bg-warning")}
+              aria-hidden
+            />
+            {connected ? (
+              <span className="num truncate text-sm text-ink-700">
+                <span className="font-semibold text-ink-900">{live.length}</span> en curso
+                <span className="mx-2 text-ink-300">·</span>
+                <span className="font-semibold text-ember-ink">{formatMoney(liveTotal, { currency })}</span>
+              </span>
+            ) : (
+              <span className="flex items-center gap-1.5 text-sm font-medium text-warning">
+                <WifiOff className="size-4" aria-hidden />
+                Reconectando…
+              </span>
+            )}
+          </div>
+
+          <div className="ml-auto flex items-center gap-2">
+            {canPause && (
+              <button
+                type="button"
+                onClick={() => setAgotarOpen(true)}
+                className="flex min-h-touch items-center gap-2 rounded-lg border border-ink-200 px-3 text-sm font-semibold text-ink-900 hover:bg-ink-100"
+                title="Atajo: tecla A"
+              >
+                <Ban className="size-4 text-danger" aria-hidden />
+                Agotar
+              </button>
+            )}
+            {audio.unlocked && (
+              <SoundUnlockBanner
+                unlocked={audio.unlocked}
+                muted={audio.muted}
+                onUnlock={audio.unlock}
+                onToggleMuted={audio.toggleMuted}
+              />
+            )}
+          </div>
+        </div>
+
+        <PausedStrip products={paused} onRestore={(p) => void restoreProduct(p)} />
       </div>
 
       <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
-        <div className="flex flex-1 snap-x snap-mandatory gap-3 overflow-x-auto p-3 sm:snap-none">
-          {BOARD_COLUMNS.map((column) => (
+        <div className="flex flex-1 snap-x snap-mandatory gap-5 overflow-x-auto px-3 pt-4 pb-3 sm:snap-none sm:px-5">
+          {mainColumns.map((column) => (
             <BoardColumn
               key={column.id}
               column={column}
@@ -250,6 +332,7 @@ export function Board({
               businessName={businessName}
               zoneNames={zoneNames}
               tableNames={tableNames}
+              prepMinutes={prepMinutes}
               orders={orders.filter((o) => columnForStatus(o.status) === column.id)}
               onAdvance={handleAdvance}
               onCancel={handleCancel}
@@ -258,16 +341,15 @@ export function Board({
               onPrint={printing ? printOrder : undefined}
             />
           ))}
+          {doneColumn && <DoneDropZone id={doneColumn.id} label={doneColumn.label} dragging={!!activeDrag} />}
         </div>
 
         <DragOverlay>
           {activeDrag && (
-            <div className="shadow-ticket w-72 rounded-card border border-ink-200 bg-white p-3 opacity-95">
+            <div className="papel ticket shadow-ticket w-72 rotate-2 rounded-[14px] py-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-base font-semibold text-ink-900">
-                  {activeDrag.code}
-                </span>
-                <span className="font-mono text-sm text-ink-700">
+                <span className="display text-2xl text-ink-900">{activeDrag.code}</span>
+                <span className="num text-sm text-ink-700">
                   {formatMoney(activeDrag.total_cents, { currency })}
                 </span>
               </div>
@@ -279,12 +361,24 @@ export function Board({
 
       {currentAlert && (
         <NewOrderAlert
-          order={currentAlert}
+          order={orders.find((o) => o.id === currentAlert.id) ?? currentAlert}
           currency={currency}
           queueLength={alertQueue.length}
+          tableLabel={currentAlert.table_id ? tableNames[currentAlert.table_id] : null}
           onAccept={dismissAlert}
+          onSnooze={() => {
+            audio.snooze();
+            setAlertQueue([]);
+          }}
         />
       )}
+
+      <AgotarDialog
+        open={agotarOpen}
+        onOpenChange={setAgotarOpen}
+        businessId={businessId}
+        onPausedChange={onPausedChange}
+      />
 
       <CancelOrderDialog
         order={cancelTarget}
@@ -299,10 +393,59 @@ export function Board({
         currency={currency}
         zoneNames={zoneNames}
         tableNames={tableNames}
+        advanceLabel={detailTarget ? advanceLabelFor(detailTarget) : null}
+        onAdvance={(o) => {
+          handleAdvance(o);
+          setDetailTarget(null);
+        }}
+        onPrint={printing ? printOrder : undefined}
+        canCancel={canReverseOrders(role)}
+        onCancel={(o) => {
+          setDetailTarget(null);
+          handleCancel(o);
+        }}
         onOpenChange={(open) => {
           if (!open) setDetailTarget(null);
         }}
       />
     </div>
   );
+}
+
+/**
+ * "Entregados": a slim drop target at the end of the board. Completed orders
+ * leave the board, so there is nothing to list — it only has to be somewhere
+ * to drop a card.
+ */
+function DoneDropZone({ id, label, dragging }: { id: string; label: string; dragging: boolean }) {
+  const { setNodeRef, isOver } = useDroppable({ id });
+  return (
+    <div
+      ref={setNodeRef}
+      className={cn(
+        "hidden w-16 shrink-0 flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed transition-colors sm:flex",
+        isOver ? "border-success bg-success-soft text-success" : "border-ink-200 text-ink-400",
+        dragging && !isOver && "border-ink-300 text-ink-500",
+      )}
+    >
+      <CheckCheck className="size-5" aria-hidden />
+      <span className="display text-xl [writing-mode:vertical-rl]">{label}</span>
+    </div>
+  );
+}
+
+function advanceLabelFor(order: BoardOrder): string | null {
+  switch (order.status) {
+    case "pending_payment":
+      return "Confirmar";
+    case "confirmed":
+      return "Pasar a cocina";
+    case "in_kitchen":
+      return order.fulfillment_type === "delivery" ? "Salió" : order.fulfillment_type === "dine_in" ? "Listo para servir" : "Listo para retirar";
+    case "on_the_way":
+    case "ready_for_pickup":
+      return "Entregado";
+    default:
+      return null;
+  }
 }

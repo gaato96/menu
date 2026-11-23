@@ -44,7 +44,7 @@ export function CreateBusinessForm({
           setResult(outcome);
         });
       }}
-      className="space-y-4 rounded-card border border-ink-200 bg-white p-4"
+      className="space-y-4 rounded-2xl border border-ink-200 bg-surface p-5"
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Nombre del negocio" required>

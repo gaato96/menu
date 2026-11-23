@@ -66,7 +66,7 @@ export function TableCallButton({
           "flex min-h-touch items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold",
           tone === "dark"
             ? "bg-black/40 text-white backdrop-blur-sm"
-            : "border border-ink-200 bg-white text-ink-900",
+            : "border border-ink-200 bg-surface text-ink-900",
         )}
       >
         <BellRing className="size-4" aria-hidden />
@@ -75,11 +75,11 @@ export function TableCallButton({
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-ink-950/50 sm:items-center"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#100e0c]/50 sm:items-center"
           onClick={() => status !== "sending" && setOpen(false)}
         >
           <div
-            className="w-full max-w-md rounded-t-card bg-white p-4 sm:rounded-card"
+            className="w-full max-w-md rounded-t-card bg-surface p-4 sm:rounded-card"
             onClick={(e) => e.stopPropagation()}
             style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
           >

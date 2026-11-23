@@ -213,7 +213,7 @@ export function CatalogScroll({ data }: { data: PublicMenuData }) {
                 className={cn(
                   "shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap backdrop-blur-sm transition-colors",
                   chip.name === activeCategoryName
-                    ? "bg-white text-ink-900"
+                    ? "bg-surface text-ink-900"
                     : "bg-black/40 text-white",
                 )}
               >

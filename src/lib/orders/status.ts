@@ -79,19 +79,19 @@ export interface BoardColumn {
 export const BOARD_COLUMNS: BoardColumn[] = [
   {
     id: "pending_payment",
-    label: "Pendiente de pago",
+    label: "Nuevos",
     statuses: ["pending_payment"],
     tone: "pending",
   },
-  { id: "confirmed", label: "Confirmado", statuses: ["confirmed"], tone: "confirmed" },
+  { id: "confirmed", label: "Confirmados", statuses: ["confirmed"], tone: "confirmed" },
   { id: "in_kitchen", label: "En cocina", statuses: ["in_kitchen"], tone: "kitchen" },
   {
     id: "ready",
-    label: "En camino / Listo",
+    label: "Listos",
     statuses: ["on_the_way", "ready_for_pickup"],
     tone: "transit",
   },
-  { id: "completed", label: "Completado", statuses: ["completed"], tone: "done" },
+  { id: "completed", label: "Entregados", statuses: ["completed"], tone: "done" },
 ];
 
 export function columnForStatus(status: OrderStatus): BoardColumnId | null {

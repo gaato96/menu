@@ -109,7 +109,7 @@ export default async function AdminPage() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <header className="flex items-center gap-3 border-b border-ink-200 bg-white px-4 py-3">
+      <header className="flex items-center gap-3 border-b border-ink-200 bg-surface px-4 py-3">
         <div className="flex-1">
           <p className="font-semibold text-ink-900">Superadmin</p>
           <p className="text-xs text-ink-500">{admin.fullName ?? "Galu"}</p>
@@ -126,23 +126,23 @@ export default async function AdminPage() {
 
       <main className="flex flex-1 flex-col gap-6 p-4">
         <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-card border border-ink-200 bg-white p-4">
+          <div className="rounded-2xl border border-ink-200 bg-surface p-5">
             <p className="text-xs tracking-wide text-ink-500 uppercase">Negocios</p>
             <p className="mt-1 text-2xl font-semibold text-ink-900">{rows.length}</p>
           </div>
-          <div className="rounded-card border border-ink-200 bg-white p-4">
+          <div className="rounded-2xl border border-ink-200 bg-surface p-5">
             <p className="text-xs tracking-wide text-ink-500 uppercase">En prueba</p>
             <p className="mt-1 text-2xl font-semibold text-ink-900">{inTrial}</p>
           </div>
-          <div className="rounded-card border border-ink-200 bg-white p-4">
+          <div className="rounded-2xl border border-ink-200 bg-surface p-5">
             <p className="text-xs tracking-wide text-ink-500 uppercase">Ingreso recurrente</p>
             <p className="mt-1 text-2xl font-semibold text-ink-900">{formatMoney(monthlyRevenue)}</p>
           </div>
         </div>
 
-        <section className="rounded-card border border-ink-200 bg-white p-4">
+        <section className="rounded-2xl border border-ink-200 bg-surface p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-semibold text-ink-900">Para hacer seguimiento</h2>
+            <h2 className="display text-2xl text-ink-900">Para hacer seguimiento</h2>
             <p className="text-xs text-ink-500">
               Te aviso por notificación el día antes de que termine cada prueba y cuando termina.
             </p>
@@ -178,7 +178,7 @@ export default async function AdminPage() {
           )}
         </section>
 
-        <div className="overflow-x-auto rounded-card border border-ink-200 bg-white">
+        <div className="overflow-x-auto rounded-card border border-ink-200 bg-surface">
           <table className="w-full min-w-[52rem] text-left text-sm">
             <thead className="border-b border-ink-200 text-xs tracking-wide text-ink-500 uppercase">
               <tr>

@@ -3,7 +3,7 @@ import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTML
 import { cn } from "@/lib/utils";
 
 const control =
-  "block w-full min-h-touch rounded-lg border border-ink-200 bg-white px-3 text-ink-900 placeholder:text-ink-300 focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand disabled:bg-ink-100 aria-[invalid=true]:border-danger";
+  "block w-full min-h-touch rounded-lg border border-ink-200 bg-surface px-3 text-ink-900 placeholder:text-ink-300 focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand disabled:bg-ink-100 aria-[invalid=true]:border-danger";
 
 export function Field({
   label,
