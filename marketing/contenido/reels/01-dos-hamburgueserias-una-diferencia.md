@@ -5,8 +5,8 @@
 | **Idea** | V01 · "Dos hamburgueserías, misma burger. Cambia una sola cosa." |
 | **Publica** | Lunes 23/11, a las 16 · historias: martes 24/11, de 12 a 13 |
 | **Serie · rubro** | Dos deliverys · Hamburguesería |
-| **Formato** | A · historia animada: motion graphics 2D de línea sobre fondo noche + voz en off |
-| **Duración** | 55 a 60 segundos |
+| **Formato** | A · historia animada: motion graphics 2D con tres fondos (noche, crema, verde), efectos de sonido y voz en off |
+| **Duración** | 58 a 64 segundos (la voz y 2,5 s del logo al final) |
 | **Patrón de la matriz** | P1 · Dos locales, dos realidades. LaCarta, "Mismo café, mismos precios, y las dos…": **442 veces** su mediana ([reel](https://www.instagram.com/p/Depy-CZRfEF/)) |
 | **Gancho** | Dos iguales, una diferencia |
 | **Objetivo** | Enviar (que el que pide delivery se lo mande a su hamburguesería) |
@@ -14,18 +14,21 @@
 
 ## Antes de producir
 
-1. **Voz:** el bloque de §1 en ElevenLabs → `voz.mp3`.
-2. **No hay clips ni grabaciones:** todo es motion graphics. Es el primer reel con el molde 2D; lo
-   que se arme acá (los dos locales, la comanda, el contador) queda para los próximos "Dos
-   deliverys".
-3. **Carpeta:** `reel-01/` con `voz.mp3` y, si querés, `musica.mp3` (algo suave, sin voz).
-4. **Edición:** el prompt de §3, en una sesión de Claude abierta en `reel-01/`.
-5. **Portada:** el prompt de §5 en Nano Banana.
-6. **Publicar el lunes 23/11 a las 16:** la descripción de §4, el mismo video en Instagram y en
-   TikTok, y compartirlo en historias.
-7. **Comentarios:** los mensajes de §6 a cada uno que comente CARTA, el mismo día. Contestá en la
-   primera hora.
-8. **Martes 24/11, de 12 a 13:** la secuencia de §7.
+> **Rehecho el 2026-11-23** con las reglas de edición de Gastón (`PRODUCCION.md`, "Las reglas de
+> edición"): tres fondos que se alternan, efectos de sonido en todo el reel, nada quieto más de
+> 1,5 s, cada cosa entra en la palabra que la nombra, dibujos variados y el logo con "Seguí a
+> @vivomenu.app" al final. La voz y la descripción no cambian.
+
+1. **Voz** (5 min): el bloque de §1 en ElevenLabs → `voz.mp3`.
+2. **No hay clips ni grabaciones:** todo es motion graphics.
+3. **Edición:** abrí una sesión de Claude en `menu-digital` y pegá el prompt de §3. Copia el molde, pone
+   tu `voz.mp3`, arma los tiempos y edita. Vos solo mirás y pedís cambios.
+4. **Portada:** el prompt de §5 en Nano Banana, o el cuadro del render.
+5. **Publicar hoy, lunes 23/11, a las 16:** la descripción de §4, el mismo video en Instagram y en
+   TikTok, y compartirlo en historias. **Música:** sumala desde la app al publicar, bajita (el video
+   ya trae los efectos).
+6. **Comentarios:** los mensajes de §6 a cada uno que comente CARTA, el mismo día.
+7. **Martes 24/11, de 12 a 13:** la secuencia de §7.
 
 ## El gancho
 
@@ -95,101 +98,70 @@ Si tenés un local, comentá carta y te armo la tuya en VivoMenu. Y si no, mand�
 
 ## 2. Las escenas
 
-Todo motion graphics 2D: íconos de línea crema (`#F1EBDD`, trazo de 4 px) sobre fondo noche, un
-solo acento ember (`#F0A04B`), verde (`#1F4A38`) solo para "salió bien". Pantalla partida en
-vertical: **la de la izquierda arriba, la de la derecha abajo**, separadas por una línea fina. Cada
-mitad lleva una etiqueta chica en Schibsted Grotesk: «IZQUIERDA» y «DERECHA».
+**Tres fondos que se alternan** (por lo menos un cambio cada dos tramos, con una transición que se
+vea): **noche** `#100E0C` para la presión, **crema** `#F1EBDD` con trazo y texto en tinta `#241B14`
+para lo ordenado, **verde** `#1F4A38` con trazo crema para lo que salió bien. Ember `#F0A04B` para el
+número o la palabra que importa (en crema, `#8A3D0C`).
 
-| # | Qué se ve | Cómo se mueve |
-|---|---|---|
-| 1 | Dos fachadas de hamburguesería idénticas, dibujadas en línea, con una hamburguesa igual arriba de cada una. Texto enorme al centro: «MISMA BURGER.» y abajo, en ember, «CAMBIA UNA COSA.» | Las dos fachadas ya se están dibujando en el cuadro 1; la palabra «UNA» late una vez |
-| 2 | Debajo de cada fachada, tres etiquetas que aparecen a la vez en las dos: «mismo barrio» · «mismo precio» · «mismo viernes». Chico, abajo: «locales inventados» | Las etiquetas entran con un pop de a una, iguales en las dos mitades |
-| 3 | Un reloj de línea que corre hasta **21:30** (IBM Plex Mono, ember). En cada mitad, un contador de pedidos que sube de 0 a **12** | El minutero gira rápido y frena en 21:30; los contadores suben juntos |
-| 4 | Mitad de arriba: un celular de línea que se llena de burbujas de chat genéricas (sin logo de WhatsApp) con «¿precio?», «¿agregados?», «¿dirección?», «¿cómo pagás?». Etiqueta ember: «8 mensajes por pedido» y, chico, «ejemplo» | Las burbujas se apilan cada vez más rápido hasta tapar la pantalla; la mitad de abajo queda quieta y oscura |
-| 5 | Mitad de abajo: llegan comandas de papel con borde dentado, una detrás de otra, cada una con tres renglones legibles: «Doble cheddar · sin cebolla», «Av. Siempre Viva 123» (dirección inventada) y «Abona con $20.000». Contador «12 comandas» | Las comandas caen y se ordenan en una pila prolija; un tilde verde chico en cada una |
-| 6 | Reloj en **22:00**. Arriba: «pedido 7 de 12», un ícono de micrófono (el audio) con «sin cebolla» tachado en ember | El reloj salta; el «sin cebolla» se va hundiendo debajo de burbujas nuevas |
-| 7 | Abajo: un cadete de línea en moto sale de la fachada, con una comanda en la mano donde se lee la dirección y «cambio: $4.300» | La moto cruza la mitad de abajo de izquierda a derecha; trazo de velocidad |
-| 8 | Arriba: un cliente de línea mirando el celular, con un contador «esperando 40:00» en ember y «ejemplo» chico. Al final de la frase, las dos fachadas vuelven y aparece «¿A CUÁL LE PEDÍS?» al centro | El contador corre; el texto final aparece palabra por palabra |
-| 9 | Vuelve la imagen 1: las dos fachadas y las dos hamburguesas iguales. Entre las dos, una flecha ember que señala el lugar por donde entra el pedido: arriba un chat, abajo un link | La flecha se dibuja; el resto queda quieto: es el bucle con el principio |
-| 10 | Una caja de comentario genérica donde se escribe sola la palabra «CARTA», con un botón ember «Comentar». Abajo, chico: «Mandáselo a tu hamburguesería de siempre» | La palabra se tipea letra por letra; el botón late una vez |
+**Cada cosa entra en la palabra que la nombra** (la palabra va entre comillas en la columna). Mientras
+la voz sigue, nada se queda quieto: lo que ya está respira (zoom lento, latido, contador, partículas).
+**Los sonidos** son los de `moldes/sfx/`.
+
+| # | Fondo | Lo que entra, en la palabra que lo nombra | Lo que se mueve todo el tiempo | Sonido |
+|---|---|---|---|---|
+| 1 | Noche | Desde el cuadro 1: «MISMA BURGER.» enorme. En «Dos», dos fachadas entran de los costados. En «burger», una hamburguesa cae sobre cada techo. En «Cambia», «CAMBIA UNA COSA.» golpea abajo, con «UNA» en ember | Las hamburguesas rebotan; zoom lento de 100 a 106 % | `whoosh-short` en «Dos» · `pop` ×2 en «burger» · `impact-bass-1` en «Cambia» |
+| 2 | **Crema** (barrido desde la derecha) | En «inventadas», un sello «LOCALES INVENTADOS» se estampa torcido. En «barrio», un mapa de manzanas en línea se dibuja con dos pines en la misma cuadra. En «precio», dos etiquetas iguales «$13.900» cuelgan de cada pin. En «viernes», una hoja de almanaque «VIERNES» cae al centro | Los pines laten; las etiquetas se balancean | `whoosh` en el barrido · `impact-bass-2` suave en el sello · `click` en cada etiqueta · `pop` en «viernes» |
+| 3 | **Noche** (corte con flash) | En «Veintiuna», un reloj de dígitos tipo cartel salta de 21:29 a **21:30** (IBM Plex Mono, ember). En «doce», dos contadores corren de 0 a **12**, uno de cada lado, y caen íconos chiquitos de pedido | Los íconos siguen cayendo; el reloj titila los dos puntos | `click` en cada dígito · `ping` rápido por cada pedido |
+| 4 | Noche, pantalla partida (arriba IZQUIERDA iluminada, abajo DERECHA apagada) | En «chats», un celular entra arriba. En «Precio», «agregados», «dirección» y «cómo paga», una burbuja por palabra, cada una justo en su palabra. En «Ocho», un **8** ember enorme con «mensajes por pedido · ejemplo» | El celular vibra; las burbujas se siguen apilando cada vez más rápido | `notification` en cada burbuja · `impact-bass-1` en «Ocho» |
+| 5 | **Crema** (la mitad de abajo se enciende y el crema sube hasta llenar la pantalla) | En «comandas», una comanda con borde dentado sale de una impresora de ticket. En «agregados» se marca «Doble cheddar · sin cebolla»; en «dirección», «Av. Siempre Viva 123»; en «cuánto paga», «Abona con $20.000». Un tilde verde al final | La comanda sigue saliendo despacio; el resaltador se dibuja | `typing` mientras imprime · `click` en cada resaltado · `chime` en el tilde |
+| 6 | **Noche** (corte seco) | En «Veintidós», el reloj salta a **22:00**. En «siete», «PEDIDO 7 DE 12» en mono. En «sin cebolla», una burbuja de audio con onda y el texto «sin cebolla», que se hunde bajo burbujas nuevas en «audio» | La onda del audio se mueve; las burbujas tapan de a poco | `click` en el reloj · `glitch-3` cuando se hunde el audio |
+| 7 | **Verde** (barrido con la moto) | En «cadete», una moto cruza la pantalla y deja la estela. En «dirección», un pin se ilumina en un mapa chico. En «cambio justo», billetes con «$4.300» (ejemplo) caen en una mano | La moto deja líneas de velocidad; el pin late | `whoosh` con la moto · `chime` en «cambio justo» |
+| 8 | Noche | En «cuarenta», un contador ember «esperando 40:00» (con «ejemplo») y una persona de espaldas tocando el celular. En «¿a cuál le pide?», vuelven las dos fachadas chiquitas y un «?» enorme entre las dos | El contador corre; la persona golpetea el celular | `riser` que termina justo en «¿a cuál…?» · `pop` en el «?» |
+| 9 | **Crema** (vuelta al principio) | La imagen del tramo 1 otra vez, en tinta sobre crema. En «único distinto», todo se apaga menos las puertas. En «pedido», sobre la puerta de la izquierda aparece un chat y sobre la de la derecha un link, y una flecha ember entre los dos | Las puertas laten; brillo que pasa por la flecha | `impact-bass-2` en «pedido» · `sparkle` en la flecha |
+| 10 | **Verde** | En «comentá», una caja de comentario donde se escribe sola «CARTA», letra por letra, y un botón ember «Comentar». En «mandáselo», un avioncito de papel sale volando | El cursor titila; el botón late | `typing` con las letras · `click` en el botón · `whoosh-short` con el avión |
+| 11 | Verde (2,5 s después de la voz) | **El logo de VivoMenu** (`moldes/marca/logo-vivomenu.png`) golpea al centro; abajo se escribe «@vivomenu.app» y aparece un botón «Seguir» | El logo respira; el botón late dos veces | `impact-bass-1` con el logo · `key-press` con el usuario · `pop` y `click` con el botón |
 
 ---
 
 ## 3. Prompt de edición para Claude (hyperframes)
 
 ```
-Usá la skill de hyperframes para editar un reel vertical de 1080×1920 a 30 fps para Instagram Reels y TikTok de @vivomenu.app. El objetivo es cortar el scroll en el primer segundo y sostener la atención hasta el final: cada decisión se toma por eso. El estilo es motion graphics 2D de línea sobre fondo oscuro, con texto palabra por palabra y una voz en off. No hay clips ni grabaciones de pantalla.
+Usá la skill de hyperframes para editar el reel 01 de VivoMenu: un video vertical de 1080×1920 a 30 fps para Instagram Reels y TikTok de @vivomenu.app. Tiene que estar listo para publicar hoy. El objetivo es cortar el scroll en el primer segundo y que nunca pase más de 1,5 segundos sin que algo se mueva o suene.
 
 CONTEXTO
-VivoMenu es un sistema para locales de comida de Tucumán: el cliente arma el pedido desde un link y al local le llega ordenado al WhatsApp y a un tablero, sin comisión por pedido. Este reel compara dos hamburgueserías inventadas que son iguales en todo menos en cómo les entra el pedido: a una por chat, a la otra armado desde un link. Le habla primero a cualquiera que pidió delivery, y después al dueño del local. La voz es rioplatense.
+VivoMenu es un sistema para locales de comida de Tucumán: el cliente arma el pedido desde un link y al local le llega ordenado al WhatsApp y a un tablero, sin comisión por pedido. El reel compara dos hamburgueserías inventadas que son iguales en todo menos en cómo les entra el pedido: a una por chat, a la otra armado desde un link. Le habla primero a cualquiera que pidió delivery, y después al dueño. La voz es rioplatense.
 
-MATERIAL
-- voz.mp3: la voz en off (unos 55 segundos).
-- musica.mp3, si está: música suave sin voz.
-Si falta algo, no lo reemplaces con stock ni lo inventes: resolvelo con motion graphics de la marca y avisame al final.
+PASO 1 — ARMAR LA CARPETA
+1. Copiá la carpeta marketing/contenido/reels/moldes/historia-animada a marketing/contenido/reels/produccion/reel-01 (produccion/ no se sube al repo).
+2. Copiá ahí mi voz.mp3 (te paso la ruta) y borrá voz-borrador.wav.
+3. Copiá marketing/contenido/reels/moldes/sfx/*.mp3 a assets/sfx/ y marketing/contenido/reels/moldes/marca/logo-vivomenu.png a assets/.
+4. guion.txt ya tiene el texto de la voz, un párrafo por tramo. claves.txt: UNA INVENTADAS VEINTIUNA DOCE CHATS OCHO COMANDAS SIETE CEBOLLA CADETE CUARENTA CUÁL PEDIDO CARTA
+5. Corré: npx hyperframes transcribe voz.mp3 --model small --language es y después python armar.py voz.mp3. Eso escribe los tiempos de cada tramo en index.html, los subtítulos y tiempos.json con el segundo exacto de cada palabra.
+6. Sumá un tramo 11 (compositions/t11.html, host "t11") que empieza cuando termina el 10 y dura 2,6 s, y subí el data-duration del root y de "subtitulos" en 2,6 s.
 
-PASO 1 — PREPARAR
-- Transcribí voz.mp3 con los tiempos de cada palabra. Esa transcripción manda sobre los cortes y los subtítulos.
-- Cortá los silencios de más de 0,25 s.
-- Voz a −14 LUFS, pico de −1 dBTP.
+PASO 2 — LAS ESCENAS
+Reescribí compositions/t01.html a t11.html con la tabla de §2 del paquete marketing/contenido/reels/01-dos-hamburgueserias-una-diferencia.md, que es la que manda. Reglas:
+- Cada elemento entra en el segundo de su palabra, que sacás de tiempos.json (restale el comienzo del tramo, porque cada escena cuenta desde 0). Nada entra antes de que la voz lo nombre.
+- Tres fondos que se alternan, uno por tramo según la tabla: noche #100E0C (con trazo crema #F1EBDD), crema #F1EBDD (con trazo y texto en tinta #241B14 y acento #8A3D0C) y verde #1F4A38 (con trazo crema). El fondo de cada escena va en un div a sangre dentro de la escena, y el cambio entre tramos se ve: barrido, máscara o corte con flash, de 6 a 8 cuadros.
+- Nunca más de 1,5 s sin movimiento: lo que ya entró respira (zoom lento, latido, contador que corre, partículas, brillo que pasa).
+- Dibujos variados: no repitas el mismo dibujo en dos tramos seguidos. Reusá del molde la fachada, la hamburguesa, el celular, la comanda, el reloj y la moto, pero sumá los que pide la tabla: el sello, el mapa con pines, las etiquetas de precio, el almanaque, la impresora de ticket, la burbuja de audio con onda, los billetes, el avioncito de papel.
+- Íconos de línea con trazo de 4 px que se dibujan al entrar. Tipografías del molde: Big Shoulders Display para los titulares, Schibsted Grotesk para el resto, IBM Plex Mono para horas, precios y contadores.
+- Los números de esta historia son de ejemplo: «8 mensajes», «$4.300» y «esperando 40:00» llevan «ejemplo» chico al lado, y «LOCALES INVENTADOS» se lee en el tramo 2.
+- Tramo 11: el logo de assets/logo-vivomenu.png entra con un golpe al centro (escala de 0,6 a 1,05 a 1), abajo se escribe «@vivomenu.app» letra por letra en Schibsted Grotesk 800 crema, y aparece un botón ember «Seguir» que late dos veces. Fondo verde.
+- Todo lo importante entre y = 170 e y = 1330. Los subtítulos del molde quedan como están (se arman solos); en los tramos de fondo crema cambiales el color a tinta #241B14 con contorno crema.
 
-PASO 2 — LA LÍNEA DE TIEMPO
-Pantalla partida vertical en todo el reel salvo el principio y el final: "la de la izquierda" ocupa la mitad de arriba y "la de la derecha" la mitad de abajo, separadas por una línea fina crema al 30 %. Cada mitad lleva una etiqueta chica arriba a la izquierda, en Schibsted Grotesk 700 de 28 px: IZQUIERDA y DERECHA. Un tramo por frase:
+PASO 3 — EL SONIDO
+Cada efecto de la columna "Sonido" de la tabla, como un <audio> con id propio y data-volume entre 0,2 y 0,35 (por debajo de la voz), en el segundo exacto de su palabra. El riser del tramo 8 termina justo en «¿a cuál le pide?» (dura 10,03 s: arrancalo 10 s antes, con fade-in). La voz a −14 LUFS. Sin música: la sumo yo en Instagram.
 
-1. "Dos hamburgueserías, misma burger. Cambia una sola cosa." (0 a 3 s). Dos fachadas de hamburguesería idénticas, dibujadas en línea, una al lado de la otra, cada una con la misma hamburguesa encima. Ya se están dibujando en el cuadro 1, sin fundido ni negro. Texto enorme al centro, desde el cuadro 1: "MISMA BURGER." y abajo "CAMBIA UNA COSA.", con "UNA" en ember y latiendo una vez.
-2. "Son inventadas… mismo viernes." (3 a 8,5 s). Pasa a pantalla partida. Debajo de cada fachada entran tres etiquetas con pop, iguales en las dos mitades: "mismo barrio", "mismo precio", "mismo viernes". Abajo de todo, chico, crema al 70 %: "locales inventados".
-3. "Veintiuna treinta. A las dos les entran doce pedidos." (8,5 a 12 s). Un reloj de línea al centro cuyo minutero gira rápido y frena en 21:30 (IBM Plex Mono, ember). En cada mitad un contador de pedidos que sube de 0 a 12 al mismo tiempo.
-4. "A la de la izquierda le llegan doce chats… Ocho mensajes por pedido." (12 a 19,5 s). Mitad de arriba: un celular de línea que se llena de burbujas de chat genéricas, globos crema sin logo ni colores de WhatsApp, con "¿precio?", "¿agregados?", "¿dirección?", "¿cómo pagás?", apilándose cada vez más rápido. Etiqueta ember: "8 mensajes por pedido" y al lado, chico, "ejemplo". La mitad de abajo queda quieta y un poco más oscura.
-5. "A la de la derecha le llegan doce comandas… con cuánto paga." (19,5 a 25,5 s). Mitad de abajo: caen comandas de papel crema con borde dentado arriba y abajo, una detrás de otra, y se ordenan en una pila prolija. Cada una con tres renglones legibles en IBM Plex Mono: "Doble cheddar · sin cebolla", "Av. Siempre Viva 123", "Abona con $20.000". Un tilde verde #1F4A38 chico en cada una. Contador "12 comandas". Ahora la mitad de arriba queda quieta.
-6. "Veintidós en punto… El sin cebolla quedó en un audio." (25,5 a 32 s). El reloj salta a 22:00. Mitad de arriba: "pedido 7 de 12" en IBM Plex Mono; un ícono de micrófono con la etiqueta "sin cebolla" tachada en ember, que se va hundiendo debajo de burbujas nuevas.
-7. "La de la derecha ya despachó al cadete…" (32 a 36,5 s). Mitad de abajo: un cadete de línea en moto sale de la fachada y cruza de izquierda a derecha con trazo de velocidad; lleva una comanda donde se lee la dirección y "cambio: $4.300".
-8. "Y el que esperó cuarenta minutos… ¿a cuál le pide?" (36,5 a 42,5 s). Mitad de arriba: un cliente de línea, de espaldas, mirando el celular, con un contador "esperando 40:00" en ember y "ejemplo" chico al lado. Al final de la frase vuelve la pantalla entera y aparece al centro, palabra por palabra: "¿A CUÁL LE PEDÍS?".
-9. "Misma burger, mismo barrio. Lo único distinto era cómo entraba el pedido." (42,5 a 47,5 s). Vuelve exactamente la imagen del tramo 1: las dos fachadas y las dos hamburguesas. Entre las dos se dibuja una flecha ember que señala la puerta de cada una: sobre la de la izquierda aparece un ícono de chat, sobre la de la derecha un ícono de link. Es el bucle con el principio.
-10. "Si tenés un local, comentá carta… hamburguesería de siempre." (47,5 a 55 s). Una caja de comentario genérica, sin logo de ninguna red, donde se tipea sola la palabra "CARTA", letra por letra, y un botón ember "Comentar" que late una vez. Abajo, en Schibsted Grotesk 600, crema: "Mandáselo a tu hamburguesería de siempre".
-
-MARCA
-- Fondo noche: degradé radial de #221B15 al centro a #100E0C en los bordes, grano al 3 % y viñeta suave.
-- Ember #F0A04B solo para los números, la palabra clave y los recuadros de foco. Verde #1F4A38 solo para los tildes de "salió bien". Todo lo demás en crema #F1EBDD.
-- Tipografías de Google Fonts y ninguna otra: Big Shoulders Display 800 para los titulares grandes, Schibsted Grotesk 600-700 para etiquetas y subtítulos, IBM Plex Mono 600 para horas, precios, contadores y la comanda.
-- Íconos de línea en crema, trazo de 4 px, que se dibujan al aparecer.
-- Prohibido: azul o violeta, neón, emojis, letras serif o script, logos de WhatsApp, Meta, Instagram, TikTok, PedidosYa o Rappi, y el logo de VivoMenu.
-
-SUBTÍTULOS
-- Toda la voz, palabra por palabra, en bloques de 1 a 3 palabras, en MAYÚSCULAS, Schibsted Grotesk 800 de 72 a 80 px, crema con contorno #100E0C de 6 px y sombra.
-- Pop en cada palabra: escala 0,85 → 1,08 → 1,0 en 6 cuadros.
-- Una palabra clave por bloque como máximo, en ember y un 20 % más grande: UNA, INVENTADAS, VEINTIUNA TREINTA, DOCE, CHATS, OCHO, COMANDAS, ARMADAS, SIETE, CEBOLLA, CADETE, CUARENTA, CUÁL, ENTRABA, CARTA.
-- Posición base entre y = 1300 e y = 1460; en los tramos de pantalla partida, subilos al borde entre las dos mitades (y = 940 a 1000) con un fondo noche al 70 % detrás para que no tapen las escenas.
-- Zonas seguras: 220 px arriba, 440 px abajo y 130 px a la derecha.
-
-RITMO
-- Un cambio visual cada 2,5 s como máximo.
-- Contadores animados en todos los números.
-- Transiciones de barrido de 6 a 8 cuadros entre tramos.
-- El final empalma con el principio: el tramo 9 repite la imagen del 1, para que el bucle invite a verlo de nuevo.
-
-SONIDO
-- Música, si hay, a −20 dB con ducking bajo la voz y un corte seco de 0,3 s antes de "Misma burger, mismo barrio".
-- Efectos entre −12 y −18 dB: un "pop" por burbuja de chat (cada vez más seguidos), un "ding" de pedido por comanda, un tic-tac suave en el reloj, un whoosh en la moto.
+PASO 4 — REVISAR Y RENDERIZAR
+1. npx hyperframes check sin errores.
+2. npx hyperframes snapshot cada 1,5 s y miralos en tamaño celular: si en algún cuadro no cambió nada respecto del anterior, sumá movimiento ahí.
+3. Render de prueba de los primeros 5 s; si está bien, el render completo: npx hyperframes render -o renders/reel-01.mp4
+4. portada.jpg: un cuadro del tramo 1 con «MISMA BURGER. CAMBIA UNA COSA.» dentro del recorte central de 1080×1440.
+5. Decime qué cambiaste de la tabla y por qué.
 
 REGLAS QUE NO SE ROMPEN
-- No inventes textos, números ni funciones fuera de este guion.
-- Los números de esta historia son de ejemplo: "8 mensajes" y "esperando 40:00" llevan "ejemplo" al lado, y "locales inventados" se lee en el tramo 2.
-- Ninguna interfaz de una app real: ni de WhatsApp ni de VivoMenu.
-- Sin intro, sin logo al principio y sin placa final.
-
-ENTREGABLES
-1. Primero un render de prueba de los primeros 5 segundos, para aprobarlo.
-2. Después reel-01-dos-hamburgueserias.mp4: H.264, 1080×1920, 30 fps, unos 15 Mbps, audio AAC a 48 kHz.
-3. portada.jpg de 1080×1920 con la imagen del tramo 1 y "MISMA BURGER. CAMBIA UNA COSA." dentro del recorte central de 1080×1440, por si no hay portada de Nano Banana.
-4. reel-01.srt.
-5. La lista de lo que faltó o cambiaste.
-
-CONTROL DE CALIDAD
-- El primer cuadro ya se mueve y ya tiene el texto del gancho.
-- Ningún tramo de más de 2,5 s sin un cambio.
-- Cada cosa que nombra la voz está en pantalla en ese momento.
-- Los subtítulos no tapan las escenas ni quedan debajo de la interfaz de Instagram.
-- Miralo en tamaño de celular: ¿en qué segundo se iría alguien? Si hay uno, proponé el arreglo.
+No inventes textos, números ni funciones fuera de la tabla y del guion. Ninguna interfaz real de WhatsApp, Instagram, PedidosYa ni de VivoMenu (solo el logo al final). Sin intro ni logo al principio.
 ```
 
 ---
