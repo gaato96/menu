@@ -180,12 +180,7 @@ export function OrderCard({
         isDragging && "opacity-30",
       )}
     >
-      <div
-        className={cn(
-          "papel ticket shadow-ticket rounded-t-[14px] pt-4",
-          late && "border-l-4 border-l-ember",
-        )}
-      >
+      <div className="papel ticket shadow-ticket rounded-t-[14px] pt-4">
         {fresh && (
           <span className="absolute -top-2 right-4 rounded-full bg-ember px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#241b14] uppercase">
             Recién entra
