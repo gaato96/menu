@@ -11,9 +11,9 @@ export default async function NewBusinessPage() {
   await requireSuperadmin();
 
   return (
-    <main className="flex flex-1 flex-col gap-4 p-4">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-6 sm:px-8 sm:py-9">
       <div>
-        <Link href="/admin" className="text-sm text-brand underline underline-offset-2">
+        <Link href="/admin" className="eyebrow hover:text-ink-900">
           ← Negocios
         </Link>
         <h1 className="display text-4xl text-ink-900 sm:text-5xl">

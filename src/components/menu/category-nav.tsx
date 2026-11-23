@@ -53,7 +53,7 @@ export function CategoryNav({
     <nav
       ref={navRef}
       aria-label="Categorías"
-      className="scrollbar-none sticky top-0 z-10 flex gap-2 overflow-x-auto border-b border-ink-100 bg-white/95 px-4 py-2.5 backdrop-blur"
+      className="scrollbar-none sticky top-0 z-10 flex gap-6 overflow-x-auto border-b border-ink-200 bg-ink-50/95 px-5 backdrop-blur"
     >
       {categories.map((category) => (
         <a
@@ -67,8 +67,8 @@ export function CategoryNav({
               ?.scrollIntoView({ behavior: "smooth", block: "start" });
           }}
           className={cn(
-            "shrink-0 rounded-full px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors",
-            activeId === category.id ? "bg-brand text-brand-fg" : "bg-ink-100 text-ink-700",
+            "display flex min-h-14 shrink-0 items-center border-b-[3px] text-xl whitespace-nowrap transition-colors",
+            activeId === category.id ? "border-brand text-ink-900" : "border-transparent text-ink-500",
           )}
         >
           {category.name}

@@ -3,6 +3,7 @@ import { AlertTriangle, Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/field";
 import { requireModule, requireStaff } from "@/lib/auth/context";
+import { PageHeader } from "@/components/ui/page-header";
 import { fetchStaffMenu } from "@/lib/menu/staff-queries";
 import { createClient } from "@/lib/supabase/server";
 
@@ -25,13 +26,11 @@ export default async function StockPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 sm:px-8 sm:py-9">
-      <div>
-        <h1 className="display text-4xl text-ink-900 sm:text-5xl">Stock</h1>
-        <p className="text-sm text-ink-500">
-          Por producto, sin recetas ni insumos. Un producto sin cantidad cargada no lleva la
-          cuenta — el menú se comporta igual que siempre.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow={`${tracked.length} con stock · ${tracked.filter((p) => p.stock_quantity !== null && p.stock_quantity <= p.low_stock_threshold).length} con poco`}
+        title="Stock"
+        description="Por producto, sin recetas ni insumos. Se descuenta al confirmar el pedido y vuelve si se cancela. Al llegar a cero, el producto sale de la carta solo."
+      />
 
       {tracked.length === 0 && (
         <p className="rounded-card border border-dashed border-ink-200 p-6 text-center text-sm text-ink-500">
@@ -40,22 +39,28 @@ export default async function StockPage() {
       )}
 
       {tracked.length > 0 && (
-        <div className="overflow-hidden rounded-card border border-ink-200 bg-surface">
-          <ul className="divide-y divide-ink-100">
+        <div>
+          <ul className="divide-y divide-ink-200 border-y border-ink-200">
             {tracked.map((product) => {
               const low =
                 product.stock_quantity !== null && product.stock_quantity <= product.low_stock_threshold;
               return (
-                <li key={product.id} className="flex items-center gap-3 p-3">
+                <li key={product.id} className="flex items-center gap-3 px-1 py-3">
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-ink-900">{product.name}</p>
                     <p className="text-xs text-ink-500">{product.categoryName}</p>
                   </div>
 
                   {low && (
-                    <span className="flex items-center gap-1 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-medium text-warning">
+                    <span
+                      className={
+                        product.stock_quantity === 0
+                          ? "flex items-center gap-1 rounded-full bg-danger-soft px-2.5 py-0.5 text-xs font-semibold text-danger"
+                          : "flex items-center gap-1 rounded-full bg-warning-soft px-2.5 py-0.5 text-xs font-semibold text-warning"
+                      }
+                    >
                       <AlertTriangle className="size-3.5" aria-hidden />
-                      Bajo
+                      {product.stock_quantity === 0 ? "Agotado" : "Queda poco"}
                     </span>
                   )}
 

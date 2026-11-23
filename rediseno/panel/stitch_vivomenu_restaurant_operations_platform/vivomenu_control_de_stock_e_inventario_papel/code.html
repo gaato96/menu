@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-background": "#e8e1dd", "on-primary": "#093827", "primary-container": "#1f4a38", "surface-container": "#221f1d", "on-tertiary-fixed": "#341100", "secondary-fixed": "#ffdcbe", "error": "#ffb4ab", "outline": "#8b938d", "tertiary-fixed-dim": "#ffb692", "surface-dim": "#151311", "on-error": "#690005", "secondary": "#ffb871", "on-tertiary": "#552000", "surface-variant": "#373432", "surface-container-low": "#1d1b19", "surface-bright": "#3c3936", "on-primary-container": "#8cb9a2", "primary": "#a3d1b9", "primary-fixed-dim": "#a3d1b9", "on-tertiary-container": "#fb945e", "outline-variant": "#414944", "on-primary-fixed": "#002114", "tertiary-fixed": "#ffdbcb", "error-container": "#93000a", "surface-container-highest": "#373432", "secondary-fixed-dim": "#ffb871", "on-tertiary-fixed-variant": "#793100", "secondary-container": "#995900", "tertiary-container": "#722d00", "on-secondary-fixed-variant": "#6a3c00", "on-secondary": "#4a2800", "surface-container-high": "#2c2927", "tertiary": "#ffb692", "surface": "#151311", "on-primary-fixed-variant": "#244f3c", "inverse-on-surface": "#33302d", "on-secondary-container": "#ffe3cc", "primary-fixed": "#beedd4", "on-secondary-fixed": "#2d1600", "on-surface-variant": "#c0c8c2", "on-error-container": "#ffdad6", "surface-tint": "#a3d1b9", "on-surface": "#e8e1dd", "background": "#151311", "surface-container-lowest": "#100e0c", "inverse-surface": "#e8e1dd", "inverse-primary": "#3c6753" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-kds": "1.5rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "space-md": "1rem", "space-xl": "2.5rem", "margin": "1.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-xs": "0.25rem" }, "fontFamily": { "label-lg": [ "Geist" ], "body-lg": [ "Geist" ], "headline-lg": [ "Anton" ], "headline-sm": [ "Anton" ], "body-md": [ "Geist" ], "data-mono-md": [ "JetBrains Mono" ], "label-md": [ "Geist" ], "headline-md": [ "Anton" ], "headline-lg-mobile": [ "Anton" ], "headline-xl-mobile": [ "Anton" ], "data-mono-lg": [ "JetBrains Mono" ], "body-sm": [ "Geist" ], "headline-xl": [ "Anton" ], "data-mono-sm": [ "JetBrains Mono" ] }, "fontSize": { "label-lg": [ "14px", { "lineHeight": "20px", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "headline-lg": [ "40px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-sm": [ "20px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "400" } ], "body-md": [ "15px", { "lineHeight": "22px", "fontWeight": "400" } ], "data-mono-md": [ "14px", { "lineHeight": "18px", "fontWeight": "500" } ], "label-md": [ "12px", { "lineHeight": "16px", "fontWeight": "600" } ], "headline-md": [ "28px", { "lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-lg-mobile": [ "28px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-xl-mobile": [ "36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "data-mono-lg": [ "18px", { "lineHeight": "22px", "fontWeight": "600" } ], "body-sm": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-xl": [ "56px", { "lineHeight": "60px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "data-mono-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ] } } } };</script></head><body class="bg-surface-container-lowest font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.6)]"><div class="h-16 w-full px-gutter-kds flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface">BURGER HOUSE</span><span class="font-label-md text-label-md uppercase px-space-sm py-0.5 rounded-full bg-primary-container text-on-primary-container tracking-wider flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>ABIERTO</span></div><div class="h-6 w-px bg-surface-variant hidden sm:block"></div><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant uppercase hidden md:inline-block tracking-tight">TURNO NOCHE #42</span></div><nav class="flex items-center gap-space-xs p-1 bg-surface-container-low rounded-lg" data-active-classes="bg-primary-container text-on-primary-container font-label-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="comandas" href="#">COMANDAS</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="caja" href="#">CAJA</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="salon" href="#">SALÓN</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="arqueo" href="#">ARQUEO</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-1.5 rounded-lg"><span class="font-data-mono-lg text-data-mono-lg text-secondary font-semibold">21:34</span><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">TUC</span></div><div class="flex items-center gap-space-xs"><button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Sonido activado" type="button"><span class="material-symbols-outlined text-[20px] text-on-surface">volume_up</span></button><button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-primary transition-colors" title="Conexión Push en vivo" type="button"><span class="material-symbols-outlined text-[20px] text-primary">sync_saved_locally</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<!-- PAPEL SURFACE CANVAS -->
+<div class="w-full bg-[#F1EBDD] text-[#241B14] p-4 sm:p-6 lg:p-10 font-body-md transition-colors selection:bg-[#1F4A38] selection:text-[#FAF6EE]">
+<!-- SUB-NAV / CONTEXT STRIP -->
+<div class="flex flex-col md:flex-row md:items-center justify-between pb-6 gap-4">
+<div>
+<div class="flex items-center gap-2 font-data-mono-sm text-data-mono-sm tracking-wider uppercase opacity-75">
+<span class="inline-block w-2 h-2 rounded-full bg-[#1F4A38]"></span>
+<span>CARTA DIGITAL / CONTROL DE INVENTARIO</span>
+<span class="opacity-40">/</span>
+<span class="text-[#722D00] font-semibold">TURNO NOCHE EN VIVO</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg uppercase tracking-tight text-[#241B14] mt-1">
+          CONTROL DE STOCK EN VIVO
+        </h1>
+<p class="font-body-sm text-body-sm text-[#4A2800] max-w-2xl mt-1">
+          El stock se descuenta al confirmar comanda y vuelve automáticamente si el pedido se cancela. Sincronizado en tiempo real con KDS, Mostrador y Menú QR.
+        </p>
+</div>
+<!-- BADGES & LIVE INDICATORS -->
+<div class="flex flex-wrap items-center gap-2 font-data-mono-sm text-data-mono-sm">
+<div class="flex items-center gap-2 bg-[#FAF6EE] px-3 py-2 rounded shadow-sm text-[#241B14]">
+<span class="material-symbols-outlined text-[18px] text-[#1F4A38]">precision_manufacturing</span>
+<span class="font-semibold">8 artículos bajo control automático</span>
+</div>
+<div class="flex items-center gap-2 bg-[#FAF6EE] px-3 py-2 rounded shadow-sm text-[#241B14]">
+<span class="material-symbols-outlined text-[18px] text-[#722D00]">sensors</span>
+<span>KDS &amp; Salón: <strong class="text-[#1F4A38]">EN LÍNEA</strong></span>
+</div>
+</div>
+</div>
+<!-- MAIN KPI STATS STRIP -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+<div class="bg-[#FAF6EE] p-4 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between font-label-md text-label-md uppercase opacity-70">
+<span>Artículos Críticos</span>
+<span class="material-symbols-outlined text-[20px] text-[#FFB871]">warning</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-data-mono-lg text-headline-md font-bold text-[#722D00]">5</span>
+<span class="font-body-sm text-body-sm opacity-70">bajo umbral mínimo</span>
+</div>
+<div class="w-full bg-[#E5DCCB] h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-[#FFB871] h-full w-[35%]"></div>
+</div>
+</div>
+<div class="bg-[#FAF6EE] p-4 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between font-label-md text-label-md uppercase opacity-70">
+<span>Agotados / Pausados</span>
+<span class="material-symbols-outlined text-[20px] text-[#93000A]">block</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-data-mono-lg text-headline-md font-bold text-[#93000A]">2</span>
+<span class="font-body-sm text-body-sm text-[#93000A]">despublicados en WhatsApp</span>
+</div>
+<div class="w-full bg-[#E5DCCB] h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-[#93000A] h-full w-[15%]"></div>
+</div>
+</div>
+<div class="bg-[#FAF6EE] p-4 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between font-label-md text-label-md uppercase opacity-70">
+<span>Rotación Turno Noche</span>
+<span class="material-symbols-outlined text-[20px] text-[#1F4A38]">trending_up</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-data-mono-lg text-headline-md font-bold text-[#1F4A38]">142</span>
+<span class="font-body-sm text-body-sm opacity-70">porciones despachadas</span>
+</div>
+<div class="w-full bg-[#E5DCCB] h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-[#1F4A38] h-full w-[78%]"></div>
+</div>
+</div>
+<div class="bg-[#FAF6EE] p-4 rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between font-label-md text-label-md uppercase opacity-70">
+<span>Último Lote Ingresado</span>
+<span class="material-symbols-outlined text-[20px] text-[#241B14]">local_shipping</span>
+</div>
+<div class="mt-2 flex items-baseline gap-2">
+<span class="font-data-mono-md text-data-mono-lg font-bold text-[#241B14]">#092 PAN</span>
+<span class="font-data-mono-sm text-data-mono-sm opacity-70">18:30 hs</span>
+</div>
+<span class="font-body-sm text-body-sm opacity-60 mt-3 truncate">+50 Panes Brioche La Unión</span>
+</div>
+</div>
+<!-- SEARCH, FILTER TABS & BULK ACTIONS -->
+<div class="bg-[#FAF6EE] p-4 rounded-xl shadow-sm mb-6 flex flex-col xl:flex-row gap-4 items-stretch xl:items-center justify-between">
+<!-- Segmented Category Filters -->
+<div class="flex flex-wrap items-center gap-1.5 p-1 bg-[#E8E0CE] rounded-lg">
+<button class="px-3 py-1.5 rounded-md font-label-md text-label-md uppercase bg-[#241B14] text-[#FAF6EE] shadow-sm transition-all" type="button">
+          Todos (24)
+        </button>
+<button class="px-3 py-1.5 rounded-md font-label-md text-label-md uppercase bg-transparent text-[#241B14] hover:bg-[#DCD3C0] transition-all flex items-center gap-1.5" type="button">
+<span class="w-2 h-2 rounded-full bg-[#FFB871]"></span>
+<span>Queda poco (5)</span>
+</button>
+<button class="px-3 py-1.5 rounded-md font-label-md text-label-md uppercase bg-transparent text-[#241B14] hover:bg-[#DCD3C0] transition-all flex items-center gap-1.5" type="button">
+<span class="w-2 h-2 rounded-full bg-[#93000A]"></span>
+<span>Agotados (2)</span>
+</button>
+<div class="h-4 w-px bg-[#C8BEAA] mx-1 hidden sm:block"></div>
+<button class="px-2.5 py-1.5 rounded font-label-md text-label-md text-[#4A2800] hover:text-[#241B14]" type="button">
+          Smash Burgers
+        </button>
+<button class="px-2.5 py-1.5 rounded font-label-md text-label-md text-[#4A2800] hover:text-[#241B14]" type="button">
+          Bebidas
+        </button>
+<button class="px-2.5 py-1.5 rounded font-label-md text-label-md text-[#4A2800] hover:text-[#241B14]" type="button">
+          Panadería
+        </button>
+</div>
+<!-- Search and Secondary Action Buttons -->
+<div class="flex flex-wrap items-center gap-3">
+<div class="relative flex-1 min-w-[240px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-[#4A2800] opacity-60">search</span>
+<input class="w-full pl-9 pr-3 py-2 bg-[#F1EBDD] text-[#241B14] placeholder-[#4A2800]/50 rounded-lg font-body-sm text-body-sm outline-none focus:ring-2 focus:ring-[#1F4A38] shadow-inner" placeholder="Buscar insumo, carne, pan o plato..." type="text"/>
+</div>
+<button class="px-4 py-2 bg-[#1F4A38] hover:bg-[#093827] text-[#FAF6EE] font-label-lg text-label-lg rounded-lg shadow-sm flex items-center gap-2 transition-transform active:translate-y-0.5" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>+ Ajuste manual de lote</span>
+</button>
+<button class="px-3 py-2 bg-[#FAF6EE] hover:bg-[#E8E0CE] text-[#241B14] rounded-lg shadow-sm flex items-center gap-2 font-label-lg text-label-lg transition-colors" title="Descargar planilla de conteo para imprimir" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span class="hidden sm:inline">Planilla de Conteo</span>
+</button>
+</div>
+</div>
+<!-- MAIN TWO-COLUMN CONTENT: HIGH-DENSITY INVENTORY TABLE + AUTOMATION CONTROL ASIDE -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+<!-- INVENTORY TABLE CONTAINER (SPAN 9) -->
+<div class="xl:col-span-9 bg-[#FAF6EE] rounded-xl shadow-md overflow-hidden">
+<div class="p-4 bg-[#EBE3D3] flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-[#1F4A38]">receipt_long</span>
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider text-[#241B14]">PLANILLA TÉCNICA DE EXISTENCIAS</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-[#4A2800] uppercase">Última sync: hace 12s</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm border-collapse">
+<thead>
+<tr class="bg-[#F5F0E4] text-[#241B14] font-label-md text-label-md uppercase tracking-wider">
+<th class="py-3 px-4">PLATO / INSUMO</th>
+<th class="py-3 px-4 text-center">UNIDADES ACTUALES</th>
+<th class="py-3 px-4">UMBRAL MÍNIMO</th>
+<th class="py-3 px-4">ESTADO</th>
+<th class="py-3 px-4">ÚLTIMO MOVIMIENTO</th>
+<th class="py-3 px-4 text-right">ACCIONES RÁPIDAS (REPONER)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#E5DCCB]">
+<!-- ITEM 1: Doble Bacon Smash -->
+<tr class="hover:bg-[#F3EDE0] transition-colors">
+<td class="py-3.5 px-4">
+<div class="font-label-lg text-label-lg font-bold text-[#241B14]">Doble Bacon Smash</div>
+<div class="font-body-sm text-body-sm text-[#4A2800]/80">Porción preparada · Cocina caliente</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="font-data-mono-lg text-headline-sm font-bold text-[#1F4A38] flex items-baseline justify-center gap-1">
+<span>38</span>
+<span class="font-data-mono-sm text-data-mono-sm font-normal text-[#241B14]/70">porc.</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-data-mono-sm text-data-mono-sm bg-[#EAE2D2] px-2 py-1 rounded text-[#241B14]">Mín. 10 u.</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1F4A38] text-[#FAF6EE] font-label-md text-label-md uppercase">
+<span class="material-symbols-outlined text-[14px]">check</span>
+<span>Bien</span>
+</span>
+</td>
+<td class="py-3.5 px-4 font-data-mono-sm text-data-mono-sm text-[#4A2800]">
+<span class="text-[#93000A] font-bold">−2</span> · pedido #0148 (hace 4m)
+                </td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="px-2 py-1 bg-[#EAE2D2] hover:bg-[#DCD3C0] text-[#241B14] rounded font-data-mono-sm text-data-mono-sm font-semibold active:scale-95 transition-transform" onclick="alert('Se sumaron 5 porciones a Doble Bacon Smash')">+5</button>
+<button class="px-2 py-1 bg-[#EAE2D2] hover:bg-[#DCD3C0] text-[#241B14] rounded font-data-mono-sm text-data-mono-sm font-semibold active:scale-95 transition-transform" onclick="alert('Se sumaron 10 porciones a Doble Bacon Smash')">+10</button>
+<button class="px-2.5 py-1 bg-[#1F4A38] hover:bg-[#093827] text-[#FAF6EE] rounded font-label-md text-label-md flex items-center gap-1 shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[14px]">add</span> Reponer
+                    </button>
+</div>
+</td>
+</tr>
+<!-- ITEM 2: Medallón 110g Blend Especial -->
+<tr class="hover:bg-[#F3EDE0] transition-colors">
+<td class="py-3.5 px-4">
+<div class="font-label-lg text-label-lg font-bold text-[#241B14]">Medallón 110g Blend Especial</div>
+<div class="font-body-sm text-body-sm text-[#4A2800]/80">Unidades crudas congeladas · Cámara 1</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="font-data-mono-lg text-headline-sm font-bold text-[#722D00] flex items-baseline justify-center gap-1">
+<span>14</span>
+<span class="font-data-mono-sm text-data-mono-sm font-normal text-[#241B14]/70">u.</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-data-mono-sm text-data-mono-sm bg-[#EAE2D2] px-2 py-1 rounded text-[#241B14]">Mín. 15 u.</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFDCBE] text-[#722D00] font-label-md text-label-md uppercase font-semibold">
+<span class="material-symbols-outlined text-[14px]">priority_high</span>
+<span>Queda poco</span>
+</span>
+</td>
+<td class="py-3.5 px-4 font-data-mono-sm text-data-mono-sm text-[#4A2800]">
+<span class="text-[#93000A] font-bold">−1</span> · pedido #0147 (hace 18m)
+                </td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="px-2 py-1 bg-[#EAE2D2] hover:bg-[#DCD3C0] text-[#241B14] rounded font-data-mono-sm text-data-mono-sm font-semibold active:scale-95 transition-transform">+10</button>
+<button class="px-2 py-1 bg-[#EAE2D2] hover:bg-[#DCD3C0] text-[#241B14] rounded font-data-mono-sm text-data-mono-sm font-semibold active:scale-95 transition-transform">+25</button>
+<button class="px-2.5 py-1 bg-[#1F4A38] hover:bg-[#093827] text-[#FAF6EE] rounded font-label-md text-label-md flex items-center gap-1 shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[14px]">add</span> Reponer
+                    </button>
+</div>
+</td>
+</tr>
+<!-- ITEM 3: Pan Brioche de Papa -->
+<tr class="hover:bg-[#F3EDE0] transition-colors bg-[#FFB871]/10">
+<td class="py-3.5 px-4">
+<div class="font-label-lg text-label-lg font-bold text-[#241B14]">Pan Brioche de Papa</div>
+<div class="font-body-sm text-body-sm text-[#4A2800]/80">Unidades · Panadería La Unión</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="font-data-mono-lg text-headline-sm font-bold text-[#722D00] flex items-baseline justify-center gap-1 animate-pulse">
+<span>4</span>
+<span class="font-data-mono-sm text-data-mono-sm font-normal text-[#241B14]/70">u.</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-data-mono-sm text-data-mono-sm bg-[#EAE2D2] px-2 py-1 rounded text-[#241B14]">Mín. 8 u.</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFB871] text-[#241B14] font-label-md text-label-md uppercase font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>Queda poco</span>
+</span>
+</td>
+<td class="py-3.5 px-4 font-data-mono-sm text-data-mono-sm text-[#4A2800]">
+<span class="text-[#93000A] font-bold">−4</span> · pedido #0145 (hace 45m)
+                </td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="px-2 py-1 bg-[#EAE2D2] hover:bg-[#DCD3C0] text-[#241B14] rounded font-data-mono-sm text-data-mono-sm font-semibold active:scale-95 transition-transform">+20</button>
+<button class="px-2 py-1 bg-[#EAE2D2] hover:bg-[#DCD3C0] text-[#241B14] rounded font-data-mono-sm text-data-mono-sm font-semibold active:scale-95 transition-transform">+50</button>
+<button class="px-2.5 py-1 bg-[#1F4A38] hover:bg-[#093827] text-[#FAF6EE] rounded font-label-md text-label-md flex items-center gap-1 shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[14px]">add</span> Reponer
+                    </button>
+</div>
+</td>
+</tr>
+<!-- ITEM 4: Smash Clásica Simple -->
+<tr class="hover:bg-[#F3EDE0] transition-colors bg-[#FFDAD6]/30">
+<td class="py-3.5 px-4">
+<div class="font-label-lg text-label-lg font-bold text-[#93000A] line-through">Smash Clásica Simple</div>
+<div class="font-body-sm text-body-sm text-[#93000A]">Pausado en carta digital automáticamente</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="font-data-mono-lg text-headline-sm font-bold text-[#93000A] flex items-baseline justify-center gap-1">
+<span>0</span>
+<span class="font-data-mono-sm text-data-mono-sm font-normal text-[#93000A]">porc.</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-data-mono-sm text-data-mono-sm bg-[#EAE2D2] px-2 py-1 rounded text-[#241B14]">Mín. 10 u.</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#93000A] text-[#FAF6EE] font-label-md text-label-md uppercase font-bold">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+<span>Agotado · Pausado</span>
+</span>
+</td>
+<td class="py-3.5 px-4 font-data-mono-sm text-data-mono-sm text-[#4A2800]">
+<span class="text-[#93000A] font-bold">−1</span> · pedido #0144 (hace 58m)
+                </td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="px-2.5 py-1 bg-[#1F4A38] hover:bg-[#093827] text-[#FAF6EE] rounded font-label-md text-label-md flex items-center gap-1 shadow-sm active:scale-95 transition-transform" onclick="alert('Smash Clásica reactivada con 15 porciones.')">
+<span class="material-symbols-outlined text-[14px]">replay</span> Reactivar con +15
+                    </button>
+</div>
+</td>
+</tr>
+<!-- ITEM 5: Cerveza Norte 1L (Vidrio) -->
+<tr class="hover:bg-[#F3EDE0] transition-colors">
+<td class="py-3.5 px-4">
+<div class="font-label-lg text-label-lg font-bold text-[#241B14]">Cerveza Norte 1L (Vidrio)</div>
+<div class="font-body-sm text-body-sm text-[#4A2800]/80">Botellas de vidrio 1000cc · Heladera salón</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="font-data-mono-lg text-headline-sm font-bold text-[#1F4A38] flex items-baseline justify-center gap-1">
+<span>12</span>
+<span class="font-data-mono-sm text-data-mono-sm font-normal text-[#241B14]/70">bot.</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-data-mono-sm text-data-mono-sm bg-[#EAE2D2] px-2 py-1 rounded text-[#241B14]">Mín. 6 u.</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1F4A38] text-[#FAF6EE] font-label-md text-label-md uppercase">
+<span class="material-symbols-outlined text-[14px]">check</span>
+<span>Bien</span>
+</span>
+</td>
+<td class="py-3.5 px-4 font-data-mono-sm text-data-mono-sm text-[#4A2800]">
+<span class="text-[#93000A] font-bold">−1</span> · pedido #0142 (hace 1h 36m)
+                </td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="px-2 py-1 bg-[#EAE2D2] hover:bg-[#DCD3C0] text-[#241B14] rounded font-data-mono-sm text-data-mono-sm font-semibold active:scale-95 transition-transform">+6</button>
+<button class="px-2 py-1 bg-[#EAE2D2] hover:bg-[#DCD3C0] text-[#241B14] rounded font-data-mono-sm text-data-mono-sm font-semibold active:scale-95 transition-transform">+12</button>
+<button class="px-2.5 py-1 bg-[#1F4A38] hover:bg-[#093827] text-[#FAF6EE] rounded font-label-md text-label-md flex items-center gap-1 shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[14px]">add</span> Reponer
+                    </button>
+</div>
+</td>
+</tr>
+<!-- ITEM 6: Cheddar Feteado Barra -->
+<tr class="hover:bg-[#F3EDE0] transition-colors">
+<td class="py-3.5 px-4">
+<div class="font-label-lg text-label-lg font-bold text-[#241B14]">Cheddar Feteado Barra</div>
+<div class="font-body-sm text-body-sm text-[#4A2800]/80">Gramaje feteado (kg) · Heladera de línea</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="font-data-mono-lg text-headline-sm font-bold text-[#722D00] flex items-baseline justify-center gap-1">
+<span>6</span>
+<span class="font-data-mono-sm text-data-mono-sm font-normal text-[#241B14]/70">kg</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-data-mono-sm text-data-mono-sm bg-[#EAE2D2] px-2 py-1 rounded text-[#241B14]">Mín. 5 kg</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFDCBE] text-[#722D00] font-label-md text-label-md uppercase font-semibold">
+<span class="material-symbols-outlined text-[14px]">priority_high</span>
+<span>Queda poco</span>
+</span>
+</td>
+<td class="py-3.5 px-4 font-data-mono-sm text-data-mono-sm text-[#4A2800]">
+<span class="text-[#1F4A38] font-bold">+10</span> · ingreso lote #091 (17:10 hs)
+                </td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="px-2 py-1 bg-[#EAE2D2] hover:bg-[#DCD3C0] text-[#241B14] rounded font-data-mono-sm text-data-mono-sm font-semibold active:scale-95 transition-transform">+5 kg</button>
+<button class="px-2.5 py-1 bg-[#1F4A38] hover:bg-[#093827] text-[#FAF6EE] rounded font-label-md text-label-md flex items-center gap-1 shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[14px]">add</span> Reponer
+                    </button>
+</div>
+</td>
+</tr>
+<!-- ITEM 7: Panceta Ahumada Frita -->
+<tr class="hover:bg-[#F3EDE0] transition-colors bg-[#FFDAD6]/30">
+<td class="py-3.5 px-4">
+<div class="font-label-lg text-label-lg font-bold text-[#93000A] line-through">Panceta Ahumada Frita</div>
+<div class="font-body-sm text-body-sm text-[#93000A]">Extra bloqueado en comanderas</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="font-data-mono-lg text-headline-sm font-bold text-[#93000A] flex items-baseline justify-center gap-1">
+<span>0</span>
+<span class="font-data-mono-sm text-data-mono-sm font-normal text-[#93000A]">porc.</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-data-mono-sm text-data-mono-sm bg-[#EAE2D2] px-2 py-1 rounded text-[#241B14]">Mín. 12 u.</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#93000A] text-[#FAF6EE] font-label-md text-label-md uppercase font-bold">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+<span>Agotado · Pausado</span>
+</span>
+</td>
+<td class="py-3.5 px-4 font-data-mono-sm text-data-mono-sm text-[#4A2800]">
+<span class="text-[#93000A] font-bold">−3</span> · pedido #0139 (hace 2h)
+                </td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="px-2.5 py-1 bg-[#1F4A38] hover:bg-[#093827] text-[#FAF6EE] rounded font-label-md text-label-md flex items-center gap-1 shadow-sm active:scale-95 transition-transform" onclick="alert('Se preparó nuevo lote de panceta: +20 porciones.')">
+<span class="material-symbols-outlined text-[14px]">replay</span> Reactivar con +20
+                    </button>
+</div>
+</td>
+</tr>
+<!-- ITEM 8: Oklahoma Onion Smash -->
+<tr class="hover:bg-[#F3EDE0] transition-colors">
+<td class="py-3.5 px-4">
+<div class="font-label-lg text-label-lg font-bold text-[#241B14]">Oklahoma Onion Smash</div>
+<div class="font-body-sm text-body-sm text-[#4A2800]/80">Porción preparada · Cocina caliente</div>
+</td>
+<td class="py-3.5 px-4 text-center">
+<div class="font-data-mono-lg text-headline-sm font-bold text-[#1F4A38] flex items-baseline justify-center gap-1">
+<span>84</span>
+<span class="font-data-mono-sm text-data-mono-sm font-normal text-[#241B14]/70">porc.</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="font-data-mono-sm text-data-mono-sm bg-[#EAE2D2] px-2 py-1 rounded text-[#241B14]">Mín. 20 u.</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1F4A38] text-[#FAF6EE] font-label-md text-label-md uppercase">
+<span class="material-symbols-outlined text-[14px]">check</span>
+<span>Bien</span>
+</span>
+</td>
+<td class="py-3.5 px-4 font-data-mono-sm text-data-mono-sm text-[#4A2800]">
+<span class="text-[#93000A] font-bold">−2</span> · pedido #0146 (hace 22m)
+                </td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="px-2 py-1 bg-[#EAE2D2] hover:bg-[#DCD3C0] text-[#241B14] rounded font-data-mono-sm text-data-mono-sm font-semibold active:scale-95 transition-transform">+10</button>
+<button class="px-2.5 py-1 bg-[#1F4A38] hover:bg-[#093827] text-[#FAF6EE] rounded font-label-md text-label-md flex items-center gap-1 shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[14px]">add</span> Reponer
+                    </button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- TABLE FOOTER PAGINATION & SUMMARY -->
+<div class="p-4 bg-[#F5F0E4] flex flex-col sm:flex-row items-center justify-between gap-3 font-data-mono-sm text-data-mono-sm">
+<div class="flex items-center gap-3">
+<span>Mostrando 8 de 24 ítems configurados</span>
+<span class="opacity-40">•</span>
+<span class="text-[#1F4A38] font-bold">16 ítems en stock óptimo</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="px-3 py-1 bg-[#EAE2D2] hover:bg-[#DCD3C0] rounded text-[#241B14] font-semibold disabled:opacity-40" disabled="">Anterior</button>
+<span class="px-2 py-1 bg-[#241B14] text-[#FAF6EE] rounded">1</span>
+<button class="px-2 py-1 hover:bg-[#DCD3C0] rounded text-[#241B14]">2</button>
+<button class="px-2 py-1 hover:bg-[#DCD3C0] rounded text-[#241B14]">3</button>
+<button class="px-3 py-1 bg-[#EAE2D2] hover:bg-[#DCD3C0] rounded text-[#241B14] font-semibold">Siguiente</button>
+</div>
+</div>
+</div>
+<!-- SIDEBAR HELPER & OPERATIONAL TICKET CARDS (SPAN 3) -->
+<div class="xl:col-span-3 flex flex-col gap-6">
+<!-- AUTOMATION HELPER RECEIPT CARD (Paper cutout aesthetic) -->
+<div class="bg-[#FAF6EE] p-5 rounded-t-xl rounded-b-none shadow-md relative">
+<!-- Sawtooth receipt bottom visual element -->
+<div class="absolute -bottom-2 left-0 right-0 h-2 bg-repeat-x bg-[length:12px_8px]" style="background-image: radial-gradient(circle at 6px 0, transparent 6px, #FAF6EE 7px);"></div>
+<div class="flex items-center gap-2 pb-3 mb-3 border-b border-dashed border-[#DED2BD]">
+<span class="material-symbols-outlined text-[20px] text-[#722D00]">smart_toy</span>
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider text-[#241B14]">AUTOMATIZACIÓN</span>
+</div>
+<p class="font-body-sm text-body-sm text-[#4A2800] leading-relaxed mb-4">
+            Cuando un plato llega a <strong>0 unidades</strong> se pausa de inmediato en WhatsApp Bot, Menú QR y delivery externo para evitar cancelaciones durante el servicio pico.
+          </p>
+<!-- Toggles -->
+<div class="space-y-3 pt-2 border-t border-dashed border-[#DED2BD]">
+<label class="flex items-start gap-3 cursor-pointer group">
+<input checked="" class="mt-1 w-4 h-4 rounded text-[#1F4A38] focus:ring-[#1F4A38] accent-[#1F4A38]" type="checkbox"/>
+<div class="font-body-sm text-body-sm">
+<span class="font-bold text-[#241B14] block">Avisar en KDS plancha</span>
+<span class="text-[#4A2800]/70 text-[12px] leading-tight block">Sonido de alerta cuando queden menos de 5 unidades.</span>
+</div>
+</label>
+<label class="flex items-start gap-3 cursor-pointer group">
+<input checked="" class="mt-1 w-4 h-4 rounded text-[#1F4A38] focus:ring-[#1F4A38] accent-[#1F4A38]" type="checkbox"/>
+<div class="font-body-sm text-body-sm">
+<span class="font-bold text-[#241B14] block">Auto-pausa en Carta QR</span>
+<span class="text-[#4A2800]/70 text-[12px] leading-tight block">Ocultar opciones que lleven ingredientes en 0.</span>
+</div>
+</label>
+<label class="flex items-start gap-3 cursor-pointer group">
+<input class="mt-1 w-4 h-4 rounded text-[#1F4A38] focus:ring-[#1F4A38] accent-[#1F4A38]" type="checkbox"/>
+<div class="font-body-sm text-body-sm">
+<span class="font-bold text-[#241B14] block">Notificar a compras por WhatsApp</span>
+<span class="text-[#4A2800]/70 text-[12px] leading-tight block">Envía mensaje automático a proveedores predeterminados.</span>
+</div>
+</label>
+</div>
+<!-- Quick Action -->
+<button class="w-full mt-5 py-2.5 bg-[#241B14] hover:bg-[#151311] text-[#FAF6EE] font-label-md text-label-md uppercase tracking-wider rounded-lg shadow-sm flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Configurar Umbrales</span>
+</button>
+</div>
+<!-- REAL-TIME AUDIT LOG / RECENT ADJUSTMENTS -->
+<div class="bg-[#FAF6EE] p-5 rounded-xl shadow-md">
+<div class="flex items-center justify-between pb-3 mb-3 border-b border-[#E5DCCB]">
+<span class="font-label-lg text-label-lg font-bold text-[#241B14] uppercase">MOVIMIENTOS EN VIVO</span>
+<span class="w-2 h-2 rounded-full bg-[#1F4A38] animate-ping"></span>
+</div>
+<div class="space-y-3 font-data-mono-sm text-data-mono-sm">
+<div class="p-2.5 bg-[#F1EBDD] rounded flex flex-col gap-1">
+<div class="flex justify-between font-semibold">
+<span class="text-[#93000A]">−2 Doble Bacon</span>
+<span class="opacity-60">21:30</span>
+</div>
+<span class="font-body-sm text-body-sm text-[#4A2800]/80 text-[12px]">Comanda #0148 · Mesa 04</span>
+</div>
+<div class="p-2.5 bg-[#F1EBDD] rounded flex flex-col gap-1">
+<div class="flex justify-between font-semibold">
+<span class="text-[#93000A]">−1 Medallón 110g</span>
+<span class="opacity-60">21:16</span>
+</div>
+<span class="font-body-sm text-body-sm text-[#4A2800]/80 text-[12px]">Comanda #0147 · PedidosYa</span>
+</div>
+<div class="p-2.5 bg-[#F1EBDD] rounded flex flex-col gap-1">
+<div class="flex justify-between font-semibold">
+<span class="text-[#1F4A38]">+50 Pan Brioche</span>
+<span class="opacity-60">18:30</span>
+</div>
+<span class="font-body-sm text-body-sm text-[#4A2800]/80 text-[12px]">Recepción Lote #092 · Turno Tarde</span>
+</div>
+</div>
+<a class="inline-flex items-center gap-1.5 mt-4 text-[#1F4A38] font-label-md text-label-md hover:underline" href="#">
+<span>Ver historial de auditoría completo</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-md"><div class="w-full px-gutter-kds flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-data-mono-sm text-data-mono-sm"><div class="flex items-center gap-space-sm"><span>VIVOMENU POS v2.6.4</span><span>•</span><span class="text-primary">SISTEMA EN LÍNEA</span><span>•</span><span>SUCURSAL CENTRO</span></div><div class="flex items-center gap-space-md"><span>PUNTO DE VENTA CAJA 01</span><span>TERMINAL FISCAL ACTIVA</span></div></div></footer></body></html>

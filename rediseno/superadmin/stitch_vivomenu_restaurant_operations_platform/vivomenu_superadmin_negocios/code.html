@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;family=Big+Shoulders+Display:wght@700;900&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed": "#341100", "secondary-container": "#ffac56", "surface-dim": "#e8d7cb", "background": "#fff8f5", "secondary-fixed-dim": "#ffb871", "tertiary-fixed": "#ffdbcb", "outline": "#717973", "error-container": "#ffdad6", "on-tertiary-container": "#fb945e", "surface-container-highest": "#f1dfd4", "inverse-on-surface": "#ffede2", "on-primary-fixed-variant": "#244f3c", "surface-bright": "#fff8f5", "error": "#ba1a1a", "on-background": "#231a13", "on-secondary-container": "#724100", "surface-container-high": "#f7e5d9", "primary": "#033323", "on-error": "#ffffff", "outline-variant": "#c0c8c2", "inverse-primary": "a3d1b9", "on-primary": "#ffffff", "on-primary-container": "#8cb9a2", "surface-container": "#fdeadf", "primary-fixed-dim": "#a3d1b9", "on-tertiary": "#ffffff", "surface-container-low": "#fff1e9", "on-primary-fixed": "#002114", "primary-container": "#1f4a38", "secondary": "#8b5000", "on-surface": "#231a13", "secondary-fixed": "#ffdcbe", "surface": "#fff8f5", "tertiary-fixed-dim": "#ffb692", "on-secondary-fixed-variant": "#6a3c00", "on-tertiary-fixed-variant": "#793100", "tertiary-container": "#722d00", "surface-tint": "#3c6753", "primary-fixed": "#beedd4", "tertiary": "#4e1d00", "surface-container-lowest": "#ffffff", "on-secondary": "#ffffff", "on-secondary-fixed": "#2d1600", "inverse-surface": "#392e27", "on-error-container": "#93000a", "on-surface-variant": "#414944", "surface-variant": "#f1dfd4" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2.5rem", "space-md": "1rem", "margin": "2rem", "gutter-mobile": "0.75rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter": "1rem", "margin-mobile": "1rem", "space-lg": "1.5rem" }, "fontFamily": { "code-meta": [ "Space Mono" ], "code-ticket": [ "Space Mono" ], "label-caps": [ "Barlow Condensed" ], "title-lg": [ "Hanken Grotesk" ], "body-sm": [ "Hanken Grotesk" ], "display-lg": [ "Barlow Condensed" ], "display-lg-mobile": [ "Barlow Condensed" ], "title-md": [ "Hanken Grotesk" ], "body-lg": [ "Hanken Grotesk" ], "code-price": [ "Space Mono" ], "body-md": [ "Hanken Grotesk" ], "headline-md": [ "Barlow Condensed" ], "headline-lg-mobile": [ "Barlow Condensed" ], "headline-lg": [ "Barlow Condensed" ] }, "fontSize": { "code-meta": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "400" } ], "code-ticket": [ "22px", { "lineHeight": "26px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "label-caps": [ "14px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" } ], "title-lg": [ "18px", { "lineHeight": "24px", "fontWeight": "700" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ], "display-lg": [ "56px", { "lineHeight": "56px", "letterSpacing": "0.02em", "fontWeight": "800" } ], "display-lg-mobile": [ "38px", { "lineHeight": "40px", "letterSpacing": "0.02em", "fontWeight": "800" } ], "title-md": [ "16px", { "lineHeight": "22px", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "code-price": [ "16px", { "lineHeight": "20px", "fontWeight": "700" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "28px", "letterSpacing": "0.04em", "fontWeight": "700" } ], "headline-lg-mobile": [ "28px", { "lineHeight": "30px", "letterSpacing": "0.03em", "fontWeight": "700" } ], "headline-lg": [ "36px", { "lineHeight": "38px", "letterSpacing": "0.03em", "fontWeight": "700" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-[248px] bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="px-space-md py-space-lg flex items-center justify-between"><div class="flex flex-col"><span class="text-[28px] leading-none font-[900] tracking-tight text-primary uppercase font-['Big_Shoulders_Display',sans-serif]">VivoMenu</span><span class="font-code-meta text-code-meta text-on-surface-variant uppercase tracking-widest mt-1">SUPERADMIN // TUC</span></div><span class="font-code-meta text-code-meta px-space-xs py-0.5 bg-surface-container-high text-on-surface uppercase rounded">v1.2</span></div><div class="px-space-md py-space-xs"><div class="font-code-meta text-code-meta text-on-surface-variant uppercase tracking-wider mb-space-xs px-space-xs">OPERACIONES</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary font-bold"><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-space-sm uppercase transition-all bg-primary-container text-on-primary font-bold" data-path="negocios" href="#"><span class="material-symbols-outlined text-[18px]">storefront</span>Negocios</a><a class="flex items-center gap-space-sm px-space-sm py-space-sm font-label-caps text-label-caps uppercase text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="seguimiento" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span>Seguimiento</a><a class="flex items-center gap-space-sm px-space-sm py-space-sm font-label-caps text-label-caps uppercase text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="cobros" href="#"><span class="material-symbols-outlined text-[18px]">payments</span>Cobros</a><a class="flex items-center gap-space-sm px-space-sm py-space-sm font-label-caps text-label-caps uppercase text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="importaciones" href="#"><span class="material-symbols-outlined text-[18px]">upload_file</span>Importaciones</a><a class="flex items-center gap-space-sm px-space-sm py-space-sm font-label-caps text-label-caps uppercase text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="ajustes" href="#"><span class="material-symbols-outlined text-[18px]">tune</span>Ajustes</a></nav></div></div><div class="p-space-md bg-surface-container-low"><div class="p-space-sm bg-surface-container flex items-center justify-between shadow-[2px_2px_0px_rgba(36,27,20,0.06)]"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col"><span class="font-title-md text-title-md leading-none text-on-surface">Gastón</span><span class="font-code-meta text-code-meta text-secondary uppercase">Fundador</span></div></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">verified</span></div></div></aside><div class="pl-[248px]"><header class="fixed top-0 left-[248px] right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><span class="font-code-meta text-code-meta px-space-sm py-space-xs bg-surface-container text-on-surface uppercase">PLANCHA // PAPEL ACTIVO</span><span class="font-code-meta text-code-meta text-on-surface-variant">Terminal: San Miguel de Tucumán</span></div><div class="flex items-center gap-space-md"><div class="font-code-price text-code-price text-primary">SERVICIOS: 100% ONLINE</div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface"><div class="max-w-7xl mx-auto p-space-lg"><div class="flex flex-col w-full gap-space-lg pb-16">
+<!-- TOP BAR: DISPLAY TITLE & ACTIONS -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm mb-1">
+<span class="font-code-meta text-code-meta tracking-widest uppercase text-outline">PANEL CENTRAL // TUCUMÁN</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-code-meta text-code-meta text-secondary uppercase">10 Negocios Registrados</span>
+</div>
+<h1 class="font-display-lg text-display-lg uppercase tracking-tight text-on-surface leading-none m-0 font-[800]">
+        NEGOCIOS
+      </h1>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<button class="group relative flex items-center justify-center gap-space-sm bg-primary text-on-primary font-label-caps text-label-caps uppercase px-space-lg py-3 rounded-lg shadow-sm hover:bg-primary-container active:translate-x-[1px] active:translate-y-[1px] transition-all" type="button">
+<svg class="w-4 h-4 text-on-primary transition-transform group-hover:rotate-90 duration-200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+<span>Nuevo negocio</span>
+</button>
+</div>
+</header>
+<!-- ROW 1: ASYMMETRIC METRICS TAPE (8 COLS) + SEGUIMIENTO RECEIPT (4 COLS) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
+<!-- LEFT 8 COLS: CONTINUOUS CASH REGISTER TAPE -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-code-meta text-code-meta uppercase">
+<span class="material-symbols-outlined text-[16px]">receipt</span>
+<span>CINTA CONTINUA DE FACTURACIÓN Y RENDIMIENTO // ÚLTIMOS 14 DÍAS</span>
+</div>
+<span class="font-code-meta text-code-meta px-space-xs py-0.5 bg-surface-container-high text-on-surface-variant rounded">CORTE: HOY 19:40</span>
+</div>
+<!-- METRIC CELLS LIKE A CONTINUOUS RECEIPT STRIP -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md pt-space-xs">
+<!-- Metric 1: Locales Activos -->
+<div class="flex flex-col pr-space-sm bg-surface-container-low/50 p-space-sm rounded">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">LOCALES ACTIVOS</span>
+<div class="flex items-baseline gap-space-xs my-1">
+<span class="font-code-ticket text-[38px] leading-tight font-bold text-on-surface">7</span>
+<span class="font-code-meta text-code-meta text-primary font-bold">+2 este mes</span>
+</div>
+<div class="w-full h-8 mt-1">
+<svg class="w-full h-full text-primary" fill="none" preserveaspectratio="none" viewbox="0 0 100 28">
+<path d="M0 24 L15 22 L30 20 L45 23 L60 14 L75 12 L90 6 L100 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<circle cx="100" cy="2" fill="currentColor" r="2.5"></circle>
+</svg>
+</div>
+</div>
+<!-- Metric 2: En Prueba -->
+<div class="flex flex-col pr-space-sm bg-surface-container-low/50 p-space-sm rounded">
+<span class="font-label-caps text-label-caps uppercase text-secondary tracking-wider">EN PRUEBA</span>
+<div class="flex items-baseline gap-space-xs my-1">
+<span class="font-code-ticket text-[38px] leading-tight font-bold text-secondary">3</span>
+<span class="font-code-meta text-code-meta text-secondary">trial 14d</span>
+</div>
+<div class="w-full h-8 mt-1">
+<svg class="w-full h-full text-secondary" fill="none" preserveaspectratio="none" viewbox="0 0 100 28">
+<path d="M0 18 L20 16 L40 19 L60 10 L80 14 L100 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<circle cx="100" cy="6" fill="currentColor" r="2.5"></circle>
+</svg>
+</div>
+</div>
+<!-- Metric 3: Ingreso Mensual -->
+<div class="flex flex-col pr-space-sm bg-surface-container-low/50 p-space-sm rounded">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">INGRESO MENSUAL</span>
+<div class="flex items-baseline gap-space-xs my-1">
+<span class="font-code-ticket text-[28px] md:text-[30px] leading-tight font-bold text-primary truncate">$164.300</span>
+</div>
+<div class="w-full h-8 mt-1">
+<svg class="w-full h-full text-primary" fill="none" preserveaspectratio="none" viewbox="0 0 100 28">
+<path d="M0 26 L18 24 L35 18 L55 20 L72 11 L88 8 L100 3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<circle cx="100" cy="3" fill="currentColor" r="2.5"></circle>
+</svg>
+</div>
+</div>
+<!-- Metric 4: Pedidos Hoy -->
+<div class="flex flex-col bg-surface-container-low/50 p-space-sm rounded">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">PEDIDOS HOY</span>
+<div class="flex items-baseline gap-space-xs my-1">
+<span class="font-code-ticket text-[38px] leading-tight font-bold text-on-surface">212</span>
+<span class="font-code-meta text-code-meta text-primary font-bold">↑ 18%</span>
+</div>
+<div class="w-full h-8 mt-1">
+<svg class="w-full h-full text-primary" fill="none" preserveaspectratio="none" viewbox="0 0 100 28">
+<path d="M0 22 L15 19 L32 24 L48 15 L66 12 L82 7 L100 2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<circle cx="100" cy="2" fill="currentColor" r="2.5"></circle>
+</svg>
+</div>
+</div>
+</div>
+<!-- FOOTER STRIP OF TAPE -->
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-on-surface-variant font-code-meta text-code-meta bg-surface-container-high/60 px-space-sm py-1.5 rounded">
+<span>ESTADO FISCAL: ARBA / AFIP EN REGLA</span>
+<span class="font-bold text-primary">TUCUMÁN SERVERS // OPERATIVO 99.9%</span>
+</div>
+</div>
+<!-- RIGHT 4 COLS: DOCKET / TICKET SEGUIMIENTO CARD -->
+<div class="lg:col-span-4 relative bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col justify-between">
+<!-- RECEIPT NOTCH CUTOUTS -->
+<div class="p-space-md pb-space-sm relative">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-secondary tracking-widest">COMANDERA // ALERTA</span>
+<h2 class="font-headline-md text-headline-md uppercase text-on-surface leading-tight font-bold">
+              PARA HACER SEGUIMIENTO
+            </h2>
+</div>
+<span class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-code-meta font-bold text-xs">
+            4
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+          4 locales requieren contacto hoy antes del servicio.
+        </p>
+</div>
+<!-- PERFORATED TICKET TEAR-OFF LINE WITH NOTCHES -->
+<div class="relative w-full my-1 flex items-center">
+<div class="w-3 h-6 bg-surface rounded-r-full -ml-[1px]"></div>
+<div class="flex-1 border-t-2 border-dashed border-outline-variant mx-1"></div>
+<div class="w-3 h-6 bg-surface rounded-l-full -mr-[1px]"></div>
+</div>
+<!-- LIST OF URGENT FOLLOW-UPS -->
+<div class="p-space-md pt-space-xs flex flex-col gap-space-sm">
+<!-- Item 1 -->
+<div class="flex items-center justify-between gap-space-sm p-space-xs bg-surface-container-low rounded hover:bg-surface-container transition-colors">
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Pizzería Don Pepe</span>
+<span class="font-code-meta text-code-meta text-secondary font-semibold">la prueba vence en 2 días</span>
+</div>
+<a class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:bg-primary transition-all flex-shrink-0 shadow-sm" href="https://wa.me/?text=Hola%20Don%20Pepe,%20¿cómo%20va%20la%20prueba%20del%20sistema?" target="_blank" title="Escribir por WhatsApp">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+</svg>
+</a>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between gap-space-sm p-space-xs bg-surface-container-low rounded hover:bg-surface-container transition-colors">
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Sushi Kai</span>
+<span class="font-code-meta text-code-meta text-tertiary-container font-semibold">sin uso hace 5 días</span>
+</div>
+<a class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:bg-primary transition-all flex-shrink-0 shadow-sm" href="https://wa.me/?text=Buenas%20Sushi%20Kai,%20notamos%20que%20hace%20días%20no%20prenden%20la%20comandera" target="_blank" title="Escribir por WhatsApp">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+</svg>
+</a>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between gap-space-sm p-space-xs bg-surface-container-low rounded hover:bg-surface-container transition-colors">
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Lomitería El Tano</span>
+<span class="font-code-meta text-code-meta text-error font-bold">cobro atrasado 3 días</span>
+</div>
+<a class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:bg-primary transition-all flex-shrink-0 shadow-sm" href="https://wa.me/?text=Hola%20El%20Tano,%20te%20escribimos%20por%20el%20abono%20mensual" target="_blank" title="Escribir por WhatsApp">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+</svg>
+</a>
+</div>
+<!-- Item 4 -->
+<div class="flex items-center justify-between gap-space-sm p-space-xs bg-surface-container-low rounded hover:bg-surface-container transition-colors">
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">La Birra YB</span>
+<span class="font-code-meta text-code-meta text-primary font-semibold">terminó la carga de la carta</span>
+</div>
+<a class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:bg-primary transition-all flex-shrink-0 shadow-sm" href="https://wa.me/?text=Grande%20La%20Birra!%20Quedó%20espectacular%20la%20carta,%20¿hacemos%20prueba%20en%20vivo?" target="_blank" title="Escribir por WhatsApp">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+</svg>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- ROW 2: DENSE BUSINESSES TABLE CONTROLS & TABLE -->
+<section class="flex flex-col gap-space-md">
+<!-- CONTROLS BAR -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md bg-surface-container-lowest p-space-sm rounded-xl shadow-sm">
+<!-- Segmented filter pills -->
+<div class="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0" id="filter-container">
+<button class="filter-btn px-space-md py-2 rounded-lg font-label-caps text-label-caps uppercase bg-primary text-on-primary font-bold shadow-sm transition-all whitespace-nowrap" data-filter="all" type="button">
+          Todos (10)
+        </button>
+<button class="filter-btn px-space-md py-2 rounded-lg font-label-caps text-label-caps uppercase bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-bold transition-all whitespace-nowrap" data-filter="prueba" type="button">
+          En prueba (3)
+        </button>
+<button class="filter-btn px-space-md py-2 rounded-lg font-label-caps text-label-caps uppercase bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-bold transition-all whitespace-nowrap" data-filter="activo" type="button">
+          Activos (7)
+        </button>
+<button class="filter-btn px-space-md py-2 rounded-lg font-label-caps text-label-caps uppercase bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-bold transition-all whitespace-nowrap" data-filter="atrasado" type="button">
+          Atrasados (1)
+        </button>
+<button class="filter-btn px-space-md py-2 rounded-lg font-label-caps text-label-caps uppercase bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-bold transition-all whitespace-nowrap opacity-60" data-filter="suspendido" type="button">
+          Suspendidos (0)
+        </button>
+</div>
+<!-- Search input -->
+<div class="relative w-full md:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">
+          search
+        </span>
+<input class="w-full h-11 pl-10 pr-4 bg-surface-container-low text-on-surface placeholder:text-outline font-body-md text-body-md rounded-lg focus:outline-none focus:bg-surface-container focus:ring-1 focus:ring-primary transition-all" id="search-input" placeholder="Buscar local, slug o tucumano..." type="text"/>
+</div>
+</div>
+<!-- MAIN DENSE GASTRONOMIC TABLE CARD -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse" id="gastronomy-table">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
+<th class="py-space-md px-space-md">NEGOCIO / SLUG</th>
+<th class="py-space-md px-space-sm">PLAN</th>
+<th class="py-space-md px-space-sm">ESTADO</th>
+<th class="py-space-md px-space-sm">MÓDULOS ACTIVOS</th>
+<th class="py-space-md px-space-sm">ÚLTIMO USO</th>
+<th class="py-space-md px-space-sm text-right">PEDIDOS (7D)</th>
+<th class="py-space-md px-space-sm text-right">MENSUAL</th>
+<th class="py-space-md px-space-md text-right">ACCIONES</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container font-body-md text-body-md text-on-surface">
+<!-- Row 1: Burger House -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group" data-search="burger house burgerhouse.ar" data-status="activo">
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center font-label-caps text-label-caps font-bold shadow-sm flex-shrink-0">
+                    BH
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary transition-colors">Burger House</span>
+<span class="font-code-meta text-code-meta text-outline truncate">burgerhouse.ar</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="font-code-meta text-code-meta px-2 py-1 bg-surface-container text-on-surface rounded font-medium">Base + Salón</span>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex items-center gap-1 font-label-caps text-label-caps uppercase px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Activo
+                </span>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex items-center gap-1" title="Salón, Cocina, Stock, MP, Impresión">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Sal</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Coc</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Stk</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-code-meta text-[10px] uppercase font-bold">MP</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-code-meta text-[10px] uppercase font-bold">Imp</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm font-code-meta text-code-meta text-outline">
+                hace 12 min
+              </td>
+<td class="py-space-md px-space-sm text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<span class="font-code-price text-code-price text-on-surface font-bold">342</span>
+<div class="w-12 h-4">
+<svg class="w-full h-full text-primary" fill="currentColor" viewbox="0 0 48 16">
+<rect height="8" rx="1" width="4" x="0" y="8"></rect>
+<rect height="11" rx="1" width="4" x="7" y="5"></rect>
+<rect height="14" rx="1" width="4" x="14" y="2"></rect>
+<rect height="7" rx="1" width="4" x="21" y="9"></rect>
+<rect height="12" rx="1" width="4" x="28" y="4"></rect>
+<rect height="15" rx="1" width="4" x="35" y="1"></rect>
+<rect height="16" rx="1" width="4" x="42" y="0"></rect>
+</svg>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm text-right font-code-price text-code-price text-on-surface">
+                $24.900
+              </td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<a class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="https://wa.me/" target="_blank" title="Contactar por WhatsApp">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+</a>
+<a class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#" title="Abrir comanda / KDS">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Pizzería Don Pepe -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group" data-search="pizzeria don pepe donpepe.ar" data-status="prueba">
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center font-label-caps text-label-caps font-bold shadow-sm flex-shrink-0">
+                    DP
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary transition-colors">Pizzería Don Pepe</span>
+<span class="font-code-meta text-code-meta text-outline truncate">donpepe.ar</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="font-code-meta text-code-meta px-2 py-1 bg-surface-container text-on-surface rounded font-medium">Base</span>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex items-center gap-1 font-label-caps text-label-caps uppercase px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  En prueba
+                </span>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex items-center gap-1" title="Salón, Caja, Mercado Pago">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Sal</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Caj</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-code-meta text-[10px] uppercase font-bold">MP</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm font-code-meta text-code-meta text-outline">
+                hace 1 h
+              </td>
+<td class="py-space-md px-space-sm text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<span class="font-code-price text-code-price text-on-surface font-bold">88</span>
+<div class="w-12 h-4">
+<svg class="w-full h-full text-secondary" fill="currentColor" viewbox="0 0 48 16">
+<rect height="5" rx="1" width="4" x="0" y="11"></rect>
+<rect height="6" rx="1" width="4" x="7" y="10"></rect>
+<rect height="10" rx="1" width="4" x="14" y="6"></rect>
+<rect height="8" rx="1" width="4" x="21" y="8"></rect>
+<rect height="4" rx="1" width="4" x="28" y="12"></rect>
+<rect height="12" rx="1" width="4" x="35" y="4"></rect>
+<rect height="14" rx="1" width="4" x="42" y="2"></rect>
+</svg>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm text-right font-code-price text-code-price text-on-surface">
+                $18.900
+              </td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<a class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-secondary hover:text-on-surface transition-colors" href="https://wa.me/" target="_blank" title="Contactar por WhatsApp">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+</a>
+<a class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Lomitería El Tano -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group bg-error-container/20" data-search="lomiteria el tano eltano.ar" data-status="atrasado">
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-tertiary flex items-center justify-center font-label-caps text-label-caps font-bold shadow-sm flex-shrink-0">
+                    ET
+                  </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1">
+<span class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary transition-colors">Lomitería El Tano</span>
+<span class="material-symbols-outlined text-error text-[16px]">priority_high</span>
+</div>
+<span class="font-code-meta text-code-meta text-outline truncate">eltano.ar</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="font-code-meta text-code-meta px-2 py-1 bg-surface-container text-on-surface rounded font-medium">Base + Salón</span>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex items-center gap-1 font-label-caps text-label-caps uppercase px-2 py-0.5 rounded bg-error-container text-on-error-container font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                  Atrasado
+                </span>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex items-center gap-1" title="Salón, Cocina, Clientes, Impresión">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Sal</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Coc</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Cli</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-code-meta text-[10px] uppercase font-bold">Imp</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm font-code-meta text-code-meta text-outline">
+                hace 3 h
+              </td>
+<td class="py-space-md px-space-sm text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<span class="font-code-price text-code-price text-on-surface font-bold">210</span>
+<div class="w-12 h-4">
+<svg class="w-full h-full text-tertiary" fill="currentColor" viewbox="0 0 48 16">
+<rect height="11" rx="1" width="4" x="0" y="5"></rect>
+<rect height="13" rx="1" width="4" x="7" y="3"></rect>
+<rect height="10" rx="1" width="4" x="14" y="6"></rect>
+<rect height="12" rx="1" width="4" x="21" y="4"></rect>
+<rect height="14" rx="1" width="4" x="28" y="2"></rect>
+<rect height="8" rx="1" width="4" x="35" y="8"></rect>
+<rect height="12" rx="1" width="4" x="42" y="4"></rect>
+</svg>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm text-right font-code-price text-code-price text-error font-bold">
+                $24.900
+              </td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<a class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-error hover:text-on-surface transition-colors" href="https://wa.me/" target="_blank" title="Cobrar por WhatsApp">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+</a>
+<a class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Sushi Kai -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group" data-search="sushi kai sushikai.ar" data-status="prueba">
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center font-label-caps text-label-caps font-bold shadow-sm flex-shrink-0">
+                    SK
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary transition-colors">Sushi Kai</span>
+<span class="font-code-meta text-code-meta text-outline truncate">sushikai.ar</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="font-code-meta text-code-meta px-2 py-1 bg-surface-container text-on-surface rounded font-medium">Base</span>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex items-center gap-1 font-label-caps text-label-caps uppercase px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  En prueba
+                </span>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex items-center gap-1" title="Caja, MP">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Caj</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-code-meta text-[10px] uppercase font-bold">MP</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm font-code-meta text-code-meta text-tertiary-container font-semibold">
+                hace 5 d
+              </td>
+<td class="py-space-md px-space-sm text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<span class="font-code-price text-code-price text-on-surface font-bold">14</span>
+<div class="w-12 h-4">
+<svg class="w-full h-full text-outline" fill="currentColor" viewbox="0 0 48 16">
+<rect height="2" rx="1" width="4" x="0" y="14"></rect>
+<rect height="4" rx="1" width="4" x="7" y="12"></rect>
+<rect height="3" rx="1" width="4" x="14" y="13"></rect>
+<rect height="1" rx="1" width="4" x="21" y="15"></rect>
+<rect height="1" rx="1" width="4" x="28" y="15"></rect>
+<rect height="1" rx="1" width="4" x="35" y="15"></rect>
+<rect height="2" rx="1" width="4" x="42" y="14"></rect>
+</svg>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm text-right font-code-price text-code-price text-on-surface">
+                $18.900
+              </td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<a class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="https://wa.me/" target="_blank">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+</a>
+<a class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: La Birra Yerba Buena -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group" data-search="la birra yerba buena labirra-yb.ar" data-status="activo">
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center font-label-caps text-label-caps font-bold shadow-sm flex-shrink-0">
+                    LB
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary transition-colors">La Birra Yerba Buena</span>
+<span class="font-code-meta text-code-meta text-outline truncate">labirra-yb.ar</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="font-code-meta text-code-meta px-2 py-1 bg-surface-container text-on-surface rounded font-medium">Base + Salón</span>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex items-center gap-1 font-label-caps text-label-caps uppercase px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Activo
+                </span>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex items-center gap-1" title="Salón, Cocina, Stock, Clientes, MP, Impresión">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Sal</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Coc</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Stk</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-code-meta text-[10px] uppercase font-bold">MP</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant font-code-meta text-[10px] uppercase font-bold">Imp</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm font-code-meta text-code-meta text-outline">
+                hace 25 min
+              </td>
+<td class="py-space-md px-space-sm text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<span class="font-code-price text-code-price text-on-surface font-bold">415</span>
+<div class="w-12 h-4">
+<svg class="w-full h-full text-primary" fill="currentColor" viewbox="0 0 48 16">
+<rect height="12" rx="1" width="4" x="0" y="4"></rect>
+<rect height="14" rx="1" width="4" x="7" y="2"></rect>
+<rect height="16" rx="1" width="4" x="14" y="0"></rect>
+<rect height="13" rx="1" width="4" x="21" y="3"></rect>
+<rect height="15" rx="1" width="4" x="28" y="1"></rect>
+<rect height="16" rx="1" width="4" x="35" y="0"></rect>
+<rect height="16" rx="1" width="4" x="42" y="0"></rect>
+</svg>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm text-right font-code-price text-code-price text-on-surface font-bold">
+                $29.900
+              </td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<a class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="https://wa.me/" target="_blank">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+</a>
+<a class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Empanadas Doña Carmen -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group" data-search="empanadas dona carmen donacarmen.ar" data-status="activo">
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center font-label-caps text-label-caps font-bold shadow-sm flex-shrink-0">
+                    DC
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary transition-colors">Empanadas Doña Carmen</span>
+<span class="font-code-meta text-code-meta text-outline truncate">donacarmen.ar</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="font-code-meta text-code-meta px-2 py-1 bg-surface-container text-on-surface rounded font-medium">Base</span>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex items-center gap-1 font-label-caps text-label-caps uppercase px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Activo
+                </span>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex items-center gap-1" title="Caja, MP, Clientes">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Caj</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-code-meta text-[10px] uppercase font-bold">MP</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Cli</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm font-code-meta text-code-meta text-outline">
+                hace 2 h
+              </td>
+<td class="py-space-md px-space-sm text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<span class="font-code-price text-code-price text-on-surface font-bold">195</span>
+<div class="w-12 h-4">
+<svg class="w-full h-full text-primary" fill="currentColor" viewbox="0 0 48 16">
+<rect height="10" rx="1" width="4" x="0" y="6"></rect>
+<rect height="12" rx="1" width="4" x="7" y="4"></rect>
+<rect height="13" rx="1" width="4" x="14" y="3"></rect>
+<rect height="9" rx="1" width="4" x="21" y="7"></rect>
+<rect height="14" rx="1" width="4" x="28" y="2"></rect>
+<rect height="11" rx="1" width="4" x="35" y="5"></rect>
+<rect height="15" rx="1" width="4" x="42" y="1"></rect>
+</svg>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm text-right font-code-price text-code-price text-on-surface">
+                $18.900
+              </td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<a class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="https://wa.me/" target="_blank">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+</a>
+<a class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 7: Bar Plaza San Martín -->
+<tr class="hover:bg-surface-container-low/70 transition-colors group" data-search="bar plaza san martin barplaza.ar" data-status="activo">
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-primary flex items-center justify-center font-label-caps text-label-caps font-bold shadow-sm flex-shrink-0">
+                    BP
+                  </div>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md font-bold text-on-surface group-hover:text-primary transition-colors">Bar Plaza San Martín</span>
+<span class="font-code-meta text-code-meta text-outline truncate">barplaza.ar</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="font-code-meta text-code-meta px-2 py-1 bg-surface-container text-on-surface rounded font-medium">Base + Salón</span>
+</td>
+<td class="py-space-md px-space-sm">
+<span class="inline-flex items-center gap-1 font-label-caps text-label-caps uppercase px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Activo
+                </span>
+</td>
+<td class="py-space-md px-space-sm">
+<div class="flex items-center gap-1" title="Salón, Cocina, MP">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Sal</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-code-meta text-[10px] uppercase font-bold">Coc</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-code-meta text-[10px] uppercase font-bold">MP</span>
+</div>
+</td>
+<td class="py-space-md px-space-sm font-code-meta text-code-meta text-outline">
+                hace 4 h
+              </td>
+<td class="py-space-md px-space-sm text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<span class="font-code-price text-code-price text-on-surface font-bold">160</span>
+<div class="w-12 h-4">
+<svg class="w-full h-full text-primary" fill="currentColor" viewbox="0 0 48 16">
+<rect height="8" rx="1" width="4" x="0" y="8"></rect>
+<rect height="10" rx="1" width="4" x="7" y="6"></rect>
+<rect height="12" rx="1" width="4" x="14" y="4"></rect>
+<rect height="7" rx="1" width="4" x="21" y="9"></rect>
+<rect height="9" rx="1" width="4" x="28" y="7"></rect>
+<rect height="13" rx="1" width="4" x="35" y="3"></rect>
+<rect height="14" rx="1" width="4" x="42" y="2"></rect>
+</svg>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-sm text-right font-code-price text-code-price text-on-surface">
+                $24.900
+              </td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<a class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="https://wa.me/" target="_blank">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+</a>
+<a class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+</a>
+<button class="w-8 h-8 rounded hover:bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- TABLE PAGINATION / FOOTER INFO -->
+<div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm">
+<span class="font-code-meta text-code-meta text-on-surface-variant">
+          MOSTRANDO 7 DE 10 LOCALES HABILITADOS EN SAN MIGUEL DE TUCUMÁN
+        </span>
+<div class="flex items-center gap-space-xs font-code-meta text-code-meta">
+<button class="px-3 py-1 bg-surface-container rounded text-on-surface-variant hover:text-on-surface disabled:opacity-40" disabled="" type="button">
+            ANTERIOR
+          </button>
+<span class="px-2 py-1 bg-primary text-on-primary rounded font-bold">1</span>
+<button class="px-3 py-1 bg-surface-container rounded text-on-surface-variant hover:text-on-surface" type="button">
+            SIGUIENTE
+          </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- CLIENT-SIDE FILTERING & SEARCH INTERACTION -->
+<script>
+  (function initNegociosDashboard() {
+    const searchInput = document.getElementById('search-input');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const rows = document.querySelectorAll('#gastronomy-table tbody tr');
+
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    function applyFilters() {
+      rows.forEach(row => {
+        const rowStatus = row.getAttribute('data-status');
+        const rowSearch = (row.getAttribute('data-search') || '').toLowerCase();
+
+        const matchesStatus = (currentFilter === 'all') || (rowStatus === currentFilter);
+        const matchesSearch = !searchQuery || rowSearch.includes(searchQuery);
+
+        if (matchesStatus && matchesSearch) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        applyFilters();
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.className = 'filter-btn px-space-md py-2 rounded-lg font-label-caps text-label-caps uppercase bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-bold transition-all whitespace-nowrap';
+        });
+        btn.className = 'filter-btn px-space-md py-2 rounded-lg font-label-caps text-label-caps uppercase bg-primary text-on-primary font-bold shadow-sm transition-all whitespace-nowrap';
+        
+        currentFilter = btn.getAttribute('data-filter');
+        applyFilters();
+      });
+    });
+  })();
+</script></div></main></div></body></html>

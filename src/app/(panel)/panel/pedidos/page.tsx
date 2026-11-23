@@ -1,12 +1,13 @@
-import { Bike, Store, Utensils } from "lucide-react";
+import { Bike, Download, Store, Utensils } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Field, Select } from "@/components/ui/field";
+import { Field, Input, Select } from "@/components/ui/field";
+import { EmptyState, PageHeader } from "@/components/ui/page-header";
 import { StatusBadge } from "@/components/history/status-badge";
 import { requireStaff } from "@/lib/auth/context";
 import { businessRangeUtc, businessTodayDateStr } from "@/lib/business/date-range";
 import { formatMoney } from "@/lib/money";
-import { fetchOrderHistory, summarizeOrders } from "@/lib/orders/history-queries";
+import { fetchOrderHistory, filterOrders, summarizeOrders } from "@/lib/orders/history-queries";
 import {
   FULFILLMENT_TYPES,
   ORDER_STATUSES,
@@ -24,6 +25,7 @@ interface SearchParams {
   to?: string;
   status?: string;
   fulfillment?: string;
+  q?: string;
 }
 
 export default async function OrderHistoryPage({
@@ -54,35 +56,59 @@ export default async function OrderHistoryPage({
     status,
     fulfillment,
   });
-  const summary = summarizeOrders(orders);
+  const query = (params.q ?? "").trim();
+  const shown = filterOrders(orders, query);
+  const summary = summarizeOrders(shown);
   const isToday = from === today && to === today;
 
   return (
     <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 sm:px-8 sm:py-9">
-      <h1 className="display text-4xl text-ink-900 sm:text-5xl">
-        {isToday ? "Resumen de hoy" : "Historial de pedidos"}
-      </h1>
+      <PageHeader
+        eyebrow={isToday ? "Hoy" : `Del ${from} al ${to}`}
+        title={isToday ? "Pedidos de hoy" : "Historial de pedidos"}
+        actions={
+          <a
+            href={`/panel/pedidos/csv?${new URLSearchParams({
+              from,
+              to,
+              ...(status ? { status } : {}),
+              ...(fulfillment ? { fulfillment } : {}),
+              ...(query ? { q: query } : {}),
+            }).toString()}`}
+            className="flex min-h-touch items-center gap-2 rounded-lg border border-ink-200 px-3 text-sm font-semibold text-ink-700 hover:bg-ink-100"
+          >
+            <Download className="size-4" aria-hidden />
+            Descargar CSV
+          </a>
+        }
+      />
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <SummaryCard label="Pedidos" value={String(summary.orderCount)} />
-        <SummaryCard
-          label="Facturación"
-          value={formatMoney(summary.revenueCents, { currency: staff.business.currency })}
-        />
-        <SummaryCard
-          label="Ticket promedio"
-          value={formatMoney(summary.averageTicketCents, { currency: staff.business.currency })}
-        />
-        <SummaryCard label="Cancelados" value={String(summary.cancelledCount)} />
-      </div>
+      <p className="num border-y border-ink-200 py-3 text-sm text-ink-700">
+        <span className="font-semibold text-ink-900">{summary.orderCount}</span> pedidos
+        <span className="mx-2 text-ink-300">·</span>
+        <span className="font-semibold text-ink-900">
+          {formatMoney(summary.revenueCents, { currency: staff.business.currency })}
+        </span>
+        <span className="mx-2 text-ink-300">·</span>
+        ticket {formatMoney(summary.averageTicketCents, { currency: staff.business.currency })}
+        <span className="mx-2 text-ink-300">·</span>
+        <span className={summary.cancelledCount > 0 ? "text-danger" : ""}>
+          {summary.cancelledCount} cancelado{summary.cancelledCount === 1 ? "" : "s"}
+        </span>
+      </p>
 
-      <form className="grid grid-cols-2 gap-3 rounded-xl border border-ink-200 bg-surface p-4 sm:grid-cols-5 sm:items-end">
+      <form className="grid grid-cols-2 gap-3 sm:grid-cols-6 sm:items-end">
+        <div className="col-span-2">
+          <Field label="Buscar">
+            <Input name="q" defaultValue={query} placeholder="Nombre, teléfono o #" />
+          </Field>
+        </div>
         <Field label="Desde">
           <input
             type="date"
             name="from"
             defaultValue={from}
-            className="block min-h-touch w-full rounded-lg border border-ink-200 px-3 text-sm"
+            className="block min-h-touch w-full rounded-lg border border-ink-200 bg-surface px-3 text-sm text-ink-900"
           />
         </Field>
         <Field label="Hasta">
@@ -90,7 +116,7 @@ export default async function OrderHistoryPage({
             type="date"
             name="to"
             defaultValue={to}
-            className="block min-h-touch w-full rounded-lg border border-ink-200 px-3 text-sm"
+            className="block min-h-touch w-full rounded-lg border border-ink-200 bg-surface px-3 text-sm text-ink-900"
           />
         </Field>
         <Field label="Estado">
@@ -113,20 +139,18 @@ export default async function OrderHistoryPage({
             <option value="dine_in">Mesa</option>
           </Select>
         </Field>
-        <Button type="submit" className="sm:col-span-1">
+        <Button type="submit" variant="outline" className="col-span-2 sm:col-span-1">
           Filtrar
         </Button>
       </form>
 
-      <div className="overflow-hidden rounded-card border border-ink-200 bg-surface">
-        {orders.length === 0 ? (
-          <p className="p-6 text-center text-sm text-ink-500">
-            No hay pedidos en ese rango con esos filtros.
-          </p>
+      <div>
+        {shown.length === 0 ? (
+          <EmptyState title="Sin pedidos" description="No hay pedidos en ese rango con esos filtros." />
         ) : (
-          <ul className="divide-y divide-ink-100">
-            {orders.map((order) => (
-              <li key={order.id} className="flex items-start gap-3 px-4 py-3">
+          <ul className="divide-y divide-ink-200 border-y border-ink-200">
+            {shown.map((order) => (
+              <li key={order.id} className="flex items-start gap-3 px-1 py-3.5">
                 <div className="flex min-w-0 flex-1 items-start gap-2">
                   {order.fulfillment_type === "delivery" ? (
                     <Bike className="mt-0.5 size-4 shrink-0 text-ink-400" aria-label="Delivery" />
@@ -137,9 +161,7 @@ export default async function OrderHistoryPage({
                   )}
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-sm font-semibold text-ink-900">
-                        {order.code}
-                      </span>
+                      <span className="display text-xl text-ink-900">{order.code}</span>
                       <StatusBadge status={order.status} />
                     </div>
                     <p className="truncate text-sm text-ink-700">{order.customer_name}</p>
@@ -156,10 +178,13 @@ export default async function OrderHistoryPage({
                   <p className="font-mono text-sm font-semibold text-ink-900">
                     {formatMoney(order.total_cents, { currency: staff.business.currency })}
                   </p>
-                  <p className="text-xs text-ink-400">
-                    {new Date(order.created_at).toLocaleTimeString("es-AR", {
+                  <p className="num text-xs text-ink-500">
+                    {new Date(order.created_at).toLocaleString("es-AR", {
+                      timeZone: staff.business.timezone,
+                      ...(isToday ? {} : { day: "numeric", month: "numeric" }),
                       hour: "2-digit",
                       minute: "2-digit",
+                      hour12: false,
                     })}
                   </p>
                 </div>
@@ -172,11 +197,3 @@ export default async function OrderHistoryPage({
   );
 }
 
-function SummaryCard({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-xl border border-ink-200 bg-surface p-4">
-      <p className="text-xs text-ink-500">{label}</p>
-      <p className="font-mono text-lg font-semibold text-ink-900">{value}</p>
-    </div>
-  );
-}

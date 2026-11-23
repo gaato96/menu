@@ -193,27 +193,25 @@ export function OrderCard({
         )}
 
         {unconfirmed && (
-          <div className="mb-2.5 flex items-center gap-2">
-            <Chip tone="danger" className="min-w-0 flex-1 justify-start">
-              <AlertTriangle className="size-3.5 shrink-0" aria-hidden />
-              <span className="truncate">Sin confirmar por WhatsApp</span>
-            </Chip>
-            <a
-              href={buildConfirmationRequestUrl(order.customer_phone ?? "", {
-                businessName,
-                code: order.code,
-                customerName: order.customer_name,
-              })}
-              target="_blank"
-              rel="noopener noreferrer"
-              {...stop}
-              onClick={(e) => e.stopPropagation()}
-              className="flex min-h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-status-confirmed hover:bg-ink-100"
-            >
+          <a
+            href={buildConfirmationRequestUrl(order.customer_phone ?? "", {
+              businessName,
+              code: order.code,
+              customerName: order.customer_name,
+            })}
+            target="_blank"
+            rel="noopener noreferrer"
+            {...stop}
+            onClick={(e) => e.stopPropagation()}
+            className="mb-2.5 flex min-h-9 items-center gap-1.5 rounded-lg bg-danger-soft px-2.5 text-xs font-semibold text-danger"
+          >
+            <AlertTriangle className="size-3.5 shrink-0" aria-hidden />
+            <span className="min-w-0 flex-1 truncate">Sin confirmar por WhatsApp</span>
+            <span className="flex shrink-0 items-center gap-1 underline underline-offset-2">
               <MessageCircle className="size-3.5" aria-hidden />
-              Pedir confirmación
-            </a>
-          </div>
+              Pedir
+            </span>
+          </a>
         )}
 
         <div className="flex items-start justify-between gap-2">
@@ -268,31 +266,31 @@ export function OrderCard({
 
         <div className="perf my-3" />
 
-        <div className="flex items-end justify-between gap-3">
-          <div className="min-w-0">
+        <div className="min-w-0">
+          <div className="flex items-baseline justify-between gap-2">
             <p className="truncate text-sm font-semibold text-ink-900">{order.customer_name}</p>
-            <p className="num mt-0.5 flex items-center gap-1 truncate text-xs text-ink-500">
-              <PayIcon className="size-3.5 shrink-0" aria-hidden />
-              {pay.text}
-            </p>
             {order.customer_phone && (
               <a
                 href={`tel:${order.customer_phone}`}
                 {...stop}
                 onClick={(e) => e.stopPropagation()}
-                className="num mt-0.5 flex items-center gap-1 text-xs text-ink-500 hover:text-ink-900"
+                className="num flex shrink-0 items-center gap-1 text-xs whitespace-nowrap text-ink-500 hover:text-ink-900"
               >
                 <Phone className="size-3.5 shrink-0" aria-hidden />
                 {order.customer_phone}
               </a>
             )}
           </div>
-          <div className="shrink-0 text-right">
-            <p className="eyebrow !text-[10px]">Total</p>
-            <p className="num text-2xl leading-none font-semibold text-ink-900">
-              {formatMoney(order.total_cents, { currency })}
-            </p>
-          </div>
+          <p className="num mt-0.5 flex items-start gap-1 text-xs text-ink-500">
+            <PayIcon className="mt-px size-3.5 shrink-0" aria-hidden />
+            <span>{pay.text}</span>
+          </p>
+        </div>
+        <div className="mt-2 flex items-baseline justify-between gap-2">
+          <span className="eyebrow">Total</span>
+          <span className="num text-2xl leading-none font-semibold text-ink-900">
+            {formatMoney(order.total_cents, { currency })}
+          </span>
         </div>
 
         {order.status === "on_the_way" && order.fulfillment_type === "delivery" && order.customer_phone && (

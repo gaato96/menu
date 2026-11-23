@@ -7,6 +7,7 @@ import { formatMoney } from "@/lib/money";
 import { loadOrderConfirmation } from "@/lib/orders/confirmation";
 import { syncPayment } from "@/lib/payments/mercadopago";
 
+import { OrderTracker } from "./order-tracker";
 import { WhatsAppRedirect } from "./whatsapp-redirect";
 
 export const metadata = { title: "Tu pedido" };
@@ -40,24 +41,47 @@ export default async function OrderConfirmationPage({
   const { order, currency } = confirmation;
 
   return (
-    <div className="flex min-h-full flex-1 flex-col bg-ink-50 px-4 py-8">
-      <div className="mx-auto w-full max-w-sm">
-        <div className="mb-5 flex flex-col items-center text-center">
-          <CheckCircle2 className="mb-2 size-9 text-success" aria-hidden />
-          <p className="text-sm text-ink-500">{confirmation.businessName}</p>
-          <p className="font-display text-3xl font-extrabold tracking-tight text-ink-900">
-            Pedido guardado
-          </p>
+    <div
+      className="plancha flex min-h-dvh flex-1 flex-col px-4 py-8"
+      style={
+        {
+          "--color-brand": confirmation.brandColor,
+          "--color-brand-fg": "#ffffff",
+        } as React.CSSProperties
+      }
+    >
+      <div className="mx-auto w-full max-w-md">
+        <div className="mb-6 flex items-center gap-3">
+          <CheckCircle2 className="size-9 shrink-0 text-success" aria-hidden />
+          <div>
+            <p className="eyebrow">{confirmation.businessName}</p>
+            <p className="display text-4xl text-ink-900">Pedido guardado</p>
+          </div>
         </div>
 
         {/* The one place the torn-edge ticket motif appears: this IS a receipt. */}
-        <div className="rounded-t-card bg-surface px-5 pt-5 shadow-ticket">
-          <div className="flex items-baseline justify-between border-b border-dashed border-ink-200 pb-4">
-            <span className="text-xs uppercase tracking-wide text-ink-500">Pedido nº</span>
-            <span className="font-mono text-xl font-semibold tracking-wide text-ink-900">
-              {confirmation.code}
+        <div className="papel ticket relative rounded-t-[14px] pt-6 shadow-ticket [--notch:#100e0c]">
+          {confirmation.paymentStatus === "paid" && (
+            <span className="display absolute top-5 right-5 rotate-6 rounded-md border-2 border-success px-2 py-0.5 text-xl text-success">
+              Pagado
             </span>
+          )}
+          <p className="eyebrow">Pedido nº</p>
+          <p className="display text-5xl text-ink-900">{confirmation.code}</p>
+          <p className="num mt-1 text-xs text-ink-500">
+            {new Date(confirmation.createdAt).toLocaleString("es-AR", {
+              timeZone: "America/Argentina/Buenos_Aires",
+              day: "numeric",
+              month: "short",
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: false,
+            })}
+          </p>
+          <div className="mt-4">
+            <OrderTracker orderId={id} initialStatus={confirmation.status} fulfillment={confirmation.fulfillment} />
           </div>
+          <div className="perf mt-5" />
 
           <ul className="divide-y divide-ink-100">
             {order.lines.map((line) => (
@@ -121,7 +145,7 @@ export default async function OrderConfirmationPage({
             </p>
           </div>
         </div>
-        <TicketEdge fill="var(--color-ink-50)" />
+        <TicketEdge />
 
         {awaitingMpPayment ? (
           <div className="mt-6 space-y-2">
@@ -134,7 +158,7 @@ export default async function OrderConfirmationPage({
             )}
             <a
               href={`/api/mercadopago/checkout?order=${id}&slug=${encodeURIComponent(slug)}`}
-              className="flex min-h-touch-lg w-full items-center justify-center rounded-lg bg-[#009EE3] px-6 text-base font-semibold text-white hover:brightness-95 active:brightness-90"
+              className="flex min-h-touch-lg w-full items-center justify-center rounded-[10px] bg-[#009EE3] px-6 text-base font-semibold text-white hover:brightness-95 active:brightness-90"
             >
               Pagar con Mercado Pago
             </a>
@@ -149,7 +173,7 @@ export default async function OrderConfirmationPage({
         ) : (
           <>
             <div className="mt-6">
-              <WhatsAppRedirect orderId={id} waUrl={confirmation.waUrl} />
+              <WhatsAppRedirect orderId={id} waUrl={confirmation.waUrl} auto={!confirmation.whatsappOpenedAt} />
             </div>
             <p className="mt-6 text-center text-sm text-ink-500">
               Guardá esta página o el mensaje de WhatsApp — con el número de pedido alcanza para
@@ -160,9 +184,9 @@ export default async function OrderConfirmationPage({
 
         <Link
           href={`/m/${slug}`}
-          className="mt-4 block text-center text-sm font-medium text-brand underline underline-offset-2"
+          className="mt-4 flex min-h-touch items-center justify-center rounded-xl border border-ink-200 text-sm font-semibold text-ink-900"
         >
-          Volver al menú
+          Volver a la carta
         </Link>
       </div>
     </div>

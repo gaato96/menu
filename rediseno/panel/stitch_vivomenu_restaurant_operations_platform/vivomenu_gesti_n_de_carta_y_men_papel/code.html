@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-background": "#e8e1dd", "on-primary": "#093827", "primary-container": "#1f4a38", "surface-container": "#221f1d", "on-tertiary-fixed": "#341100", "secondary-fixed": "#ffdcbe", "error": "#ffb4ab", "outline": "#8b938d", "tertiary-fixed-dim": "#ffb692", "surface-dim": "#151311", "on-error": "#690005", "secondary": "#ffb871", "on-tertiary": "#552000", "surface-variant": "#373432", "surface-container-low": "#1d1b19", "surface-bright": "#3c3936", "on-primary-container": "#8cb9a2", "primary": "#a3d1b9", "primary-fixed-dim": "#a3d1b9", "on-tertiary-container": "#fb945e", "outline-variant": "#414944", "on-primary-fixed": "#002114", "tertiary-fixed": "#ffdbcb", "error-container": "#93000a", "surface-container-highest": "#373432", "secondary-fixed-dim": "#ffb871", "on-tertiary-fixed-variant": "#793100", "secondary-container": "#995900", "tertiary-container": "#722d00", "on-secondary-fixed-variant": "#6a3c00", "on-secondary": "#4a2800", "surface-container-high": "#2c2927", "tertiary": "#ffb692", "surface": "#151311", "on-primary-fixed-variant": "#244f3c", "inverse-on-surface": "#33302d", "on-secondary-container": "#ffe3cc", "primary-fixed": "#beedd4", "on-secondary-fixed": "#2d1600", "on-surface-variant": "#c0c8c2", "on-error-container": "#ffdad6", "surface-tint": "#a3d1b9", "on-surface": "#e8e1dd", "background": "#151311", "surface-container-lowest": "#100e0c", "inverse-surface": "#e8e1dd", "inverse-primary": "#3c6753" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-kds": "1.5rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "space-md": "1rem", "space-xl": "2.5rem", "margin": "1.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-xs": "0.25rem" }, "fontFamily": { "label-lg": [ "Geist" ], "body-lg": [ "Geist" ], "headline-lg": [ "Anton" ], "headline-sm": [ "Anton" ], "body-md": [ "Geist" ], "data-mono-md": [ "JetBrains Mono" ], "label-md": [ "Geist" ], "headline-md": [ "Anton" ], "headline-lg-mobile": [ "Anton" ], "headline-xl-mobile": [ "Anton" ], "data-mono-lg": [ "JetBrains Mono" ], "body-sm": [ "Geist" ], "headline-xl": [ "Anton" ], "data-mono-sm": [ "JetBrains Mono" ] }, "fontSize": { "label-lg": [ "14px", { "lineHeight": "20px", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "headline-lg": [ "40px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-sm": [ "20px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "400" } ], "body-md": [ "15px", { "lineHeight": "22px", "fontWeight": "400" } ], "data-mono-md": [ "14px", { "lineHeight": "18px", "fontWeight": "500" } ], "label-md": [ "12px", { "lineHeight": "16px", "fontWeight": "600" } ], "headline-md": [ "28px", { "lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-lg-mobile": [ "28px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-xl-mobile": [ "36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "data-mono-lg": [ "18px", { "lineHeight": "22px", "fontWeight": "600" } ], "body-sm": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-xl": [ "56px", { "lineHeight": "60px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "data-mono-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ] } } } };</script></head><body class="bg-surface-container-lowest font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.6)]"><div class="h-16 w-full px-gutter-kds flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface">BURGER HOUSE</span><span class="font-label-md text-label-md uppercase px-space-sm py-0.5 rounded-full bg-primary-container text-on-primary-container tracking-wider flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>ABIERTO</span></div><div class="h-6 w-px bg-surface-variant hidden sm:block"></div><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant uppercase hidden md:inline-block tracking-tight">TURNO NOCHE #42</span></div><nav class="flex items-center gap-space-xs p-1 bg-surface-container-low rounded-lg" data-active-classes="bg-primary-container text-on-primary-container font-label-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="comandas" href="#">COMANDAS</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="caja" href="#">CAJA</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="salon" href="#">SALÓN</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="arqueo" href="#">ARQUEO</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-1.5 rounded-lg"><span class="font-data-mono-lg text-data-mono-lg text-secondary font-semibold">21:34</span><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">TUC</span></div><div class="flex items-center gap-space-xs"><button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Sonido activado" type="button"><span class="material-symbols-outlined text-[20px] text-on-surface">volume_up</span></button><button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-primary transition-colors" title="Conexión Push en vivo" type="button"><span class="material-symbols-outlined text-[20px] text-primary">sync_saved_locally</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full text-on-surface">
+<!-- Sub-header Paper Banner -->
+<div class="w-full bg-surface-container-low px-gutter-kds py-space-md shadow-sm">
+<div class="max-w-[1720px] mx-auto flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs font-data-mono-sm text-data-mono-sm text-on-surface-variant uppercase tracking-wider mb-1">
+<span>CONFIGURACIÓN DE SALÓN Y DELIVERY</span>
+<span>·</span>
+<span class="text-secondary font-semibold">CARTA DIGITAL / SUCURSAL CENTRO</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight uppercase">
+          GESTIÓN DE CARTA Y MENÚ
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+          Organización de categorías, precios, fotos de platos y disponibilidad en tiempo real para salón y delivery.
+        </p>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center gap-space-md shrink-0">
+<div class="flex items-center gap-2 font-data-mono-sm text-data-mono-sm text-on-surface-variant bg-surface-container px-3 py-2 rounded">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>62 productos activos</span>
+<span>·</span>
+<span>Última sincro 21:30 hs</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+<span>Importar carta</span>
+</button>
+<button class="px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg transition-all flex items-center gap-2 shadow-md hover:bg-opacity-90" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Nuevo producto</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Workspace Grid: Left Categories, Central Table, Right Phone Simulator -->
+<div class="w-full px-gutter-kds py-space-lg">
+<div class="max-w-[1720px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- COL 1: Categories Sidebar (~260px / 3 cols on large) -->
+<aside class="lg:col-span-3 xl:col-span-2 flex flex-col gap-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between pb-space-sm mb-space-sm bg-surface-container px-3 py-2 rounded">
+<span class="font-data-mono-sm text-data-mono-sm uppercase text-on-surface-variant tracking-wider font-semibold">CATEGORÍAS (7)</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">tune</span>
+</div>
+<nav class="flex flex-col gap-1.5" id="category-nav">
+<!-- Item 1: Active -->
+<button class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg transition-all group" type="button">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container/70 group-hover:text-on-primary-container cursor-grab">drag_indicator</span>
+<span class="truncate">Smash Burgers</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm px-2 py-0.5 rounded-full bg-primary text-on-primary font-semibold">14</span>
+</button>
+<!-- Item 2 -->
+<button class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-all group" type="button">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-on-surface cursor-grab">drag_indicator</span>
+<span class="truncate">Papas &amp; Fritas</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant">8</span>
+</button>
+<!-- Item 3 -->
+<button class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-all group" type="button">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-on-surface cursor-grab">drag_indicator</span>
+<span class="truncate">Combos &amp; Promos</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant">6</span>
+</button>
+<!-- Item 4 -->
+<button class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-all group" type="button">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-on-surface cursor-grab">drag_indicator</span>
+<span class="truncate">Bebidas &amp; Birras</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant">18</span>
+</button>
+<!-- Item 5 -->
+<button class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-all group" type="button">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-on-surface cursor-grab">drag_indicator</span>
+<span class="truncate">Salsas &amp; Dips</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant">9</span>
+</button>
+<!-- Item 6 -->
+<button class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg transition-all group" type="button">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-on-surface cursor-grab">drag_indicator</span>
+<span class="truncate">Postres</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant">7</span>
+</button>
+<!-- Item 7: Empty Draft -->
+<button class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-lg bg-surface-container/60 hover:bg-surface-container-high text-on-surface-variant font-label-lg text-label-lg transition-all group" type="button">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-outline-variant cursor-grab">drag_indicator</span>
+<span class="truncate italic">Especiales del Mes</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant">0</span>
+</button>
+</nav>
+<button class="w-full mt-space-md py-2.5 px-3 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-label-md text-label-md uppercase tracking-wider flex items-center justify-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Nueva categoría</span>
+</button>
+</div>
+<!-- Quick Summary Box -->
+<div class="bg-surface-container p-space-md rounded-xl shadow-sm">
+<div class="font-data-mono-sm text-data-mono-sm text-on-surface-variant uppercase tracking-wider mb-2">Canal Delivery Activo</div>
+<div class="flex items-center justify-between text-on-surface text-body-sm font-body-sm mb-1">
+<span>PedidosYa</span>
+<span class="text-primary font-semibold">Conectado</span>
+</div>
+<div class="flex items-center justify-between text-on-surface text-body-sm font-body-sm mb-1">
+<span>WhatsApp Bot</span>
+<span class="text-primary font-semibold">En línea</span>
+</div>
+<div class="flex items-center justify-between text-on-surface text-body-sm font-body-sm">
+<span>Menú QR Salón</span>
+<span class="text-secondary font-semibold">Mesa 01 a 24</span>
+</div>
+</div>
+</aside>
+<!-- COL 2: Main Products Workspace (6 cols) -->
+<main class="lg:col-span-9 xl:col-span-6 flex flex-col gap-space-md">
+<!-- Category Title & Utility Bar -->
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-baseline gap-space-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-normal uppercase">
+              SMASH BURGERS
+            </h2>
+<span class="font-data-mono-sm text-data-mono-sm text-secondary font-semibold uppercase">14 productos cargados</span>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<div class="relative flex-1 sm:w-60">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-[18px] text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container text-on-surface font-body-sm text-body-sm pl-9 pr-3 py-2 rounded-lg outline-none focus:bg-surface-container-high transition-colors" placeholder="Buscar en esta categoría..." type="text"/>
+</div>
+<button class="px-3 py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface text-label-md font-label-md rounded-lg flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+<span>Filtros</span>
+</button>
+<button class="px-3 py-2 bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface text-label-md font-label-md rounded-lg flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_vert</span>
+<span>Ordenar</span>
+</button>
+</div>
+</div>
+<!-- Products List Stack -->
+<div class="flex flex-col gap-3">
+<!-- PRODUCT ROW 1 -->
+<div class="bg-surface-container hover:bg-surface-container-high transition-colors p-3.5 sm:p-4 rounded-xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-start sm:items-center gap-space-md min-w-0 flex-1">
+<span class="material-symbols-outlined text-outline text-[20px] cursor-grab self-center hidden sm:block">drag_indicator</span>
+<div class="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="A juicy gourmet double bacon smash burger on fresh brioche bun with crispy crusts, melted cheddar cheese dripping down and golden fried bacon strips against dark wooden table." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2GDYI5hdJMQC3wQxsWskuFSVMatqTVAULW0SMzpo258rcyUG1U-0XJRUiWY6PU-W6KID0CMWuH3K1mMAQDBW-KzAeBNfTb5Z4Vf1rC3g6In6MvSQTZNDz1tyTpfGPg6suqpqLDGWzAx-CZfDGncwjMh1eL0XHFrfsCgCx9W4dlUfv_OfPQZSJeukWavH4uMOLb33-p0ZZGVJnpDqNgYJpoLOKmfwS1p-_3JOBUH5p"/>
+<span class="absolute bottom-1 right-1 bg-surface-container-lowest/90 text-primary font-data-mono-sm text-[10px] px-1.5 py-0.2 rounded font-bold">IA</span>
+</div>
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2 mb-1 flex-wrap">
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface truncate">Doble Bacon Smash</h3>
+<span class="font-data-mono-sm text-data-mono-sm px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">3 variantes</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-1.5">
+                  Doble medallón 110g smash, cheddar x4, panceta ahumada crocante, salsa de la casa en pan brioche de papa.
+                </p>
+<div class="flex items-center gap-3">
+<span class="font-data-mono-lg text-data-mono-lg text-secondary font-bold">$19.600</span>
+<span class="font-label-md text-label-md uppercase px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-semibold">En stock</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between w-full sm:w-auto sm:flex-col sm:items-end gap-3 shrink-0 pt-2 sm:pt-0">
+<label class="inline-flex items-center cursor-pointer gap-2">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<span class="font-label-md text-label-md text-primary peer-checked:text-primary font-semibold">Publicado</span>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-on-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container relative"></div>
+</label>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" title="Editar producto" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" title="Duplicar" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-error transition-colors" title="Más opciones" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- PRODUCT ROW 2 -->
+<div class="bg-surface-container hover:bg-surface-container-high transition-colors p-3.5 sm:p-4 rounded-xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-start sm:items-center gap-space-md min-w-0 flex-1">
+<span class="material-symbols-outlined text-outline text-[20px] cursor-grab self-center hidden sm:block">drag_indicator</span>
+<div class="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Classic single smash burger with ultra crisp lacy edges, bright yellow American cheddar, finely chopped white onions and dill pickles on toasted brioche." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_JKYu6dR7_d1cK5WTkvUR6AhQ6s6lpvqWzGso6wSUiWOopLiDIyGDN6gQDvLd-MUtZtg5WZe91Er-XjSFaYQrDP40VXYpoSAhMlsl5YkRPTJpR_jdOlPqH9bZMd1HdCXu4vo__FbIamj97rKB1uISSStZ-unS4iDpSm_2HES9A0Cz4hMp0zf6aJKLmewDJE1jcmiruyS3PpwWc926zz2u3dKw8icVog8pITpBYrCn"/>
+<span class="absolute bottom-1 right-1 bg-surface-container-lowest/90 text-primary font-data-mono-sm text-[10px] px-1.5 py-0.2 rounded font-bold">IA</span>
+</div>
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2 mb-1 flex-wrap">
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface truncate">Smash Clásica Simple</h3>
+<span class="font-data-mono-sm text-data-mono-sm px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">2 variantes</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-1.5">
+                  Medallón 110g crispy edges, doble cheddar, cebolla picada finita, pepinillos en vinagre y mostaza.
+                </p>
+<div class="flex items-center gap-3">
+<span class="font-data-mono-lg text-data-mono-lg text-secondary font-bold">$14.800</span>
+<span class="font-label-md text-label-md uppercase px-2 py-0.5 rounded bg-tertiary-container text-on-tertiary-container font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-ping"></span>
+                    Quedan 4
+                  </span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between w-full sm:w-auto sm:flex-col sm:items-end gap-3 shrink-0 pt-2 sm:pt-0">
+<label class="inline-flex items-center cursor-pointer gap-2">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<span class="font-label-md text-label-md text-primary peer-checked:text-primary font-semibold">Publicado</span>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-on-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container relative"></div>
+</label>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- PRODUCT ROW 3 (Out of stock / Paused) -->
+<div class="bg-surface-container hover:bg-surface-container-high transition-colors p-3.5 sm:p-4 rounded-xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md opacity-85">
+<div class="flex items-start sm:items-center gap-space-md min-w-0 flex-1">
+<span class="material-symbols-outlined text-outline text-[20px] cursor-grab self-center hidden sm:block">drag_indicator</span>
+<div class="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container-low grayscale">
+<img class="w-full h-full object-cover" data-alt="Oklahoma style onion smash burger with caramelized shaved purple onions seared directly into beef patty, glossy melted cheese on shiny bun." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4gVUCAdPCGk2xOwsVeK8zMd1CEVSYZzmiDuftohXNAE4Rawyp62QgjxJevUQqVmPodTi_J9GSIQrWXBvntYQadskhWEYzamYyA676xYwy6KwmZo07sXpqBx98VtsAKevf_r49hbErxarC1aT4c9NxKO1cW4hchgeLNQqiprtEFftjAlmOGCKEIUQu9lb1C9lJDM8Sx9L8gU3EGm119htFLfgsFajdftdZOJJ1gKoz"/>
+<span class="absolute bottom-1 right-1 bg-surface-container-lowest/90 text-on-surface-variant font-data-mono-sm text-[10px] px-1.5 py-0.2 rounded font-bold">IA</span>
+</div>
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2 mb-1 flex-wrap">
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface-variant truncate">Oklahoma Onion Smash</h3>
+<span class="font-data-mono-sm text-data-mono-sm px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">1 variante</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-1.5">
+                  Doble carne amasada con finas láminas de cebolla morada en plancha hirviendo, queso americano fundido.
+                </p>
+<div class="flex items-center gap-3">
+<span class="font-data-mono-lg text-data-mono-lg text-on-surface-variant font-bold">$18.200</span>
+<span class="font-label-md text-label-md uppercase px-2 py-0.5 rounded bg-error-container text-on-error-container font-semibold">Sin stock</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between w-full sm:w-auto sm:flex-col sm:items-end gap-3 shrink-0 pt-2 sm:pt-0">
+<label class="inline-flex items-center cursor-pointer gap-2">
+<input class="sr-only peer" type="checkbox"/>
+<span class="font-label-md text-label-md text-on-surface-variant peer-checked:text-primary font-semibold">Pausado</span>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-outline after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container relative"></div>
+</label>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- PRODUCT ROW 4 -->
+<div class="bg-surface-container hover:bg-surface-container-high transition-colors p-3.5 sm:p-4 rounded-xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex items-start sm:items-center gap-space-md min-w-0 flex-1">
+<span class="material-symbols-outlined text-outline text-[20px] cursor-grab self-center hidden sm:block">drag_indicator</span>
+<div class="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Monstrous triple meat smash burger covered in artisanal warm 4-cheese fondue dip waterfall and crunchy bacon bits on sesame seed toasted bun." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMhembgKFDRRXbADFB7IboJtRGhbbvN2SBMmD4w7fhuUVTKqcw83rdUfvSn18jBXIlyqxjP_d5fLDkNVYlE428hY4Av249S08TXCNZKwOaUJc_GJHhJd8RNbUGm5SroCJ67ixKUKp5RqKFcNcG-Qsk2HcL4jqiBUUwbrxbAYBrxoAPkQ_EYjtsnPhzMEoiIbyAohLt1oxpGBYlNOTgyIJeyRhJt_DUb98a7xWAEvlb"/>
+<span class="absolute bottom-1 right-1 bg-surface-container-lowest/90 text-primary font-data-mono-sm text-[10px] px-1.5 py-0.2 rounded font-bold">IA</span>
+</div>
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2 mb-1 flex-wrap">
+<h3 class="font-body-lg text-body-lg font-bold text-on-surface truncate">Triple Cheese Bomb</h3>
+<span class="font-data-mono-sm text-data-mono-sm px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">3 variantes</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-1.5">
+                  Triple carne, triple cheddar fundido, baño de salsa cuatro quesos artesanal y lluvia de bacon bits.
+                </p>
+<div class="flex items-center gap-3">
+<span class="font-data-mono-lg text-data-mono-lg text-secondary font-bold">$22.500</span>
+<span class="font-label-md text-label-md uppercase px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-semibold">En stock</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between w-full sm:w-auto sm:flex-col sm:items-end gap-3 shrink-0 pt-2 sm:pt-0">
+<label class="inline-flex items-center cursor-pointer gap-2">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<span class="font-label-md text-label-md text-primary peer-checked:text-primary font-semibold">Publicado</span>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-on-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container relative"></div>
+</label>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State Preview Card (Mocking empty category) -->
+<div class="bg-surface-container-low p-space-lg rounded-xl shadow-sm text-center flex flex-col items-center justify-center gap-space-sm mt-space-sm">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-secondary mb-1">
+<span class="material-symbols-outlined text-[26px]">restaurant_menu</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface tracking-wider uppercase">
+            ¿Querés sumar productos a "Especiales del Mes"?
+          </h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-lg mb-2">
+            Esta categoría está vacía. Sumá un producto nuevo o importá la carta desde una foto de pizarra o menú impreso.
+          </p>
+<div class="flex items-center gap-space-sm flex-wrap justify-center">
+<button class="px-space-md py-2 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center gap-2 hover:bg-opacity-90" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Crear primer plato</span>
+</button>
+<button class="px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+<span>Importar desde foto</span>
+</button>
+</div>
+</div>
+</main>
+<!-- COL 3: Live Customer Phone Mockup Preview (360px ~ 4 cols on large) -->
+<aside class="lg:col-span-12 xl:col-span-4 flex flex-col gap-space-md items-center xl:items-end">
+<div class="w-full max-w-[380px]">
+<!-- Mockup Status Label -->
+<div class="flex items-center justify-between px-2 mb-2 font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+<span class="flex items-center gap-1.5 text-secondary font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+              VISTA PREVIA EN VIVO
+            </span>
+<span>QR &amp; WEB SALÓN</span>
+</div>
+<!-- Phone Chassis -->
+<div class="w-full bg-surface-container-lowest rounded-[44px] p-3 shadow-2xl relative">
+<!-- Phone Inner Display Screen -->
+<div class="w-full bg-surface rounded-[36px] overflow-hidden flex flex-col text-on-surface select-none shadow-inner h-[760px]">
+<!-- Mobile System Status Bar -->
+<div class="w-full bg-surface-container-low px-6 pt-3 pb-2 flex items-center justify-between font-data-mono-sm text-[11px] text-on-surface-variant">
+<span>21:34</span>
+<!-- Speaker notch pill -->
+<div class="w-20 h-4 bg-surface-container-lowest rounded-full"></div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[14px]">wifi</span>
+<span class="material-symbols-outlined text-[14px]">battery_5_bar</span>
+</div>
+</div>
+<!-- Customer Restaurant Header / Banner -->
+<div class="relative bg-surface-container-low px-4 pt-3 pb-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center font-headline-sm text-headline-sm text-secondary shrink-0 shadow-sm">
+                    BH
+                  </div>
+<div class="min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface uppercase truncate leading-tight">Burger House</h3>
+<p class="font-body-sm text-[12px] text-on-surface-variant truncate">Sucursal Centro · Tucumán</p>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-data-mono-sm text-[10px] text-primary bg-primary-container px-1.5 py-0.2 rounded uppercase font-semibold">Abierto</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Demora ~25 min</span>
+</div>
+</div>
+</div>
+<!-- Public Menu Categories Pill Slider -->
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-3 pt-1">
+<span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label-md text-[11px] shrink-0 font-bold">Smash Burgers</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-md text-[11px] shrink-0">Papas</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-md text-[11px] shrink-0">Combos</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-md text-[11px] shrink-0">Bebidas</span>
+</div>
+</div>
+<!-- Phone Scrollable Menu Body -->
+<div class="flex-1 overflow-y-auto p-3 flex flex-col gap-2.5">
+<div class="font-headline-sm text-[15px] text-on-surface uppercase tracking-wide px-1 pt-1">
+                  Smash Burgers
+                </div>
+<!-- Live Item 1 in phone -->
+<div class="bg-surface-container p-2.5 rounded-xl shadow-sm flex items-center justify-between gap-2.5">
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-body-md text-[13px] font-bold text-on-surface truncate">Doble Bacon Smash</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant line-clamp-1 mb-1">Doble medallón smash, cheddar x4, panceta ahumada</span>
+<div class="flex items-center justify-between mt-1">
+<span class="font-data-mono-md text-[13px] font-bold text-secondary">$19.600</span>
+<button class="px-2 py-1 rounded bg-primary-container text-on-primary-container text-[11px] font-label-md uppercase font-semibold hover:bg-opacity-90" type="button">
+                        + Agregar
+                      </button>
+</div>
+</div>
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Close-up macro of fresh hot smash burger with caramelized melted cheese." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAazWSYbKWzsAfOXLVaxZxqYta5lERn3ONa1jrSQ9_kvlKm8QeJ7-mjIOXZmpxOBJOdOhCnha7f2EbaIVWEQ5GdbCtKvLwV_EpoIvIwcZwVmj_VWsBh1bKXgFJUMcoEZSNdiMHfImsmUox-JmnVe0dGtJJBDfm_vPberZWsmTkHttjz8qdJ6sGzMm3UI8Hk2FtBvdrYzxOAqS0Gjm6VFg26r5hik0EEVX5KbxBQQykU"/>
+</div>
+</div>
+<!-- Live Item 2 in phone -->
+<div class="bg-surface-container p-2.5 rounded-xl shadow-sm flex items-center justify-between gap-2.5">
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-[13px] font-bold text-on-surface truncate">Smash Clásica Simple</span>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant line-clamp-1 mb-1">Medallón 110g crispy edges, doble cheddar, pepinillos</span>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-1.5">
+<span class="font-data-mono-md text-[13px] font-bold text-secondary">$14.800</span>
+<span class="text-[9px] font-data-mono-sm text-tertiary uppercase">Últimas 4</span>
+</div>
+<button class="px-2 py-1 rounded bg-primary-container text-on-primary-container text-[11px] font-label-md uppercase font-semibold hover:bg-opacity-90" type="button">
+                        + Agregar
+                      </button>
+</div>
+</div>
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Classic cheeseburger with pickles on golden toasted bun." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSdDlcse4eEXkLCKUyuGU2IVV_4ZLEssuroNScKd_l00qDUkbeMrCMIaoUWbAdG_XCd_rVWNKW1M8kfGzaqdCV1xg1ihALtlkCayBPd8ra2ESf3FIf9b27NGul_BHM5jkh7AMY-TEoqxa7XK46k8wgfUfar4tm8hQleAh-AeCAQ0I5lgXU3FRf7QfqWLyg5Qyy3cva94eEEp5r1_Gy8YXw1ZqFxc08QUhjNs8W3Z2Y"/>
+</div>
+</div>
+<!-- Live Item 3 (Agotado) in phone -->
+<div class="bg-surface-container/60 p-2.5 rounded-xl shadow-sm flex items-center justify-between gap-2.5 opacity-70">
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-body-md text-[13px] font-bold text-on-surface-variant truncate">Oklahoma Onion Smash</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant line-clamp-1 mb-1">Doble carne amasada con cebolla morada en plancha</span>
+<div class="flex items-center justify-between mt-1">
+<span class="font-data-mono-md text-[13px] font-bold text-on-surface-variant line-through">$18.200</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface-variant text-[10px] font-data-mono-sm uppercase">Agotado</span>
+</div>
+</div>
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-container-low grayscale">
+<img class="w-full h-full object-cover" data-alt="Caramelized onion smash burger plate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOf39rc2HVXcPD-BmkEAbR_70F3pYb0hmAtoYHPpQA2NMo45-oZ5Wh_kGzR8_R7Sg7nEn1BePH5R8yh8lgqXxbIk2ytZJHtCdhJuRX7CxAdlfJmWiaXvDqnJlJxvqQvnFT3cE6O8DHrij4fCeDnhYnH0fAiIK_-PH3H0Q86jpLJZOEPmzhTiGF-2BNrpnnvPDDIegi76AcXp_XCNC69pZLotLEayAdxguJ3qRE6Dtl"/>
+</div>
+</div>
+<!-- Live Item 4 in phone -->
+<div class="bg-surface-container p-2.5 rounded-xl shadow-sm flex items-center justify-between gap-2.5">
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-body-md text-[13px] font-bold text-on-surface truncate">Triple Cheese Bomb</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant line-clamp-1 mb-1">Triple carne, cheddar fundido, fondue de quesos</span>
+<div class="flex items-center justify-between mt-1">
+<span class="font-data-mono-md text-[13px] font-bold text-secondary">$22.500</span>
+<button class="px-2 py-1 rounded bg-primary-container text-on-primary-container text-[11px] font-label-md uppercase font-semibold hover:bg-opacity-90" type="button">
+                        + Agregar
+                      </button>
+</div>
+</div>
+<div class="w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Monster cheese bomb burger drenched in cheese dip." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtGPLgdrjfztxDRSiWfya965zfPxHcY-C1K939rG2WIThdZ6cbPY-SfMZDGAWVQtWHI0d0tZGld74_Amsx95pjh1X7-WmmjFzjZlcAFNtBzLovN-wOGUI95ErakpBBG2qfHKpDd5xjWzBJhhMcQeLUM0n_oo6H0Jrz-U5Cr5eMJhT3MRc-N4WcOPR5PheFeAIenwez_pjBkniNppwFwz7xFBb4z54QkW0GsjGQ59DW"/>
+</div>
+</div>
+</div>
+<!-- Floating Cart Bar Bottom of Phone -->
+<div class="p-3 bg-surface-container-low">
+<div class="w-full bg-primary-container text-on-primary-container py-2.5 px-3.5 rounded-xl flex items-center justify-between shadow-lg">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">shopping_bag</span>
+<span class="font-label-md text-label-md">1 producto</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-data-mono-md text-data-mono-md font-bold">$19.600</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Public URL indicator -->
+<div class="mt-3 text-center">
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+              URL PÚBLICA: <a class="text-primary hover:underline" href="#">vivomenu.com.ar/burgerhouse</a>
+</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- In-Page Secondary Status Ribbon (Papel Sincronización) -->
+<div class="w-full bg-surface-container px-gutter-kds py-2.5 mt-auto shadow-sm">
+<div class="max-w-[1720px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-on-surface-variant font-data-mono-sm text-data-mono-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-on-surface">CAMBIOS SIN GUARDAR: 0</span>
+<span>·</span>
+<span>SINCRONIZADO CON SALÓN, KDS Y COCINA</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span>PRECIOS CON IVA INCLUIDO (ARG)</span>
+<span class="text-secondary font-semibold">TASA DE SERVICIO ACTIVA</span>
+</div>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-md"><div class="w-full px-gutter-kds flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-data-mono-sm text-data-mono-sm"><div class="flex items-center gap-space-sm"><span>VIVOMENU POS v2.6.4</span><span>•</span><span class="text-primary">SISTEMA EN LÍNEA</span><span>•</span><span>SUCURSAL CENTRO</span></div><div class="flex items-center gap-space-md"><span>PUNTO DE VENTA CAJA 01</span><span>TERMINAL FISCAL ACTIVA</span></div></div></footer></body></html>

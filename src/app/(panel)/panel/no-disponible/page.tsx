@@ -25,21 +25,22 @@ export default async function NoDisponiblePage({
   );
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-16 text-center">
-      <span className="flex size-14 items-center justify-center rounded-full bg-ink-100 text-ink-500">
+    <div className="dot-grid flex flex-1 flex-col items-center justify-center gap-5 px-6 py-16 text-center">
+      <span className="relative flex size-16 items-center justify-center rounded-2xl border-2 border-dashed border-ink-300 text-ink-500">
         <Lock className="size-6" aria-hidden />
       </span>
-      <div className="space-y-1">
-        <p className="text-lg font-semibold text-ink-900">{label} no está en tu plan</p>
+      <div className="relative space-y-2">
+        <p className="eyebrow">Módulo</p>
+        <p className="display text-4xl text-ink-900">{label} no está en tu plan</p>
         <p className="mx-auto max-w-sm text-sm text-ink-500">
-          Escribinos y lo activamos para tu local.
+          Se activa en el momento, sin instalar nada. Escribinos y lo prendemos para tu local.
         </p>
       </div>
       <a
         href={`https://wa.me/543815976357?text=${message}`}
         target="_blank"
         rel="noopener noreferrer"
-        className={buttonVariants({ variant: "primary", size: "md" })}
+        className={`relative ${buttonVariants({ variant: "primary", size: "lg" })}`}
       >
         Escribinos por WhatsApp
       </a>

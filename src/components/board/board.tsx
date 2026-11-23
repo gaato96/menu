@@ -55,6 +55,7 @@ export function Board({
   timeZone,
   prepMinutes,
   initialPaused,
+  openAgotar = false,
 }: {
   businessId: string;
   businessName: string;
@@ -70,6 +71,8 @@ export function Board({
   prepMinutes: number;
   /** Products paused from the board that come back tomorrow. */
   initialPaused: PausedProduct[];
+  /** Arrived from "Agotar un producto" on Inicio. */
+  openAgotar?: boolean;
 }) {
   const { orders, setOrders, connected, setOnNewOrder } = useOrderRealtime(
     businessId,
@@ -84,7 +87,7 @@ export function Board({
   const [cancelTarget, setCancelTarget] = useState<BoardOrder | null>(null);
   const [detailTarget, setDetailTarget] = useState<BoardOrder | null>(null);
   const [supabase] = useState(() => createClient());
-  const [agotarOpen, setAgotarOpen] = useState(false);
+  const [agotarOpen, setAgotarOpen] = useState(openAgotar && role !== "waiter");
   const [paused, setPaused] = useState<PausedProduct[]>(initialPaused);
   const canPause = role !== "waiter";
 

@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;family=Big+Shoulders+Display:wght@700;900&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed": "#341100", "secondary-container": "#ffac56", "surface-dim": "#e8d7cb", "background": "#fff8f5", "secondary-fixed-dim": "#ffb871", "tertiary-fixed": "#ffdbcb", "outline": "#717973", "error-container": "#ffdad6", "on-tertiary-container": "#fb945e", "surface-container-highest": "#f1dfd4", "inverse-on-surface": "#ffede2", "on-primary-fixed-variant": "#244f3c", "surface-bright": "#fff8f5", "error": "#ba1a1a", "on-background": "#231a13", "on-secondary-container": "#724100", "surface-container-high": "#f7e5d9", "primary": "#033323", "on-error": "#ffffff", "outline-variant": "#c0c8c2", "inverse-primary": "a3d1b9", "on-primary": "#ffffff", "on-primary-container": "#8cb9a2", "surface-container": "#fdeadf", "primary-fixed-dim": "#a3d1b9", "on-tertiary": "#ffffff", "surface-container-low": "#fff1e9", "on-primary-fixed": "#002114", "primary-container": "#1f4a38", "secondary": "#8b5000", "on-surface": "#231a13", "secondary-fixed": "#ffdcbe", "surface": "#fff8f5", "tertiary-fixed-dim": "#ffb692", "on-secondary-fixed-variant": "#6a3c00", "on-tertiary-fixed-variant": "#793100", "tertiary-container": "#722d00", "surface-tint": "#3c6753", "primary-fixed": "#beedd4", "tertiary": "#4e1d00", "surface-container-lowest": "#ffffff", "on-secondary": "#ffffff", "on-secondary-fixed": "#2d1600", "inverse-surface": "#392e27", "on-error-container": "#93000a", "on-surface-variant": "#414944", "surface-variant": "#f1dfd4" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-xl": "2.5rem", "space-md": "1rem", "margin": "2rem", "gutter-mobile": "0.75rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter": "1rem", "margin-mobile": "1rem", "space-lg": "1.5rem" }, "fontFamily": { "code-meta": [ "Space Mono" ], "code-ticket": [ "Space Mono" ], "label-caps": [ "Barlow Condensed" ], "title-lg": [ "Hanken Grotesk" ], "body-sm": [ "Hanken Grotesk" ], "display-lg": [ "Barlow Condensed" ], "display-lg-mobile": [ "Barlow Condensed" ], "title-md": [ "Hanken Grotesk" ], "body-lg": [ "Hanken Grotesk" ], "code-price": [ "Space Mono" ], "body-md": [ "Hanken Grotesk" ], "headline-md": [ "Barlow Condensed" ], "headline-lg-mobile": [ "Barlow Condensed" ], "headline-lg": [ "Barlow Condensed" ] }, "fontSize": { "code-meta": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "400" } ], "code-ticket": [ "22px", { "lineHeight": "26px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "label-caps": [ "14px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" } ], "title-lg": [ "18px", { "lineHeight": "24px", "fontWeight": "700" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ], "display-lg": [ "56px", { "lineHeight": "56px", "letterSpacing": "0.02em", "fontWeight": "800" } ], "display-lg-mobile": [ "38px", { "lineHeight": "40px", "letterSpacing": "0.02em", "fontWeight": "800" } ], "title-md": [ "16px", { "lineHeight": "22px", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "code-price": [ "16px", { "lineHeight": "20px", "fontWeight": "700" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "28px", "letterSpacing": "0.04em", "fontWeight": "700" } ], "headline-lg-mobile": [ "28px", { "lineHeight": "30px", "letterSpacing": "0.03em", "fontWeight": "700" } ], "headline-lg": [ "36px", { "lineHeight": "38px", "letterSpacing": "0.03em", "fontWeight": "700" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-[248px] bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="px-space-md py-space-lg flex items-center justify-between"><div class="flex flex-col"><span class="text-[28px] leading-none font-[900] tracking-tight text-primary uppercase font-['Big_Shoulders_Display',sans-serif]">VivoMenu</span><span class="font-code-meta text-code-meta text-on-surface-variant uppercase tracking-widest mt-1">SUPERADMIN // TUC</span></div><span class="font-code-meta text-code-meta px-space-xs py-0.5 bg-surface-container-high text-on-surface uppercase rounded">v1.2</span></div><div class="px-space-md py-space-xs"><div class="font-code-meta text-code-meta text-on-surface-variant uppercase tracking-wider mb-space-xs px-space-xs">OPERACIONES</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary font-bold"><a class="flex items-center gap-space-sm px-space-sm py-space-sm font-label-caps text-label-caps uppercase text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="negocios" href="#"><span class="material-symbols-outlined text-[18px]">storefront</span>Negocios</a><a class="flex items-center gap-space-sm px-space-sm py-space-sm font-label-caps text-label-caps uppercase text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="seguimiento" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span>Seguimiento</a><a class="flex items-center gap-space-sm px-space-sm py-space-sm font-label-caps text-label-caps uppercase text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="cobros" href="#"><span class="material-symbols-outlined text-[18px]">payments</span>Cobros</a><a class="flex items-center gap-space-sm px-space-sm py-space-sm font-label-caps text-label-caps uppercase text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="importaciones" href="#"><span class="material-symbols-outlined text-[18px]">upload_file</span>Importaciones</a><a class="flex items-center gap-space-sm px-space-sm py-space-sm font-label-caps text-label-caps uppercase text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="ajustes" href="#"><span class="material-symbols-outlined text-[18px]">tune</span>Ajustes</a></nav></div></div><div class="p-space-md bg-surface-container-low"><div class="p-space-sm bg-surface-container flex items-center justify-between shadow-[2px_2px_0px_rgba(36,27,20,0.06)]"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col"><span class="font-title-md text-title-md leading-none text-on-surface">Gastón</span><span class="font-code-meta text-code-meta text-secondary uppercase">Fundador</span></div></div><span class="material-symbols-outlined text-on-surface-variant text-[18px]">verified</span></div></div></aside><div class="pl-[248px]"><header class="fixed top-0 left-[248px] right-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><span class="font-code-meta text-code-meta px-space-sm py-space-xs bg-surface-container text-on-surface uppercase">PLANCHA // PAPEL ACTIVO</span><span class="font-code-meta text-code-meta text-on-surface-variant">Terminal: San Miguel de Tucumán</span></div><div class="flex items-center gap-space-md"><div class="font-code-price text-code-price text-primary">SERVICIOS: 100% ONLINE</div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Interactive Script for Filtering, Notifications & Actions -->
+<script>
+    function filterLedger(category, buttonEl) {
+      const tabs = document.querySelectorAll('.filter-tab-btn');
+      tabs.forEach(tab => {
+        tab.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+        tab.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      buttonEl.classList.remove('bg-surface-container', 'text-on-surface-variant');
+      buttonEl.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+
+      const groups = {
+        'all': ['group-vencidos', 'group-hoy', 'group-proximos', 'group-cobrados'],
+        'cobrados': ['group-cobrados'],
+        'hoy': ['group-hoy'],
+        'proximos': ['group-proximos'],
+        'atrasados': ['group-vencidos']
+      };
+
+      const allGroupIds = ['group-vencidos', 'group-hoy', 'group-proximos', 'group-cobrados'];
+      allGroupIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+
+      const targets = groups[category] || groups['all'];
+      targets.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('hidden');
+      });
+    }
+
+    function toggleCobrados() {
+      const content = document.getElementById('cobrados-rows-wrapper');
+      const icon = document.getElementById('cobrados-caret-icon');
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        icon.innerText = 'expand_less';
+      } else {
+        content.classList.add('hidden');
+        icon.innerText = 'expand_more';
+      }
+    }
+
+    function openWhatsAppModal(localName, telefono, monto) {
+      const modal = document.getElementById('wa-preview-modal');
+      const textTarget = document.getElementById('wa-preview-msg');
+      const nameTarget = document.getElementById('wa-preview-recipient');
+      nameTarget.innerText = localName + ' (' + telefono + ')';
+      textTarget.innerText = "¡Hola " + localName + "! ¿Cómo va el servicio? Te paso los datos para liquidar el abono mensual de Noviembre de VivoMenu (" + monto + "). CBU Banco Macro Alias: VIVOMENU.TUC.MP. Si ya realizaste la transferencia, pasame el comprobante por acá. ¡Un abrazo!";
+      modal.classList.remove('hidden');
+    }
+
+    function closeWhatsAppModal() {
+      document.getElementById('wa-preview-modal').classList.add('hidden');
+    }
+
+    function markAsPaid(slug, button) {
+      button.innerText = 'REGISTRADO';
+      button.classList.add('bg-primary', 'text-on-primary', 'pointer-events-none', 'opacity-70');
+      const row = document.getElementById('row-' + slug);
+      if (row) {
+        row.classList.add('opacity-40', 'transition-all');
+      }
+    }
+  </script>
+<!-- Notification Banner / Flash ticker for Delivery/Caja arrivals -->
+<div class="w-full bg-secondary-container text-on-secondary-container px-space-lg py-1 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm font-code-meta text-code-meta">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping inline-block"></span>
+<span class="font-bold">COBRANZA EN TIEMPO REAL:</span>
+<span>Transferencia entrante detectada vía Webhook Macro CBU (Don Pepe: $18.900) - Pendiente de conciliación manual</span>
+</div>
+<div class="flex items-center gap-space-sm font-code-meta text-code-meta uppercase">
+<span class="material-symbols-outlined text-[14px]">sync</span>
+<span>SYNC AFIP: OK</span>
+</div>
+</div>
+<div class="px-space-lg py-space-md flex flex-col gap-space-lg max-w-[1440px] mx-auto w-full">
+<!-- Top Header Area: Condensed Brutalism & Argentine Gastronomic Flavor -->
+<header class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-md pb-space-sm">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-meta text-code-meta px-space-xs py-0.5 bg-surface-container-high text-on-surface uppercase tracking-widest font-bold">MÓDULO SUPERADMIN TUCUMÁN</span>
+<span class="font-code-meta text-code-meta text-on-surface-variant">// LIBRO MAYOR DE CAJA</span>
+</div>
+<h1 class="text-[52px] leading-[48px] font-[900] tracking-tight text-primary uppercase font-['Big_Shoulders_Display',sans-serif] mt-1">
+          COBROS
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant uppercase tracking-wider font-medium mt-1">
+          SUPERADMIN // TUCUMÁN · GESTIÓN DE SUSCRIPCIONES Y FACTURACIÓN MENSUAL
+        </p>
+</div>
+<div class="flex flex-wrap items-center gap-space-md">
+<!-- Month Selector Paper Strip -->
+<div class="flex items-center bg-surface-container-lowest px-space-sm py-1.5 shadow-[2px_2px_0px_rgba(35,26,19,0.08)]">
+<button class="px-space-xs py-1 hover:bg-surface-container text-on-surface-variant font-label-caps text-label-caps transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>OCT</span>
+</button>
+<div class="h-4 w-px bg-outline-variant mx-space-xs"></div>
+<div class="flex items-center gap-space-xs px-space-xs">
+<span class="font-headline-md text-headline-md text-primary font-bold">NOVIEMBRE 2026</span>
+<span class="px-space-xs py-0.5 bg-primary-container text-on-primary font-code-meta text-[10px] tracking-wider uppercase font-bold">
+              EN CURSO
+            </span>
+</div>
+<div class="h-4 w-px bg-outline-variant mx-space-xs"></div>
+<button class="px-space-xs py-1 hover:bg-surface-container text-on-surface-variant font-label-caps text-label-caps transition-colors flex items-center gap-1">
+<span>DIC</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Main Actions -->
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-space-xs px-space-md py-space-sm bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-caps text-label-caps uppercase transition-all shadow-[2px_2px_0px_rgba(35,26,19,0.06)] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Descargar Libro CSV</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-sm bg-primary hover:bg-primary-container text-on-primary font-label-caps text-label-caps uppercase transition-all shadow-[3px_3px_0px_rgba(3,51,35,0.25)] active:translate-x-0.5 active:translate-y-0.5">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Registrar Cobro Manual</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Row 1: Continuous Thermal Receipt Tape / Totals Strip -->
+<section class="relative bg-surface-container-lowest shadow-[3px_3px_0px_rgba(35,26,19,0.08)] overflow-hidden">
+<!-- Top Perforation Visual Accent -->
+<div class="w-full h-1.5 bg-repeat-x flex items-center justify-between px-2 bg-surface-container-low opacity-60">
+<div class="w-full border-t border-dashed border-outline-variant"></div>
+</div>
+<div class="p-space-lg grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg items-start">
+<!-- Total a Cobrar -->
+<div class="flex flex-col relative pr-space-md lg:border-r border-dashed border-outline-variant">
+<span class="font-code-meta text-code-meta text-on-surface-variant uppercase tracking-wider">TOTAL A COBRAR (10 LOCALES)</span>
+<div class="font-code-ticket text-[34px] leading-tight text-on-surface font-bold mt-1">
+            $189.200
+          </div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Meta mensual presupuestada</span>
+</div>
+<!-- Ya Cobrado -->
+<div class="flex flex-col relative pr-space-md lg:border-r border-dashed border-outline-variant">
+<div class="flex items-center justify-between">
+<span class="font-code-meta text-code-meta text-primary font-bold uppercase tracking-wider">YA COBRADO EN BANCO</span>
+<span class="font-code-meta text-code-meta px-1.5 py-0.5 bg-primary text-on-primary font-bold">65%</span>
+</div>
+<div class="font-code-ticket text-[34px] leading-tight text-primary font-bold mt-1">
+            $124.500
+          </div>
+<!-- Progress bar -->
+<div class="w-full bg-surface-container-high h-2 mt-2 overflow-hidden">
+<div class="bg-primary h-full" style="width: 65%;"></div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">6 comercios liquidados</span>
+</div>
+<!-- Atrasado / Vencido -->
+<div class="flex flex-col relative pr-space-md lg:border-r border-dashed border-outline-variant">
+<div class="flex items-center justify-between">
+<span class="font-code-meta text-code-meta text-tertiary-container font-bold uppercase tracking-wider">ATRASADO / VENCIDO</span>
+<span class="font-code-meta text-code-meta px-1.5 py-0.5 bg-error text-on-error font-bold">1 EN MORA</span>
+</div>
+<div class="font-code-ticket text-[34px] leading-tight text-tertiary-container font-bold mt-1">
+            $24.900
+          </div>
+<span class="font-body-sm text-body-sm text-error font-semibold mt-1">Requiere aviso vía WhatsApp</span>
+</div>
+<!-- Por Vencer -->
+<div class="flex flex-col relative">
+<div class="flex items-center justify-between">
+<span class="font-code-meta text-code-meta text-on-surface-variant uppercase tracking-wider">POR VENCER (SEMANA)</span>
+<span class="font-code-meta text-code-meta px-1.5 py-0.5 bg-surface-container-high text-on-surface-variant">2 LOCALES</span>
+</div>
+<div class="font-code-ticket text-[34px] leading-tight text-on-surface font-bold mt-1">
+            $39.800
+          </div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">Próximo corte: 12 y 14 Nov</span>
+</div>
+</div>
+<!-- Thermal Perforation Ticket Notches (Decorative Sides) -->
+<div class="absolute left-[-8px] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-background shadow-inner"></div>
+<div class="absolute right-[-8px] top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-background shadow-inner"></div>
+<!-- Ledger Metadata Ticker -->
+<div class="bg-surface-container px-space-lg py-2 flex flex-wrap items-center justify-between gap-space-sm font-code-meta text-code-meta text-on-surface-variant border-t border-dashed border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">account_balance</span>
+<span class="text-on-surface font-bold">CUENTA DESTINO:</span>
+<span>BANCO MACRO CBU // ALIAS: <strong class="text-primary font-bold">VIVOMENU.TUC.MP</strong></span>
+</div>
+<div class="flex items-center gap-space-md">
+<span>FACTURAS AFIP EMITIDAS: <strong class="text-on-surface">8/10</strong></span>
+<span class="h-3 w-px bg-outline-variant"></span>
+<span>DISPONIBLE EN CUENTA: <strong class="text-primary font-bold">$124.500</strong></span>
+</div>
+</div>
+</section>
+<!-- Main Content Split Grid: Ledger (8.5 cols) vs Programa Fundadores (3.5 cols) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN: The Subscription Ledger (8.5 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<!-- Ledger Tabs & Filtering Controls -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low p-space-xs shadow-[2px_2px_0px_rgba(35,26,19,0.06)]">
+<div class="flex flex-wrap items-center gap-1 font-label-caps text-label-caps uppercase">
+<button class="filter-tab-btn px-space-sm py-1.5 bg-primary text-on-primary font-bold shadow-sm transition-all" onclick="filterLedger('all', this)">
+              Todos (10)
+            </button>
+<button class="filter-tab-btn px-space-sm py-1.5 bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all" onclick="filterLedger('cobrados', this)">
+              Cobrados (6)
+            </button>
+<button class="filter-tab-btn px-space-sm py-1.5 bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all" onclick="filterLedger('hoy', this)">
+              A cobrar hoy (1)
+            </button>
+<button class="filter-tab-btn px-space-sm py-1.5 bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all" onclick="filterLedger('proximos', this)">
+              Por vencer (2)
+            </button>
+<button class="filter-tab-btn px-space-sm py-1.5 bg-surface-container text-tertiary font-bold hover:bg-surface-container-high transition-all" onclick="filterLedger('atrasados', this)">
+              Atrasados (1)
+            </button>
+</div>
+<div class="flex items-center gap-space-xs px-space-xs text-on-surface-variant font-code-meta text-code-meta">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+<span>ORDEN: PRIORIDAD DE COBRO</span>
+</div>
+</div>
+<!-- Ledger Feed Container -->
+<div class="flex flex-col gap-space-md">
+<!-- GROUP 1: VENCIDOS // REQUIEREN ACCIÓN URGENTE -->
+<div class="flex flex-col bg-surface-container-lowest shadow-[3px_3px_0px_rgba(35,26,19,0.12)]" id="group-vencidos">
+<!-- Group Header Bar with Ember warning style -->
+<div class="bg-tertiary-container text-on-primary px-space-md py-space-xs flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed animate-pulse">warning</span>
+<span class="font-headline-md text-headline-md uppercase tracking-wider text-secondary-fixed">
+                  VENCIDOS // REQUIEREN ACCIÓN URGENTE
+                </span>
+</div>
+<span class="font-code-meta text-code-meta bg-black/30 px-space-xs py-0.5 text-secondary-fixed uppercase">
+                1 LOCAL EN MORA
+              </span>
+</div>
+<!-- Urgent Row: Lomitería El Tano -->
+<div class="p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md hover:bg-surface-container-low transition-colors" id="row-eltano">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 bg-error-container text-on-error-container flex items-center justify-center font-bold text-lg font-code-ticket shadow-sm">
+                  01
+                </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-lg text-title-lg text-on-surface font-bold">Lomitería El Tano</span>
+<span class="font-code-meta text-code-meta text-on-surface-variant bg-surface-container px-1">eltano.ar</span>
+<span class="px-space-xs py-0.5 bg-tertiary-container text-on-primary font-label-caps text-xs tracking-wider uppercase font-bold">
+                      ATRASADO (3 DÍAS)
+                    </span>
+</div>
+<div class="flex items-center gap-space-sm mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="font-medium text-on-surface">Plan: Base + Salón</span>
+<span>•</span>
+<span class="text-error font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">event_busy</span> Venció 05 Nov
+                    </span>
+<span>•</span>
+<span class="bg-surface-container-high px-1 text-on-surface font-code-meta text-[11px]">CBU Transferencia</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between w-full md:w-auto md:justify-end gap-space-md">
+<div class="flex flex-col text-right">
+<span class="font-code-ticket text-code-ticket text-tertiary-container font-bold">$24.900</span>
+<span class="font-code-meta text-[11px] text-on-surface-variant">IVA INCL.</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-1 px-space-sm py-space-xs bg-secondary hover:bg-secondary-container text-on-secondary hover:text-on-secondary-container font-label-caps text-label-caps uppercase transition-colors shadow-sm" onclick="openWhatsAppModal('Lomitería El Tano', '+54 381 592-8114', '$24.900')">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+<span>Mandar Recordatorio</span>
+</button>
+<button class="px-space-sm py-space-xs bg-surface-container-high hover:bg-primary hover:text-on-primary text-primary font-label-caps text-label-caps uppercase transition-colors shadow-sm" onclick="markAsPaid('eltano', this)">
+                    Marcar Cobrado
+                  </button>
+</div>
+</div>
+</div>
+</div>
+<!-- GROUP 2: VENCE HOY // 08 DE NOVIEMBRE -->
+<div class="flex flex-col bg-surface-container-lowest shadow-[3px_3px_0px_rgba(35,26,19,0.08)]" id="group-hoy">
+<div class="bg-surface-container-high px-space-md py-space-xs flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-secondary">schedule</span>
+<span class="font-headline-md text-headline-md uppercase tracking-wider text-on-surface">
+                  VENCE HOY // VIERNES 08 DE NOVIEMBRE
+                </span>
+</div>
+<span class="font-code-meta text-code-meta bg-surface-container px-space-xs py-0.5 text-on-surface uppercase font-bold">
+                1 LOCAL
+              </span>
+</div>
+<!-- Row: Burger House -->
+<div class="p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md hover:bg-surface-container-low transition-colors" id="row-burgerhouse">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-lg font-code-ticket shadow-sm">
+                  02
+                </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-lg text-title-lg text-on-surface font-bold">Burger House</span>
+<span class="font-code-meta text-code-meta text-on-surface-variant bg-surface-container px-1">burgerhouse.ar</span>
+<span class="px-space-xs py-0.5 bg-secondary-container text-on-secondary-container font-label-caps text-xs tracking-wider uppercase font-bold">
+                      PENDIENTE HOY (20:00 HS)
+                    </span>
+<span class="font-code-meta text-[11px] text-primary bg-primary-fixed px-1 font-bold">FUNDADOR #01</span>
+</div>
+<div class="flex items-center gap-space-sm mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="font-medium text-on-surface">Plan: Base + Salón</span>
+<span>•</span>
+<span class="text-secondary font-semibold">Cierra servicio nocturno</span>
+<span>•</span>
+<span class="bg-surface-container-high px-1 text-on-surface font-code-meta text-[11px]">CBU Transferencia</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between w-full md:w-auto md:justify-end gap-space-md">
+<div class="flex flex-col text-right">
+<span class="font-code-ticket text-code-ticket text-on-surface font-bold">$24.900</span>
+<span class="font-code-meta text-[11px] text-on-surface-variant">IVA INCL.</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-1 px-space-sm py-space-xs bg-surface-container-high hover:bg-surface-container text-on-surface font-label-caps text-label-caps uppercase transition-colors shadow-sm" onclick="openWhatsAppModal('Burger House', '+54 381 487-2290', '$24.900')">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+<span>Mandar Recordatorio</span>
+</button>
+<button class="px-space-sm py-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-caps text-label-caps uppercase transition-colors shadow-sm" onclick="markAsPaid('burgerhouse', this)">
+                    Marcar Cobrado
+                  </button>
+</div>
+</div>
+</div>
+</div>
+<!-- GROUP 3: PRÓXIMOS VENCIMIENTOS // SEMANA DEL 10 AL 15 NOV -->
+<div class="flex flex-col bg-surface-container-lowest shadow-[3px_3px_0px_rgba(35,26,19,0.08)]" id="group-proximos">
+<div class="bg-surface-container-low px-space-md py-space-xs flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">calendar_month</span>
+<span class="font-headline-md text-headline-md uppercase tracking-wider text-on-surface-variant">
+                  PRÓXIMOS VENCIMIENTOS // SEMANA DEL 10 AL 15 NOV
+                </span>
+</div>
+<span class="font-code-meta text-code-meta bg-surface-container px-space-xs py-0.5 text-on-surface uppercase">
+                2 LOCALES
+              </span>
+</div>
+<!-- Row 1: Pizzería Don Pepe -->
+<div class="p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md hover:bg-surface-container-low transition-colors border-b border-surface-container-high" id="row-donpepe">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-lg font-code-ticket shadow-sm">
+                  03
+                </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-lg text-title-lg text-on-surface font-bold">Pizzería Don Pepe</span>
+<span class="font-code-meta text-code-meta text-on-surface-variant bg-surface-container px-1">donpepe.ar</span>
+<span class="px-space-xs py-0.5 bg-surface-container-high text-on-surface-variant font-label-caps text-xs tracking-wider uppercase">
+                      A VENCER (12 NOV)
+                    </span>
+<span class="font-code-meta text-[11px] text-primary bg-primary-fixed px-1 font-bold">FUNDADOR #03</span>
+</div>
+<div class="flex items-center gap-space-sm mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="font-medium text-on-surface">Plan: Base</span>
+<span>•</span>
+<span>Pasa cobrador por el local</span>
+<span>•</span>
+<span class="bg-surface-container-high px-1 text-on-surface font-code-meta text-[11px]">Efectivo / Cobrador</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between w-full md:w-auto md:justify-end gap-space-md">
+<div class="flex flex-col text-right">
+<span class="font-code-ticket text-code-ticket text-on-surface font-bold">$18.900</span>
+<span class="font-code-meta text-[11px] text-on-surface-variant">ARBA/AFIP OK</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-1 px-space-sm py-space-xs bg-surface-container hover:bg-surface-container-high text-on-surface font-label-caps text-label-caps uppercase transition-colors" onclick="openWhatsAppModal('Pizzería Don Pepe', '+54 381 600-1122', '$18.900')">
+<span class="material-symbols-outlined text-[16px]">send</span>
+<span>Mandar Aviso</span>
+</button>
+<button class="px-space-sm py-space-xs bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-label-caps text-label-caps uppercase transition-colors" onclick="markAsPaid('donpepe', this)">
+                    Cobrado
+                  </button>
+</div>
+</div>
+</div>
+<!-- Row 2: Bar Plaza San Martín -->
+<div class="p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md hover:bg-surface-container-low transition-colors" id="row-barplaza">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-lg font-code-ticket shadow-sm">
+                  04
+                </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-title-lg text-title-lg text-on-surface font-bold">Bar Plaza San Martín</span>
+<span class="font-code-meta text-code-meta text-on-surface-variant bg-surface-container px-1">barplaza.ar</span>
+<span class="px-space-xs py-0.5 bg-surface-container-high text-on-surface-variant font-label-caps text-xs tracking-wider uppercase">
+                      A VENCER (14 NOV)
+                    </span>
+</div>
+<div class="flex items-center gap-space-sm mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="font-medium text-on-surface">Plan: Base + Salón</span>
+<span>•</span>
+<span>Vencimiento programado</span>
+<span>•</span>
+<span class="bg-surface-container-high px-1 text-on-surface font-code-meta text-[11px]">Transferencia MP</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between w-full md:w-auto md:justify-end gap-space-md">
+<div class="flex flex-col text-right">
+<span class="font-code-ticket text-code-ticket text-on-surface font-bold">$24.900</span>
+<span class="font-code-meta text-[11px] text-on-surface-variant">FACTURA B</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-1 px-space-sm py-space-xs bg-surface-container hover:bg-surface-container-high text-on-surface font-label-caps text-label-caps uppercase transition-colors" onclick="openWhatsAppModal('Bar Plaza San Martín', '+54 381 422-9011', '$24.900')">
+<span class="material-symbols-outlined text-[16px]">send</span>
+<span>Mandar Aviso</span>
+</button>
+<button class="px-space-sm py-space-xs bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-label-caps text-label-caps uppercase transition-colors" onclick="markAsPaid('barplaza', this)">
+                    Cobrado
+                  </button>
+</div>
+</div>
+</div>
+</div>
+<!-- GROUP 4: YA COBRADOS // MES DE NOVIEMBRE (Collapsible Accordion Style) -->
+<div class="flex flex-col bg-surface-container-lowest shadow-[3px_3px_0px_rgba(35,26,19,0.06)]" id="group-cobrados">
+<div class="bg-primary px-space-md py-space-xs flex items-center justify-between cursor-pointer select-none" onclick="toggleCobrados()">
+<div class="flex items-center gap-space-xs text-on-primary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-headline-md text-headline-md uppercase tracking-wider">
+                  YA COBRADOS // MES DE NOVIEMBRE
+                </span>
+<span class="font-code-meta text-code-meta px-1.5 py-0.5 bg-primary-container text-on-primary ml-2">
+                  6 LOCALES ($124.500)
+                </span>
+</div>
+<div class="flex items-center gap-space-xs text-on-primary">
+<span class="font-label-caps text-label-caps uppercase">DESPLEGAR HISTORIAL</span>
+<span class="material-symbols-outlined text-[20px]" id="cobrados-caret-icon">expand_less</span>
+</div>
+</div>
+<!-- Cobrados Rows Wrapper -->
+<div class="flex flex-col divide-y divide-surface-container-high" id="cobrados-rows-wrapper">
+<!-- Item 1: La Birra Yerba Buena -->
+<div class="p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface font-bold">La Birra Yerba Buena</span>
+<span class="font-code-meta text-code-meta text-on-surface-variant bg-surface-container px-1">labirra-yb.ar</span>
+<span class="font-code-meta text-[11px] text-primary bg-primary-fixed px-1 font-bold">FUNDADOR #02</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Liquidado el 02 Nov · Plan Base + Salón · CBU Banco Macro</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex flex-col text-right">
+<span class="font-code-ticket text-code-price text-primary font-bold">$29.900</span>
+<a class="font-code-meta text-code-meta text-on-surface-variant hover:text-primary underline flex items-center justify-end gap-0.5" href="#">
+<span>TRANSF-88412</span>
+<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+<span class="px-space-xs py-1 bg-primary-container text-on-primary font-label-caps text-xs uppercase font-bold">
+                    COBRADO
+                  </span>
+</div>
+</div>
+<!-- Item 2: Empanadas Doña Carmen -->
+<div class="p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface font-bold">Empanadas Doña Carmen</span>
+<span class="font-code-meta text-code-meta text-on-surface-variant bg-surface-container px-1">donacarmen.ar</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Liquidado el 03 Nov · Plan Base Delivery · Efectivo en local</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex flex-col text-right">
+<span class="font-code-ticket text-code-price text-primary font-bold">$18.900</span>
+<a class="font-code-meta text-code-meta text-on-surface-variant hover:text-primary underline flex items-center justify-end gap-0.5" href="#">
+<span>RECIBO-0042</span>
+<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+<span class="px-space-xs py-1 bg-primary-container text-on-primary font-label-caps text-xs uppercase font-bold">
+                    COBRADO
+                  </span>
+</div>
+</div>
+<!-- Item 3: Sushi Kai -->
+<div class="p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-title-md text-title-md text-on-surface font-bold">Sushi Kai Barrio Norte</span>
+<span class="font-code-meta text-code-meta text-on-surface-variant bg-surface-container px-1">sushikai.ar</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Liquidado el 04 Nov · Plan Base (Promo Lanzamiento) · Mercado Pago</span>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex flex-col text-right">
+<span class="font-code-ticket text-code-price text-primary font-bold">$18.900</span>
+<a class="font-code-meta text-code-meta text-on-surface-variant hover:text-primary underline flex items-center justify-end gap-0.5" href="#">
+<span>MP-992318</span>
+<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+<span class="px-space-xs py-1 bg-primary-container text-on-primary font-label-caps text-xs uppercase font-bold">
+                    COBRADO
+                  </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: PROGRAMA FUNDADORES (3.5 - 4 cols) Authentic Tangible Docket Rail -->
+<aside class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Founder Card Shell -->
+<div class="bg-surface-container-lowest p-space-md shadow-[3px_3px_0px_rgba(35,26,19,0.12)] flex flex-col relative">
+<!-- Spindle Hole Simulation on Top of Rail -->
+<div class="w-4 h-4 rounded-full bg-surface shadow-inner mx-auto mb-space-sm border border-outline-variant"></div>
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-container-high">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md font-bold text-primary uppercase">
+                PROGRAMA FUNDADORES
+              </span>
+<span class="font-code-meta text-code-meta text-on-surface-variant uppercase mt-0.5">
+                PIONEROS // BONIFICACIÓN VITALICIA
+              </span>
+</div>
+<span class="font-code-meta text-code-meta px-2 py-1 bg-primary text-on-primary font-bold">
+              3 DE 5 CUPOS
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm leading-relaxed">
+            Locales fundadores con tarifa fija bonificada de por vida en Tucumán. Máximo 5 cupos por orden de llegada.
+          </p>
+<!-- Five Stubs Stacked Vertically with Zig-zag / Perforated Appearance -->
+<div class="flex flex-col gap-space-sm mt-space-md">
+<!-- STUB 1 (FILLED) -->
+<div class="relative bg-surface-container-low p-space-sm border-l-4 border-primary shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md font-bold text-on-surface">01. BURGER HOUSE</span>
+<span class="font-code-meta text-[10px] px-1.5 py-0.5 bg-primary text-on-primary font-bold uppercase">
+                  ACTIVO // CUPO 1
+                </span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-code-meta text-code-meta mt-1">
+<span>San Miguel de Tucumán</span>
+<span class="text-primary font-bold">$19.900 / mes</span>
+</div>
+<div class="font-body-sm text-[11px] text-on-surface-variant mt-1">
+                Tarifa congelada garantizada hasta 11/2027
+              </div>
+</div>
+<!-- STUB 2 (FILLED) -->
+<div class="relative bg-surface-container-low p-space-sm border-l-4 border-primary shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md font-bold text-on-surface">02. LA BIRRA YERBA BUENA</span>
+<span class="font-code-meta text-[10px] px-1.5 py-0.5 bg-primary text-on-primary font-bold uppercase">
+                  ACTIVO // CUPO 2
+                </span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-code-meta text-code-meta mt-1">
+<span>Yerba Buena · Av. Aconquija</span>
+<span class="text-primary font-bold">$19.900 / mes</span>
+</div>
+<div class="font-body-sm text-[11px] text-on-surface-variant mt-1">
+                Tarifa congelada garantizada hasta 11/2027
+              </div>
+</div>
+<!-- STUB 3 (FILLED) -->
+<div class="relative bg-surface-container-low p-space-sm border-l-4 border-primary shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md font-bold text-on-surface">03. PIZZERÍA DON PEPE</span>
+<span class="font-code-meta text-[10px] px-1.5 py-0.5 bg-primary text-on-primary font-bold uppercase">
+                  ACTIVO // CUPO 3
+                </span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-code-meta text-code-meta mt-1">
+<span>Barrio Norte · Balcarce</span>
+<span class="text-primary font-bold">$19.900 / mes</span>
+</div>
+<div class="font-body-sm text-[11px] text-on-surface-variant mt-1">
+                Tarifa congelada garantizada hasta 11/2027
+              </div>
+</div>
+<!-- STUB 4 (AVAILABLE / DOTTED) -->
+<div class="relative bg-surface p-space-sm border-2 border-dashed border-outline-variant flex flex-col justify-between gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1">
+<span class="font-title-md text-title-md font-bold text-secondary">04. CUPO DISPONIBLE</span>
+</div>
+<span class="font-code-meta text-[10px] px-1.5 py-0.5 bg-surface-container text-secondary font-bold uppercase">
+                  LIBRE
+                </span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant">
+                Reservado para nuevo gastronómico de Tucumán · Precio congelado $19.900.
+              </p>
+<button class="w-full mt-1 py-1 px-space-xs bg-surface-container-high hover:bg-secondary hover:text-on-secondary text-on-surface font-label-caps text-label-caps uppercase transition-colors flex items-center justify-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>Asignar Cupo 04</span>
+</button>
+</div>
+<!-- STUB 5 (AVAILABLE / DOTTED) -->
+<div class="relative bg-surface p-space-sm border-2 border-dashed border-outline-variant flex flex-col justify-between gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1">
+<span class="font-title-md text-title-md font-bold text-secondary">05. CUPO DISPONIBLE</span>
+</div>
+<span class="font-code-meta text-[10px] px-1.5 py-0.5 bg-surface-container text-secondary font-bold uppercase">
+                  ÚLTIMO CUPO
+                </span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant">
+                Cierra la primera camada de fundadores provinciales.
+              </p>
+<button class="w-full mt-1 py-1 px-space-xs bg-surface-container-high hover:bg-secondary hover:text-on-secondary text-on-surface font-label-caps text-label-caps uppercase transition-colors flex items-center justify-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>Asignar Cupo 05</span>
+</button>
+</div>
+</div>
+<!-- Perforated Tear-off line -->
+<div class="my-space-md border-t-2 border-dashed border-outline-variant"></div>
+<!-- Bottom Footnote: Tangible terms -->
+<div class="flex flex-col gap-space-xs font-code-meta text-code-meta text-on-surface-variant bg-surface-container p-space-sm">
+<span class="font-bold text-primary uppercase">BENEFICIO EXCLUSIVO FUNDADOR:</span>
+<ul class="list-disc list-inside space-y-1 font-body-sm text-[12px]">
+<li>Soporte directo por WhatsApp con Gastón sin intermediarios.</li>
+<li>Actualizaciones de comanda digital y KDS cocina sin costo extra.</li>
+<li>Capacitación presencial de mozos y cocineros en Tucumán.</li>
+</ul>
+</div>
+</div>
+<!-- Quick Summary Box: Saldo pendiente & AFIP status -->
+<div class="bg-surface-container-low p-space-md shadow-[2px_2px_0px_rgba(35,26,19,0.06)] flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface font-bold">ESTADO FISCAL AFIP // TUC</span>
+<span class="material-symbols-outlined text-primary text-[18px]">verified_user</span>
+</div>
+<div class="flex items-center justify-between font-code-meta text-code-meta">
+<span>CAE Automático:</span>
+<span class="font-bold text-primary">HABILITADO</span>
+</div>
+<div class="flex items-center justify-between font-code-meta text-code-meta">
+<span>Punto de Venta:</span>
+<span class="font-bold text-on-surface">0004 (Comprobantes B y C)</span>
+</div>
+<div class="flex items-center justify-between font-code-meta text-code-meta">
+<span>Próximo Lote Mensual:</span>
+<span class="font-bold text-on-surface">15 de Noviembre</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- WhatsApp Action Preview Modal (Tactile Paper Style) -->
+<div class="fixed inset-0 bg-inverse-surface/60 backdrop-blur-sm z-50 flex items-center justify-center p-space-md hidden" id="wa-preview-modal">
+<div class="bg-surface-container-lowest max-w-lg w-full p-space-lg shadow-[6px_6px_0px_rgba(35,26,19,0.25)] flex flex-col gap-space-md relative">
+<div class="flex items-center justify-between border-b border-surface-container-high pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[24px]">forum</span>
+<span class="font-headline-md text-headline-md uppercase text-primary font-bold">MANDAR RECORDATORIO POR WHATSAPP</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface p-1" onclick="closeWhatsAppModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-code-meta text-code-meta text-on-surface-variant uppercase">DESTINATARIO:</span>
+<span class="font-title-md text-title-md text-on-surface font-bold" id="wa-preview-recipient">Lomitería El Tano (+54 381 592-8114)</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-code-meta text-code-meta text-on-surface-variant uppercase">MENSAJE PRE-CARGADO (ARGENTINO // CORDIAL):</span>
+<div class="bg-surface-container p-space-md font-code-meta text-code-meta text-on-surface leading-relaxed border-l-4 border-secondary whitespace-pre-wrap select-all" id="wa-preview-msg">
+          Cargando texto...
+        </div>
+</div>
+<div class="flex items-center justify-end gap-space-xs pt-space-xs border-t border-surface-container-high">
+<button class="px-space-md py-space-xs bg-surface-container-high hover:bg-surface-container text-on-surface font-label-caps text-label-caps uppercase transition-colors" onclick="closeWhatsAppModal()">
+          Cancelar
+        </button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs bg-secondary hover:bg-secondary-container text-on-secondary hover:text-on-secondary-container font-label-caps text-label-caps uppercase transition-colors shadow-sm" onclick="alert('Abriendo WhatsApp Web con el mensaje pre-cargado...'); closeWhatsAppModal();">
+<span class="material-symbols-outlined text-[16px]">send</span>
+<span>Enviar Ahora por WhatsApp</span>
+</button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

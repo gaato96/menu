@@ -1,6 +1,7 @@
 import { siteUrl } from "@/lib/site-url";
 import QRCode from "qrcode";
 
+import { PageHeader } from "@/components/ui/page-header";
 import { requireModule, requireStaff } from "@/lib/auth/context";
 import { createClient } from "@/lib/supabase/server";
 
@@ -38,15 +39,14 @@ export default async function TableQrPage() {
   );
 
   return (
-    <main className="flex flex-1 flex-col gap-4 p-3 sm:p-4 print:p-0">
-      <div className="flex items-center justify-between print:hidden">
-        <div>
-          <h1 className="display text-4xl text-ink-900 sm:text-5xl">
-            Hoja de QR
-          </h1>
-          <p className="text-sm text-ink-500">Imprimí y pegá uno por mesa.</p>
-        </div>
-        <PrintButton />
+    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 sm:px-8 sm:py-9 print:p-0">
+      <div className="print:hidden">
+        <PageHeader
+          eyebrow={`${cards.length} mesas`}
+          title="QR de las mesas"
+          description="Imprimí la hoja y poné uno en cada mesa. El cliente escanea, pide y llama al mozo desde el celular."
+          actions={<PrintButton />}
+        />
       </div>
 
       {cards.length === 0 ? (
@@ -58,14 +58,13 @@ export default async function TableQrPage() {
           {cards.map(({ table, svg }) => (
             <div
               key={table.id}
-              className="flex flex-col items-center gap-2 rounded-2xl border border-ink-200 bg-surface p-5 text-center print:break-inside-avoid"
+              className="papel flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-ink-300 bg-paper p-6 text-center print:break-inside-avoid"
             >
-              <p className="display text-3xl text-ink-900">
-                Mesa {table.label}
-              </p>
+              <p className="eyebrow">{staff.business.name}</p>
+              <p className="display text-5xl text-ink-900">Mesa {table.label}</p>
               {/* Our own server-generated SVG, not user input. */}
               <div className="[&_svg]:size-40" dangerouslySetInnerHTML={{ __html: svg }} />
-              <p className="text-xs text-ink-500">Escaneá para pedir</p>
+              <p className="text-sm font-medium text-ink-700">Escaneá, pedí y llamá al mozo</p>
             </div>
           ))}
         </div>

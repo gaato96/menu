@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VivoMenu - Tablero en Vivo (Plancha)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plancha: {
+              night: '#100E0C',
+              surface: '#1C1712',
+              raised: '#2A221B',
+              line: 'rgba(241,235,221,0.10)',
+              border: '#332920'
+            },
+            papel: {
+              cream: '#F1EBDD',
+              card: '#FAF6EE',
+              cardDarker: '#F3EDE2',
+              line: '#DED2BD'
+            },
+            ink: {
+              DEFAULT: '#241B14',
+              muted: '#6B5D4F',
+              line: '#DED2BD'
+            },
+            ember: {
+              DEFAULT: '#F0A04B',
+              glow: 'rgba(240,160,75,0.18)',
+              ink: '#8A3D0C',
+              soft: 'rgba(240,160,75,0.12)'
+            },
+            bottle: {
+              green: '#1F4A38',
+              hover: '#29634b'
+            },
+            status: {
+              nuevo: '#93650A',
+              confirmado: '#2A5C8A',
+              cocina: '#B33607',
+              listo: '#1F4A38',
+              entregado: '#6B5D4F',
+              cancelado: '#8C2F3C'
+            }
+          },
+          fontFamily: {
+            display: ['"Big Shoulders Display"', 'sans-serif'],
+            sans: ['"Schibsted Grotesk"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Subtle Film Grain overlay */
+    .film-grain {
+      background-image: radial-gradient(rgba(241, 235, 221, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Sawtooth torn paper ticket bottom edge */
+    .torn-paper-bottom {
+      --sawtooth-size: 10px;
+      clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        100% calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 0.5) 100%,
+        calc(100% - var(--sawtooth-size) * 1) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 1.5) 100%,
+        calc(100% - var(--sawtooth-size) * 2) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 2.5) 100%,
+        calc(100% - var(--sawtooth-size) * 3) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 3.5) 100%,
+        calc(100% - var(--sawtooth-size) * 4) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 4.5) 100%,
+        calc(100% - var(--sawtooth-size) * 5) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 5.5) 100%,
+        calc(100% - var(--sawtooth-size) * 6) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 6.5) 100%,
+        calc(100% - var(--sawtooth-size) * 7) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 7.5) 100%,
+        calc(100% - var(--sawtooth-size) * 8) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 8.5) 100%,
+        calc(100% - var(--sawtooth-size) * 9) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 9.5) 100%,
+        calc(100% - var(--sawtooth-size) * 10) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 10.5) 100%,
+        calc(100% - var(--sawtooth-size) * 11) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 11.5) 100%,
+        calc(100% - var(--sawtooth-size) * 12) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 12.5) 100%,
+        calc(100% - var(--sawtooth-size) * 13) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 13.5) 100%,
+        calc(100% - var(--sawtooth-size) * 14) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 14.5) 100%,
+        calc(100% - var(--sawtooth-size) * 15) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 15.5) 100%,
+        calc(100% - var(--sawtooth-size) * 16) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 16.5) 100%,
+        calc(100% - var(--sawtooth-size) * 17) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 17.5) 100%,
+        calc(100% - var(--sawtooth-size) * 18) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 18.5) 100%,
+        calc(100% - var(--sawtooth-size) * 19) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 19.5) 100%,
+        calc(100% - var(--sawtooth-size) * 20) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 20.5) 100%,
+        calc(100% - var(--sawtooth-size) * 21) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 21.5) 100%,
+        calc(100% - var(--sawtooth-size) * 22) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 22.5) 100%,
+        calc(100% - var(--sawtooth-size) * 23) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 23.5) 100%,
+        calc(100% - var(--sawtooth-size) * 24) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 24.5) 100%,
+        calc(100% - var(--sawtooth-size) * 25) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 25.5) 100%,
+        calc(100% - var(--sawtooth-size) * 26) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 26.5) 100%,
+        calc(100% - var(--sawtooth-size) * 27) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 27.5) 100%,
+        calc(100% - var(--sawtooth-size) * 28) calc(100% - var(--sawtooth-size)),
+        0% calc(100% - var(--sawtooth-size))
+      );
+    }
+
+    /* Perforation line with side punch notches */
+    .ticket-perforation {
+      position: relative;
+      border-top: 2px dashed #DED2BD;
+      margin-left: -16px;
+      margin-right: -16px;
+    }
+    .ticket-perforation::before, .ticket-perforation::after {
+      content: '';
+      position: absolute;
+      top: -7px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #100E0C;
+    }
+    .ticket-perforation::before {
+      left: -7px;
+    }
+    .ticket-perforation::after {
+      right: -7px;
+    }
+
+    /* Breathing Ember dot animation */
+    @keyframes ember-breathe {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.85;
+        box-shadow: 0 0 0 0 rgba(240, 160, 75, 0.6);
+      }
+      50% {
+        transform: scale(1.22);
+        opacity: 1;
+        box-shadow: 0 0 14px 4px rgba(240, 160, 75, 0.45);
+      }
+    }
+    .pulse-ember-breathe {
+      animation: ember-breathe 2.2s infinite ease-in-out;
+    }
+
+    /* Delayed timer pulse (1 per second) */
+    @keyframes late-timer-pulse {
+      0%, 100% {
+        color: #F0A04B;
+        opacity: 1;
+        background-color: rgba(240, 160, 75, 0.16);
+      }
+      50% {
+        color: #FAF6EE;
+        opacity: 0.7;
+        background-color: rgba(240, 160, 75, 0.35);
+      }
+    }
+    .pulse-late-timer {
+      animation: late-timer-pulse 1s infinite ease-in-out;
+    }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #100E0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A221B;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3c3227;
+    }
+  </style>
+<meta content="web_dashboard" name="shell-type"/></head>
+<body class="bg-[#100E0C] text-[#FAF6EE] font-sans antialiased min-h-screen flex flex-col select-none film-grain overflow-x-hidden">
+<!-- ================= TOP RAIL (56px) ================= -->
+<header class="h-14 bg-plancha-surface border-b border-plancha-line flex items-center justify-between px-4 lg:px-6 shrink-0 z-40">
+<!-- Brand / Local -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-plancha-raised border border-plancha-line flex items-center justify-center font-display font-black text-ember text-base tracking-tighter">
+        BH
+      </div>
+<div class="flex items-center gap-2">
+<h1 class="font-display font-extrabold text-xl tracking-tight text-[#FAF6EE] uppercase leading-none">
+          Burger House
+        </h1>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#1F4A38]/30 border border-[#1F4A38]/50 text-[#85e3b6]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#34d399] animate-pulse"></span>
+          Abierto
+        </span>
+</div>
+</div>
+<!-- Center Navigation Tabs -->
+<nav class="hidden md:flex items-center bg-[#100E0C] p-1 rounded-xl border border-plancha-line">
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-plancha-raised text-[#FAF6EE] font-display font-bold text-base tracking-wide border border-plancha-line shadow-sm">
+<span class="w-2 h-2 rounded-full bg-ember pulse-ember-breathe"></span>
+        COMANDAS
+        <span class="font-mono text-xs font-semibold px-1.5 py-0.2 rounded bg-ember text-ink">9</span>
+</button>
+<button class="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-ink-muted hover:text-[#FAF6EE] font-display font-semibold text-base tracking-wide transition-colors">
+        CAJA
+      </button>
+<button class="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-ink-muted hover:text-[#FAF6EE] font-display font-semibold text-base tracking-wide transition-colors">
+        SALÓN
+        <span class="font-mono text-xs text-ink-muted">8/12</span>
+</button>
+</nav>
+<!-- Right Controls & Mono Clock -->
+<div class="flex items-center gap-3">
+<!-- Adaptive indicator chip -->
+<div class="hidden lg:flex items-center gap-1.5 text-xs text-ink-muted bg-plancha-raised/80 px-2.5 py-1 rounded-lg border border-plancha-line">
+<i class="ph-bold ph-moon-stars text-ember text-sm"></i>
+<span>Viernes noche · Plancha activa</span>
+</div>
+<!-- Live Clock -->
+<div class="flex items-center gap-2 px-3 py-1 bg-[#100E0C] rounded-lg border border-plancha-line">
+<span class="font-mono text-lg font-bold text-[#FAF6EE] tracking-tight">21:34</span>
+<span class="text-[10px] font-mono text-ink-muted">TUC</span>
+</div>
+<!-- Sound notification button -->
+<button class="w-9 h-9 rounded-lg bg-plancha-raised hover:bg-[#332920] border border-plancha-line flex items-center justify-center text-ember transition-colors" title="Sonido activado">
+<i class="ph-bold ph-speaker-high text-lg"></i>
+</button>
+<!-- Push Connection status -->
+<div class="w-9 h-9 rounded-lg bg-plancha-raised border border-plancha-line flex items-center justify-center text-[#FAF6EE]" title="WhatsApp Live conectado">
+<i class="ph-bold ph-whatsapp-logo text-emerald-400 text-lg"></i>
+</div>
+</div>
+</header>
+<!-- ================= KANBAN BOARD CONTAINER ================= -->
+<main class="flex-1 p-4 lg:p-6 overflow-x-auto relative flex gap-5"><div class="flex flex-col w-full relative min-w-[1020px] select-none">
+<!-- Top Dismissible Service Notification Strips -->
+<div class="w-full flex flex-col gap-1.5 pb-3">
+<!-- Strip 1: Audio Activation -->
+<div class="w-full bg-secondary-container/90 text-on-secondary-container px-4 py-2 rounded-lg flex items-center justify-between shadow-md" id="audio-strip">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-data-mono-lg animate-pulse" style="font-variation-settings: 'FILL' 1;">volume_up</span>
+<span class="font-body-md text-body-md tracking-tight">Tocá para activar el sonido de los pedidos entrantes en la cocina</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-3 py-1 bg-surface-container-lowest text-secondary-fixed rounded font-label-md text-label-md uppercase tracking-wider hover:bg-surface-container-high transition-colors" onclick="document.getElementById('audio-strip').remove()">
+          Activar
+        </button>
+<button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-on-secondary-container/10 transition-colors" onclick="document.getElementById('audio-strip').remove()">
+<span class="material-symbols-outlined text-data-mono-sm">close</span>
+</button>
+</div>
+</div>
+<!-- Strip 2: Push Notifications -->
+<div class="w-full bg-surface-container-high text-on-surface px-4 py-2 rounded-lg flex items-center justify-between shadow-sm" id="notif-strip">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-data-mono-lg text-secondary" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Activá las notificaciones de comandas urgentes en este terminal de despacho</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-3 py-1 bg-surface-container text-on-surface rounded font-label-md text-label-md uppercase tracking-wider hover:bg-surface-bright transition-colors" onclick="document.getElementById('notif-strip').remove()">
+          Permitir
+        </button>
+<button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-surface-container-highest transition-colors" onclick="document.getElementById('notif-strip').remove()">
+<span class="material-symbols-outlined text-data-mono-sm">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Background Kanban Columns (Dimmed Base Surface) -->
+<div class="grid grid-cols-4 gap-gutter-kds w-full opacity-35 filter blur-[1.5px] pointer-events-none transition-all duration-500">
+<!-- Columna 1: Nuevos -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between bg-surface-container-high px-4 py-2.5 rounded-lg">
+<span class="font-headline-sm text-headline-sm uppercase text-secondary">NUEVOS</span>
+<span class="font-data-mono-md text-data-mono-md bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-bold">3</span>
+</div>
+<!-- Ticket Dummy 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-lg shadow-md flex flex-col gap-2">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-data-mono-md text-data-mono-md">#0147</span>
+<span class="font-data-mono-sm text-data-mono-sm">21:28</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">1× Bacon Doble XL</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Retiro en barra</div>
+</div>
+<!-- Ticket Dummy 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-lg shadow-md flex flex-col gap-2">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-data-mono-md text-data-mono-md">#0146</span>
+<span class="font-data-mono-sm text-data-mono-sm">21:20</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">2× Smash Cheeseburger</div>
+<div class="font-body-sm text-body-sm text-secondary">WhatsApp Delivery</div>
+</div>
+</div>
+<!-- Columna 2: En Cocina -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between bg-surface-container-high px-4 py-2.5 rounded-lg">
+<span class="font-headline-sm text-headline-sm uppercase text-tertiary">EN COCINA</span>
+<span class="font-data-mono-md text-data-mono-md bg-tertiary-container text-on-tertiary-container px-2 py-0.5 rounded font-bold">4</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg shadow-md flex flex-col gap-2">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-data-mono-md text-data-mono-md">#0145</span>
+<span class="font-data-mono-sm text-data-mono-sm text-error">18m</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">3× Triple Criolla</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Mesa 4 · Salón</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg shadow-md flex flex-col gap-2">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-data-mono-md text-data-mono-md">#0144</span>
+<span class="font-data-mono-sm text-data-mono-sm">12m</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">1× Cuarto de Libra Smash</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">PedidosYa #448</div>
+</div>
+</div>
+<!-- Columna 3: Listos -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between bg-surface-container-high px-4 py-2.5 rounded-lg">
+<span class="font-headline-sm text-headline-sm uppercase text-primary">LISTOS</span>
+<span class="font-data-mono-md text-data-mono-md bg-primary-container text-on-primary-container px-2 py-0.5 rounded font-bold">2</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg shadow-md flex flex-col gap-2">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="font-data-mono-md text-data-mono-md">#0143</span>
+<span class="font-data-mono-sm text-data-mono-sm">Listo</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface">2× Doble Cuarto Mostrador</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Esperando cadete</div>
+</div>
+</div>
+<!-- Columna 4: Entregados -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between bg-surface-container-high px-4 py-2.5 rounded-lg">
+<span class="font-headline-sm text-headline-sm uppercase text-outline">DESPACHADOS</span>
+<span class="font-data-mono-md text-data-mono-md bg-surface-container text-outline px-2 py-0.5 rounded font-bold">28</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg shadow-sm opacity-60 flex flex-col gap-2">
+<div class="flex justify-between items-center text-outline">
+<span class="font-data-mono-md text-data-mono-md">#0142</span>
+<span class="font-data-mono-sm text-data-mono-sm">21:14</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-outline">1× Promo Familiar</div>
+</div>
+</div>
+</div>
+<!-- Real Fullscreen Ambient Warm Vignette & Backdrop -->
+<div class="fixed inset-0 pointer-events-none z-40 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(16,14,12,0.85)_75%,rgba(240,160,75,0.22)_100%)] animate-pulse"></div>
+<div class="fixed inset-0 bg-surface-container-lowest/80 backdrop-blur-[3px] z-40" id="ticket-modal-backdrop"></div>
+<!-- CENTERED HERO MOMENT: PHYSICAL THERMAL PAPER TICKET -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none" id="ticket-container">
+<div class="pointer-events-auto w-full max-w-[440px] transform -rotate-1 transition-transform duration-300 hover:rotate-0 flex flex-col drop-shadow-[0_25px_45px_rgba(0,0,0,0.85)]">
+<!-- Upper decorative saw-tooth cut (receptacle tear) -->
+<div class="w-full h-3 bg-inverse-surface rounded-t-lg relative overflow-hidden">
+<div class="absolute inset-0 bg-[radial-gradient(circle,transparent_4px,#e8e1dd_5px)] bg-[length:12px_12px] bg-repeat-x -top-2"></div>
+</div>
+<!-- Main Receipt Body (Cream Thermal Paper) -->
+<div class="bg-inverse-surface text-inverse-on-surface px-6 pt-5 pb-4 flex flex-col">
+<!-- Live Incoming Pill & Sound Waves -->
+<div class="flex items-center justify-between mb-3">
+<div class="inline-flex items-center gap-2 bg-secondary-container text-on-secondary px-3 py-1 rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-ping"></span>
+<span class="font-headline-sm text-[13px] tracking-wider uppercase">NUEVO INGRESO EN VIVO</span>
+</div>
+<div class="flex items-center gap-1 text-secondary-container">
+<span class="material-symbols-outlined text-data-mono-lg animate-pulse" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+<span class="font-data-mono-sm text-data-mono-sm uppercase font-bold tracking-widest">TIMBRE</span>
+</div>
+</div>
+<!-- Big Display Header -->
+<div class="flex flex-col leading-none">
+<h2 class="font-headline-xl text-headline-xl text-inverse-on-surface uppercase tracking-tight -mb-1">
+            PEDIDO NUEVO
+          </h2>
+<div class="flex items-center justify-between text-outline">
+<span class="font-data-mono-md text-data-mono-md font-bold text-inverse-on-surface">#0149</span>
+<span class="font-data-mono-sm text-data-mono-sm">21:34 hs · TUCUMÁN</span>
+</div>
+</div>
+<!-- Order Sub-meta & Customer Block -->
+<div class="bg-surface-variant/20 rounded-md p-3 my-3.5 flex flex-col gap-1">
+<div class="flex items-center justify-between font-data-mono-md text-data-mono-md">
+<span class="bg-primary-container text-on-primary px-2 py-0.5 rounded text-data-mono-sm uppercase font-bold">Retiro en mostrador</span>
+<span class="font-bold text-inverse-on-surface text-data-mono-lg">$14.800</span>
+</div>
+<div class="flex items-center gap-1.5 pt-1 text-on-surface-variant font-body-md text-body-md">
+<span class="material-symbols-outlined text-data-mono-md text-secondary-container">person</span>
+<span class="font-bold text-inverse-on-surface">Martín Juárez</span>
+<span>· Pasa a buscar 22:00 hs</span>
+</div>
+</div>
+<!-- Ticket Perforation with Half-Circle Side Cutout Punches -->
+<div class="relative py-2 my-1">
+<div class="w-full border-t-2 border-dashed border-outline/40"></div>
+<div class="absolute -left-9 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container-lowest shadow-inner"></div>
+<div class="absolute -right-9 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container-lowest shadow-inner"></div>
+</div>
+<!-- Line Items Section -->
+<div class="flex flex-col gap-3 py-2 font-body-md text-body-md">
+<!-- Item 1 -->
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-data-mono-md text-data-mono-md font-bold text-secondary-container">2×</span>
+<span class="font-bold text-inverse-on-surface">Smash clásica simple</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline pl-6">Pan brioche tostado, doble blend 90g, cheddar</span>
+</div>
+<span class="font-data-mono-md text-data-mono-md font-bold text-inverse-on-surface">$9.800</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-data-mono-md text-data-mono-md font-bold text-secondary-container">1×</span>
+<span class="font-bold text-inverse-on-surface">Papas rústicas con cheddar</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline pl-6">Porción doble + lluvia de panceta crocante</span>
+</div>
+<span class="font-data-mono-md text-data-mono-md font-bold text-inverse-on-surface">$3.200</span>
+</div>
+<!-- Item 3 -->
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-data-mono-md text-data-mono-md font-bold text-secondary-container">1×</span>
+<span class="font-bold text-inverse-on-surface">Coca-Cola 1,5 L</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline pl-6">Línea fría original</span>
+</div>
+<span class="font-data-mono-md text-data-mono-md font-bold text-inverse-on-surface">$1.800</span>
+</div>
+</div>
+<!-- Ticket Perforation 2 -->
+<div class="relative py-2 my-1">
+<div class="w-full border-t-2 border-dashed border-outline/40"></div>
+<div class="absolute -left-9 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container-lowest shadow-inner"></div>
+<div class="absolute -right-9 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container-lowest shadow-inner"></div>
+</div>
+<!-- Total Comanda Block -->
+<div class="flex items-center justify-between pt-1 pb-3">
+<span class="font-headline-sm text-headline-sm uppercase text-outline">TOTAL COMANDA</span>
+<span class="font-data-mono-lg text-headline-sm text-inverse-on-surface font-extrabold tracking-tight">$14.800</span>
+</div>
+<!-- Primary CTA: Confirm and Dispatch to Kitchen Grill -->
+<button class="w-full bg-secondary hover:bg-secondary-fixed text-on-secondary font-headline-sm text-headline-sm py-3.5 px-4 rounded-xl uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-[0.98]" id="btn-accept" onclick="confirmTicket()">
+<span class="material-symbols-outlined text-headline-sm">outdoor_grill</span>
+<span>VER Y ACEPTAR (ENTER)</span>
+</button>
+<!-- Secondary Utility Triggers -->
+<div class="flex items-center justify-between mt-3 px-1">
+<button class="text-outline hover:text-inverse-on-surface font-body-sm text-body-sm flex items-center gap-1 transition-colors" onclick="dismissTicket()">
+<span class="material-symbols-outlined text-data-mono-sm">volume_off</span>
+            Silenciar 5 min
+          </button>
+<button class="text-outline hover:text-inverse-on-surface font-data-mono-sm text-data-mono-sm uppercase transition-colors" onclick="dismissTicket()">
+            [ESC] Cerrar aviso
+          </button>
+</div>
+</div>
+<!-- Realistic Jagged / Sawtooth Bottom Edge -->
+<div class="w-full h-4 bg-inverse-surface torn-paper-bottom"></div>
+</div>
+</div>
+</div>
+<script>
+  function dismissTicket() {
+    const modal = document.getElementById('ticket-container');
+    const backdrop = document.getElementById('ticket-modal-backdrop');
+    if (modal) modal.style.display = 'none';
+    if (backdrop) backdrop.style.display = 'none';
+  }
+
+  function confirmTicket() {
+    const btn = document.getElementById('btn-accept');
+    if (btn) {
+      btn.innerText = 'COMANDA ENVIADA A LA PLANCHA';
+      btn.classList.remove('bg-secondary');
+      btn.classList.add('bg-primary-container', 'text-on-primary');
+      setTimeout(() => {
+        dismissTicket();
+      }, 450);
+    }
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      dismissTicket();
+    } else if (e.key === 'Enter') {
+      confirmTicket();
+    }
+  });
+</script></main>
+<!-- ================= BOTTOM-LEFT FLOATING MINI BAR ================= -->
+<div class="fixed bottom-4 left-6 z-50 flex items-center gap-3 bg-plancha-surface/95 backdrop-blur-md px-4 py-2.5 rounded-xl border border-plancha-line shadow-[0_12px_28px_rgba(0,0,0,0.6)]">
+<div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+<div class="font-mono text-xs sm:text-sm text-[#FAF6EE] flex items-center gap-2">
+<span class="font-semibold">Hoy 34 pedidos</span>
+<span class="text-plancha-line">·</span>
+<span class="font-bold text-ember">$612.400</span>
+<span class="text-plancha-line">·</span>
+<span class="text-ink-muted">ticket promedio <span class="font-semibold text-[#FAF6EE]">$18.000</span></span>
+</div>
+<button class="ml-2 text-ink-muted hover:text-[#FAF6EE] text-xs font-mono underline pl-2 border-l border-plancha-line hidden sm:inline">
+      Arqueo
+    </button>
+</div>
+<!-- Audio chime hint for live service -->
+<div class="fixed bottom-4 right-6 z-50 hidden md:flex items-center gap-2 bg-[#100E0C]/90 px-3 py-1.5 rounded-lg border border-plancha-line/80 text-[11px] font-mono text-ink-muted">
+<i class="ph-bold ph-broadcast text-ember"></i>
+<span>Feed en vivo conectado</span>
+</div>
+</body></html>

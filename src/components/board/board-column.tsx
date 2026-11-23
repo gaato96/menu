@@ -69,7 +69,7 @@ export function BoardColumn({
     <section
       aria-label={column.label}
       className={cn(
-        "relative flex w-[85vw] max-w-[26rem] shrink-0 snap-start flex-col sm:w-auto sm:min-w-[15.5rem] sm:flex-1",
+        "relative flex w-[85vw] max-w-[26rem] shrink-0 snap-start flex-col sm:w-auto sm:min-w-[17rem] sm:flex-1",
         // The perforation notches and the ticket teeth take this colour.
         "[--notch:var(--color-ink-50)]",
         isNew && orders.length > 0 && "glow-ember rounded-t-2xl",

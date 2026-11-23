@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-background": "#e8e1dd", "on-primary": "#093827", "primary-container": "#1f4a38", "surface-container": "#221f1d", "on-tertiary-fixed": "#341100", "secondary-fixed": "#ffdcbe", "error": "#ffb4ab", "outline": "#8b938d", "tertiary-fixed-dim": "#ffb692", "surface-dim": "#151311", "on-error": "#690005", "secondary": "#ffb871", "on-tertiary": "#552000", "surface-variant": "#373432", "surface-container-low": "#1d1b19", "surface-bright": "#3c3936", "on-primary-container": "#8cb9a2", "primary": "#a3d1b9", "primary-fixed-dim": "#a3d1b9", "on-tertiary-container": "#fb945e", "outline-variant": "#414944", "on-primary-fixed": "#002114", "tertiary-fixed": "#ffdbcb", "error-container": "#93000a", "surface-container-highest": "#373432", "secondary-fixed-dim": "#ffb871", "on-tertiary-fixed-variant": "#793100", "secondary-container": "#995900", "tertiary-container": "#722d00", "on-secondary-fixed-variant": "#6a3c00", "on-secondary": "#4a2800", "surface-container-high": "#2c2927", "tertiary": "#ffb692", "surface": "#151311", "on-primary-fixed-variant": "#244f3c", "inverse-on-surface": "#33302d", "on-secondary-container": "#ffe3cc", "primary-fixed": "#beedd4", "on-secondary-fixed": "#2d1600", "on-surface-variant": "#c0c8c2", "on-error-container": "#ffdad6", "surface-tint": "#a3d1b9", "on-surface": "#e8e1dd", "background": "#151311", "surface-container-lowest": "#100e0c", "inverse-surface": "#e8e1dd", "inverse-primary": "#3c6753" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-kds": "1.5rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "space-md": "1rem", "space-xl": "2.5rem", "margin": "1.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-xs": "0.25rem" }, "fontFamily": { "label-lg": [ "Geist" ], "body-lg": [ "Geist" ], "headline-lg": [ "Anton" ], "headline-sm": [ "Anton" ], "body-md": [ "Geist" ], "data-mono-md": [ "JetBrains Mono" ], "label-md": [ "Geist" ], "headline-md": [ "Anton" ], "headline-lg-mobile": [ "Anton" ], "headline-xl-mobile": [ "Anton" ], "data-mono-lg": [ "JetBrains Mono" ], "body-sm": [ "Geist" ], "headline-xl": [ "Anton" ], "data-mono-sm": [ "JetBrains Mono" ] }, "fontSize": { "label-lg": [ "14px", { "lineHeight": "20px", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "headline-lg": [ "40px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-sm": [ "20px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "400" } ], "body-md": [ "15px", { "lineHeight": "22px", "fontWeight": "400" } ], "data-mono-md": [ "14px", { "lineHeight": "18px", "fontWeight": "500" } ], "label-md": [ "12px", { "lineHeight": "16px", "fontWeight": "600" } ], "headline-md": [ "28px", { "lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-lg-mobile": [ "28px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-xl-mobile": [ "36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "data-mono-lg": [ "18px", { "lineHeight": "22px", "fontWeight": "600" } ], "body-sm": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-xl": [ "56px", { "lineHeight": "60px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "data-mono-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ] } } } };</script></head><body class="bg-surface-container-lowest font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.6)]"><div class="h-16 w-full px-gutter-kds flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface">BURGER HOUSE</span><span class="font-label-md text-label-md uppercase px-space-sm py-0.5 rounded-full bg-primary-container text-on-primary-container tracking-wider flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>ABIERTO</span></div><div class="h-6 w-px bg-surface-variant hidden sm:block"></div><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant uppercase hidden md:inline-block tracking-tight">TURNO NOCHE #42</span></div><nav class="flex items-center gap-space-xs p-1 bg-surface-container-low rounded-lg" data-active-classes="bg-primary-container text-on-primary-container font-label-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="comandas" href="#">COMANDAS</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="caja" href="#">CAJA</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="salon" href="#">SALÓN</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="arqueo" href="#">ARQUEO</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-1.5 rounded-lg"><span class="font-data-mono-lg text-data-mono-lg text-secondary font-semibold">21:34</span><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">TUC</span></div><div class="flex items-center gap-space-xs"><button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Sonido activado" type="button"><span class="material-symbols-outlined text-[20px] text-on-surface">volume_up</span></button><button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-primary transition-colors" title="Conexión Push en vivo" type="button"><span class="material-symbols-outlined text-[20px] text-primary">sync_saved_locally</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<!-- Papel Surface Main Wrapper: Warm tactile thermal stock with carbon ink hierarchy -->
+<div class="w-full bg-[#F1EBDD] text-[#241B14] px-margin md:px-margin-desktop py-space-md flex flex-col gap-space-md">
+<!-- 1. TOP HEADER & AUDIT METADATA -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-space-md pb-space-sm border-b border-[#DED2BD]">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs font-data-mono-sm text-data-mono-sm text-[#793100] tracking-wider uppercase font-semibold">
+<span class="w-2 h-2 rounded-full bg-[#1F4A38]"></span>
+<span>REGISTRO HISTÓRICO · AUDITORÍA DE COMANDAS</span>
+<span class="text-[#8B938D]">/</span>
+<span class="text-[#552000]">TUCUMÁN CENTRO</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg uppercase tracking-tight text-[#241B14] mt-0.5">
+          HISTORIAL DE COMANDAS
+        </h1>
+</div>
+<!-- Action Suite: Argentine Back-Office Tools -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<button class="h-11 px-space-md rounded-lg bg-[#FAF6EE] text-[#241B14] hover:bg-white border border-[#DED2BD] font-label-lg text-label-lg uppercase tracking-wider flex items-center gap-space-xs shadow-sm transition-all active:translate-y-0.5" type="button">
+<span class="material-symbols-outlined text-[19px] text-[#241B14]">print</span>
+<span>Imprimir reporte</span>
+</button>
+<button class="h-11 px-space-md rounded-lg bg-[#1F4A38] text-[#FAF6EE] hover:bg-[#265C46] font-label-lg text-label-lg uppercase tracking-wider flex items-center gap-space-xs shadow-md transition-all active:translate-y-0.5" type="button">
+<span class="material-symbols-outlined text-[19px] text-[#FAF6EE]">download</span>
+<span>Descargar CSV</span>
+</button>
+</div>
+</header>
+<!-- 2. COMPACT SUMMARY SLIM LINE (Ledger telemetry bar) -->
+<section class="w-full bg-[#FAF6EE] rounded-lg px-space-md py-2.5 border border-[#DED2BD] flex flex-wrap items-center justify-between gap-x-space-lg gap-y-1 font-data-mono-sm text-data-mono-sm shadow-sm">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-bold text-[#1F4A38] uppercase">HOY (13 ABR)</span>
+<span class="text-[#8B938D]">•</span>
+<span class="text-[#241B14] font-medium"><strong class="font-bold">34</strong> pedidos cargados</span>
+<span class="text-[#8B938D]">•</span>
+<span class="text-[#241B14] font-semibold"><strong class="font-bold text-[#1F4A38] text-[13px]">$612.400</strong> recaudación</span>
+<span class="text-[#8B938D]">•</span>
+<span class="text-[#8C2F3C] font-medium">2 anulados/cancelados</span>
+</div>
+<div class="flex items-center gap-space-md text-[#552000] flex-wrap">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#793100]">receipt_long</span>
+<span>Ticket prom.: <strong class="text-[#241B14]">$18.011</strong></span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#1F4A38]">timer</span>
+<span>Despacho prom.: <strong class="text-[#241B14]">14 min</strong></span>
+</div>
+</div>
+</section>
+<!-- 3. DENSE OPERATIONAL FILTER BAR -->
+<section class="w-full bg-[#FAF6EE] rounded-lg p-space-sm border border-[#DED2BD] flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-sm shadow-sm">
+<div class="flex items-center gap-space-xs flex-wrap">
+<!-- Date Selector -->
+<button class="h-10 px-3 bg-[#F1EBDD] hover:bg-[#E7DFC9] border border-[#DED2BD] rounded text-[#241B14] font-label-md text-label-md uppercase tracking-wider flex items-center gap-1.5 font-semibold" type="button">
+<span class="material-symbols-outlined text-[17px] text-[#1F4A38]">calendar_today</span>
+<span>Hoy (13 Abr)</span>
+<span class="material-symbols-outlined text-[15px] text-[#8B938D]">expand_more</span>
+</button>
+<!-- Status Filter Segmented Button -->
+<div class="flex items-center bg-[#F1EBDD] p-0.5 rounded border border-[#DED2BD] text-label-md font-label-md">
+<button class="px-2.5 py-1.5 rounded bg-[#FAF6EE] text-[#1F4A38] font-bold shadow-xs" type="button">Todos (34)</button>
+<button class="px-2.5 py-1.5 rounded hover:bg-[#FAF6EE]/50 text-[#552000]" type="button">Entregados (28)</button>
+<button class="px-2.5 py-1.5 rounded hover:bg-[#FAF6EE]/50 text-[#793100]" type="button">En viaje (3)</button>
+<button class="px-2.5 py-1.5 rounded hover:bg-[#FAF6EE]/50 text-[#8C2F3C]" type="button">Sin cobrar (1)</button>
+</div>
+<!-- Channel Filter Chips -->
+<div class="hidden xl:flex items-center gap-1 pl-1">
+<span class="px-2.5 py-1 rounded-full text-[11px] font-label-md uppercase tracking-wider bg-[#1F4A38]/10 text-[#1F4A38] font-bold border border-[#1F4A38]/30">Delivery 18</span>
+<span class="px-2.5 py-1 rounded-full text-[11px] font-label-md uppercase tracking-wider bg-[#241B14]/5 text-[#552000] font-semibold border border-[#DED2BD]">Retiro 9</span>
+<span class="px-2.5 py-1 rounded-full text-[11px] font-label-md uppercase tracking-wider bg-[#241B14]/5 text-[#552000] font-semibold border border-[#DED2BD]">Salón 7</span>
+</div>
+</div>
+<!-- Search and Payment Dropdown -->
+<div class="flex items-center gap-space-xs w-full lg:w-auto">
+<!-- Payment Mode Select -->
+<div class="relative shrink-0">
+<select class="h-10 pl-3 pr-8 bg-[#F1EBDD] border border-[#DED2BD] rounded font-label-md text-label-md uppercase tracking-wide text-[#241B14] appearance-none focus:outline-none focus:ring-1 focus:ring-[#1F4A38]">
+<option>Todos los medios</option>
+<option>Mercado Pago / QR</option>
+<option>Efectivo caja</option>
+<option>Transferencia directa</option>
+<option>Tarjeta Débito/Crédito</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-[#6B5D4F] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<!-- Search Input with Clear -->
+<div class="relative flex-1 lg:w-72">
+<span class="material-symbols-outlined text-[18px] text-[#6B5D4F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-10 pl-9 pr-8 bg-[#F1EBDD] border border-[#DED2BD] rounded font-body-sm text-body-sm text-[#241B14] placeholder-[#8B938D] focus:outline-none focus:border-[#1F4A38] focus:bg-[#FAF6EE] transition-colors" placeholder="Buscar por cliente, teléfono o #..." type="text" value="Lucas"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 text-[#8B938D] hover:text-[#241B14]" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 4 & 5. SPLIT LEDGER VIEW: DENSE OPERATIONAL TABLE + OPEN TICKET SHEET -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT SECTION: HIGH DENSITY LEDGER (7 Col on desktop) -->
+<div class="lg:col-span-7 bg-[#FAF6EE] rounded-lg border border-[#DED2BD] overflow-hidden shadow-sm flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#EAE2D0] border-b border-[#DED2BD] font-data-mono-sm text-data-mono-sm text-[#552000] uppercase tracking-wider text-[11px]">
+<th class="py-2.5 px-3">#</th>
+<th class="py-2.5 px-2">Hora</th>
+<th class="py-2.5 px-3">Cliente / Destino</th>
+<th class="py-2.5 px-2">Canal</th>
+<th class="py-2.5 px-3">Detalle Comanda</th>
+<th class="py-2.5 px-3 text-right">Total</th>
+<th class="py-2.5 px-2">Pago</th>
+<th class="py-2.5 px-3 text-right">Estado</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#EAE2D0] font-body-sm text-body-sm text-[#241B14]">
+<!-- SELECTED ROW: Comanda #0148 with Bottle Green Indicator -->
+<tr class="bg-[#F4EEDF] relative cursor-pointer font-medium hover:bg-[#ECE4D2] transition-colors">
+<td class="py-3 px-3 font-data-mono-md text-data-mono-md font-bold text-[#1F4A38] relative">
+<span class="absolute left-0 top-0 bottom-0 w-1 bg-[#1F4A38]"></span>
+                  #0148
+                </td>
+<td class="py-3 px-2 font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">21:32</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-bold text-[#241B14] leading-tight">Lucas Benítez</span>
+<span class="font-data-mono-sm text-[11px] text-[#6B5D4F]">Laprida 482 4°B</span>
+</div>
+</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center gap-1 text-[11px] font-label-md text-[#1F4A38] bg-[#1F4A38]/10 px-2 py-0.5 rounded-full border border-[#1F4A38]/20" title="Delivery Moto">
+<span class="material-symbols-outlined text-[13px]">two_wheeler</span>
+                    MOTO
+                  </span>
+</td>
+<td class="py-3 px-3 max-w-[210px] truncate text-[#4A2800]" title="2x Doble Bacon Smash, 1x Papas Rústicas, 1x Cerveza Norte 1L">
+<span class="font-bold">2×</span> Doble Bacon, Papas Rústicas, Cerveza Norte 1L
+                </td>
+<td class="py-3 px-3 text-right font-data-mono-md text-data-mono-md font-bold text-[#241B14]">
+                  $32.400
+                </td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-data-mono-sm bg-[#995900]/15 text-[#6a3c00] font-semibold border border-[#995900]/30">
+                    MP QR
+                  </span>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label-md uppercase tracking-wider bg-[#1F4A38] text-[#FAF6EE] font-bold">
+                    Entregado
+                  </span>
+</td>
+</tr>
+<!-- Row #0147 -->
+<tr class="hover:bg-[#F7F2E6] cursor-pointer transition-colors">
+<td class="py-3 px-3 font-data-mono-md text-data-mono-md font-semibold text-[#241B14]">#0147</td>
+<td class="py-3 px-2 font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">21:18</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-semibold text-[#241B14]">Mesa 04 (Salón)</span>
+<span class="font-data-mono-sm text-[11px] text-[#6B5D4F]">Mozo: Matías G.</span>
+</div>
+</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center gap-1 text-[11px] font-label-md text-[#552000] bg-[#241B14]/5 px-2 py-0.5 rounded-full border border-[#DED2BD]">
+<span class="material-symbols-outlined text-[13px]">restaurant</span>
+                    MESA
+                  </span>
+</td>
+<td class="py-3 px-3 max-w-[210px] truncate text-[#6B5D4F]">
+<span class="font-bold text-[#241B14]">3×</span> Cheeseburger Simple, 2x Andes Origen Roja
+                </td>
+<td class="py-3 px-3 text-right font-data-mono-md text-data-mono-md font-bold text-[#241B14]">
+                  $24.800
+                </td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-data-mono-sm bg-[#1F4A38]/15 text-[#093827] font-semibold border border-[#1F4A38]/30">
+                    Efectivo
+                  </span>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label-md uppercase tracking-wider bg-[#722d00]/15 text-[#722d00] font-bold border border-[#722d00]/30">
+                    En viaje
+                  </span>
+</td>
+</tr>
+<!-- Row #0146 -->
+<tr class="hover:bg-[#F7F2E6] cursor-pointer transition-colors">
+<td class="py-3 px-3 font-data-mono-md text-data-mono-md font-semibold text-[#241B14]">#0146</td>
+<td class="py-3 px-2 font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">21:05</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-semibold text-[#241B14]">Camila Soria</span>
+<span class="font-data-mono-sm text-[11px] text-[#6B5D4F]">Retiro en Mostrador</span>
+</div>
+</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center gap-1 text-[11px] font-label-md text-[#552000] bg-[#241B14]/5 px-2 py-0.5 rounded-full border border-[#DED2BD]">
+<span class="material-symbols-outlined text-[13px]">shopping_bag</span>
+                    RETIRO
+                  </span>
+</td>
+<td class="py-3 px-3 max-w-[210px] truncate text-[#6B5D4F]">
+<span class="font-bold text-[#241B14]">1×</span> Crispy Chicken Burger, 1x Aros Cebolla
+                </td>
+<td class="py-3 px-3 text-right font-data-mono-md text-data-mono-md font-bold text-[#241B14]">
+                  $14.200
+                </td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-data-mono-sm bg-[#995900]/15 text-[#6a3c00] font-semibold border border-[#995900]/30">
+                    MP QR
+                  </span>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label-md uppercase tracking-wider bg-[#1F4A38] text-[#FAF6EE] font-bold">
+                    Entregado
+                  </span>
+</td>
+</tr>
+<!-- Row #0145 (En cocina / Alerta de tiempo) -->
+<tr class="hover:bg-[#F7F2E6] cursor-pointer transition-colors bg-[#FAF6EE]">
+<td class="py-3 px-3 font-data-mono-md text-data-mono-md font-semibold text-[#241B14]">#0145</td>
+<td class="py-3 px-2 font-data-mono-sm text-data-mono-sm text-[#793100] font-bold">20:49</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-semibold text-[#241B14]">Mesa 08 (Patio)</span>
+<span class="font-data-mono-sm text-[11px] text-[#6B5D4F]">Mozo: Matías G.</span>
+</div>
+</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center gap-1 text-[11px] font-label-md text-[#552000] bg-[#241B14]/5 px-2 py-0.5 rounded-full border border-[#DED2BD]">
+<span class="material-symbols-outlined text-[13px]">restaurant</span>
+                    MESA
+                  </span>
+</td>
+<td class="py-3 px-3 max-w-[210px] truncate text-[#6B5D4F]">
+<span class="font-bold text-[#241B14]">4×</span> Smash Triple Oklahoma, Papas Cheddar
+                </td>
+<td class="py-3 px-3 text-right font-data-mono-md text-data-mono-md font-bold text-[#241B14]">
+                  $41.600
+                </td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-data-mono-sm bg-[#8C2F3C]/10 text-[#8C2F3C] font-bold border border-[#8C2F3C]/30">
+                    Pendiente
+                  </span>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label-md uppercase tracking-wider bg-[#F0A04B]/20 text-[#722d00] font-bold border border-[#F0A04B]">
+                    En Cocina
+                  </span>
+</td>
+</tr>
+<!-- Row #0144 (Cancelado / Anulado) -->
+<tr class="hover:bg-[#F7F2E6] cursor-pointer opacity-70 transition-colors">
+<td class="py-3 px-3 font-data-mono-md text-data-mono-md font-semibold text-[#8C2F3C] line-through">#0144</td>
+<td class="py-3 px-2 font-data-mono-sm text-data-mono-sm text-[#8B938D]">20:30</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-semibold text-[#8B938D] line-through">Ignacio Díaz</span>
+<span class="font-data-mono-sm text-[11px] text-[#8C2F3C]">Sin respuesta delivery</span>
+</div>
+</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center gap-1 text-[11px] font-label-md text-[#8B938D] bg-black/5 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[13px]">two_wheeler</span>
+                    MOTO
+                  </span>
+</td>
+<td class="py-3 px-3 max-w-[210px] truncate text-[#8B938D] line-through">
+                  1x Doble Cuarto, 1x Coca-Cola Zero
+                </td>
+<td class="py-3 px-3 text-right font-data-mono-md text-data-mono-md text-[#8B938D] line-through">
+                  $11.900
+                </td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-data-mono-sm bg-gray-200 text-gray-600">
+                    Revertido
+                  </span>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label-md uppercase tracking-wider bg-[#8C2F3C]/10 text-[#8C2F3C] font-semibold border border-[#8C2F3C]/20">
+                    Cancelado
+                  </span>
+</td>
+</tr>
+<!-- Row #0143 -->
+<tr class="hover:bg-[#F7F2E6] cursor-pointer transition-colors">
+<td class="py-3 px-3 font-data-mono-md text-data-mono-md font-semibold text-[#241B14]">#0143</td>
+<td class="py-3 px-2 font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">20:15</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-semibold text-[#241B14]">Mesa 02 (Salón)</span>
+<span class="font-data-mono-sm text-[11px] text-[#6B5D4F]">Mozo: Sofía R.</span>
+</div>
+</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center gap-1 text-[11px] font-label-md text-[#552000] bg-[#241B14]/5 px-2 py-0.5 rounded-full border border-[#DED2BD]">
+<span class="material-symbols-outlined text-[13px]">restaurant</span>
+                    MESA
+                  </span>
+</td>
+<td class="py-3 px-3 max-w-[210px] truncate text-[#6B5D4F]">
+<span class="font-bold text-[#241B14]">2×</span> Promo Burguer Fest + 2 Papas
+                </td>
+<td class="py-3 px-3 text-right font-data-mono-md text-data-mono-md font-bold text-[#241B14]">
+                  $21.500
+                </td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-data-mono-sm bg-[#1F4A38]/15 text-[#093827] font-semibold border border-[#1F4A38]/30">
+                    Transferencia
+                  </span>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label-md uppercase tracking-wider bg-[#1F4A38] text-[#FAF6EE] font-bold">
+                    Entregado
+                  </span>
+</td>
+</tr>
+<!-- Row #0142 -->
+<tr class="hover:bg-[#F7F2E6] cursor-pointer transition-colors">
+<td class="py-3 px-3 font-data-mono-md text-data-mono-md font-semibold text-[#241B14]">#0142</td>
+<td class="py-3 px-2 font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">19:58</td>
+<td class="py-3 px-3">
+<div class="flex flex-col">
+<span class="font-semibold text-[#241B14]">Guillermo Paz</span>
+<span class="font-data-mono-sm text-[11px] text-[#6B5D4F]">Barrio Norte (Delivery)</span>
+</div>
+</td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center gap-1 text-[11px] font-label-md text-[#1F4A38] bg-[#1F4A38]/10 px-2 py-0.5 rounded-full border border-[#1F4A38]/20">
+<span class="material-symbols-outlined text-[13px]">two_wheeler</span>
+                    MOTO
+                  </span>
+</td>
+<td class="py-3 px-3 max-w-[210px] truncate text-[#6B5D4F]">
+<span class="font-bold text-[#241B14]">1×</span> Doble Oklahoma Onion, 1x Sprite Zero
+                </td>
+<td class="py-3 px-3 text-right font-data-mono-md text-data-mono-md font-bold text-[#241B14]">
+                  $13.400
+                </td>
+<td class="py-3 px-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-data-mono-sm bg-[#995900]/15 text-[#6a3c00] font-semibold border border-[#995900]/30">
+                    MP QR
+                  </span>
+</td>
+<td class="py-3 px-3 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-label-md uppercase tracking-wider bg-[#1F4A38] text-[#FAF6EE] font-bold">
+                    Entregado
+                  </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Ledger Pagination & Quick Jump -->
+<div class="bg-[#FAF6EE] border-t border-[#DED2BD] px-space-md py-2.5 flex items-center justify-between text-data-mono-sm font-data-mono-sm text-[#6B5D4F]">
+<div class="flex items-center gap-1">
+<span>Mostrando <strong class="text-[#241B14]">1-7</strong> de 34 comandas</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="h-8 w-8 rounded border border-[#DED2BD] bg-[#F1EBDD] flex items-center justify-center hover:bg-[#EAE2D0] text-[#241B14]" title="Página anterior">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<span class="px-2 font-bold text-[#1F4A38]">1</span>
+<button class="h-8 w-8 rounded hover:bg-[#EAE2D0] text-[#241B14] flex items-center justify-center">2</button>
+<button class="h-8 w-8 rounded hover:bg-[#EAE2D0] text-[#241B14] flex items-center justify-center">3</button>
+<button class="h-8 w-8 rounded border border-[#DED2BD] bg-[#F1EBDD] flex items-center justify-center hover:bg-[#EAE2D0] text-[#241B14]" title="Página siguiente">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- RIGHT SECTION: PHYSICAL THERMAL RECEIPT SHEET (Comanda Detail ~420px width) -->
+<div class="lg:col-span-5 flex flex-col">
+<!-- Physical Comanda Envelope / Ticket Card -->
+<div class="w-full bg-[#FAF6EE] rounded-t-xl rounded-b-none border border-[#DED2BD] p-space-lg shadow-xl relative overflow-hidden flex flex-col text-[#241B14]">
+<!-- Sawtooth Perforation Visual Notch on Top Edge -->
+<div class="absolute -top-1.5 left-0 right-0 h-3 bg-[#F1EBDD] [mask-image:radial-gradient(circle,transparent_5px,black_5.5px)] [mask-size:16px_16px] pointer-events-none"></div>
+<!-- Comanda Top Header & Close Trigger -->
+<div class="flex items-start justify-between border-b-2 border-dashed border-[#DED2BD] pb-space-md relative">
+<!-- Feed Punch Notches Left & Right -->
+<div class="absolute -left-[1.8rem] bottom-[-11px] w-5 h-5 rounded-full bg-[#F1EBDD] border border-[#DED2BD]"></div>
+<div class="absolute -right-[1.8rem] bottom-[-11px] w-5 h-5 rounded-full bg-[#F1EBDD] border border-[#DED2BD]"></div>
+<div class="flex flex-col">
+<span class="font-data-mono-sm text-data-mono-sm text-[#793100] uppercase font-semibold">TICKET FISCAL COMERCIAL</span>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-md text-headline-md tracking-tight uppercase text-[#241B14]">BURGER HOUSE</span>
+<span class="font-data-mono-lg text-data-mono-lg font-bold text-[#1F4A38] bg-[#1F4A38]/10 px-2 py-0.5 rounded">#0148</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-[#F1EBDD] hover:bg-[#EAE2D0] border border-[#DED2BD] text-[#241B14] flex items-center justify-center transition-colors" title="Cerrar comanda" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Ticket Header Metadata Grid -->
+<div class="py-space-sm border-b border-dashed border-[#DED2BD] font-data-mono-sm text-data-mono-sm flex flex-col gap-1 text-[#552000]">
+<div class="flex justify-between items-center">
+<span>FECHA: <strong class="text-[#241B14]">13/04/2025</strong></span>
+<span>HORA: <strong class="text-[#241B14]">21:32 hs</strong></span>
+</div>
+<div class="flex justify-between items-center">
+<span>CANAL: <strong class="text-[#1F4A38] uppercase">DELIVERY (MOTO)</strong></span>
+<span>CADETE: <strong class="text-[#241B14]">Rodrigo V.</strong></span>
+</div>
+<div class="flex justify-between items-center">
+<span>TIEMPO TOTAL: <strong class="text-[#241B14]">24 min</strong></span>
+<span class="text-[#1F4A38] font-bold">DESPACHADO • OK</span>
+</div>
+</div>
+<!-- Customer Identification Box -->
+<div class="py-space-sm border-b-2 border-dashed border-[#DED2BD] flex flex-col gap-1">
+<span class="font-label-md text-label-md text-[#793100] uppercase font-bold">Datos del Destinatario:</span>
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm uppercase text-[#241B14]">Lucas Benítez</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#1F4A38] font-semibold bg-[#1F4A38]/10 px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">chat</span>
+                +54 9 381 592-8192
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-[#552000] flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-[#793100]">location_on</span>
+<span>Laprida 482, Piso 4 Depto B (Timbre Benítez)</span>
+</p>
+</div>
+<!-- Itemized Breakdown with Leader Lines -->
+<div class="py-space-md border-b-2 border-dashed border-[#DED2BD] flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md uppercase font-bold text-[#6B5D4F] tracking-wider">Detalle del Pedido:</span>
+<!-- Item 1 -->
+<div class="flex flex-col">
+<div class="flex items-baseline justify-between font-body-md text-body-md">
+<span class="font-semibold text-[#241B14]">
+<strong class="font-data-mono-md text-[#1F4A38] font-bold">2×</strong> Doble Bacon Smash
+                </span>
+<span class="flex-1 mx-2 border-b border-dotted border-[#DED2BD]"></span>
+<span class="font-data-mono-md text-data-mono-md font-bold text-[#241B14]">$19.600</span>
+</div>
+<div class="ml-6 flex items-center gap-1 font-body-sm text-[12px] text-[#8C2F3C] font-semibold">
+<span class="material-symbols-outlined text-[13px]">do_not_disturb_on</span>
+<span>SIN CEBOLLA · Extra cheddar fundido</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex flex-col">
+<div class="flex items-baseline justify-between font-body-md text-body-md">
+<span class="font-semibold text-[#241B14]">
+<strong class="font-data-mono-md text-[#1F4A38] font-bold">1×</strong> Papas Rústicas c/ Romero
+                </span>
+<span class="flex-1 mx-2 border-b border-dotted border-[#DED2BD]"></span>
+<span class="font-data-mono-md text-data-mono-md font-bold text-[#241B14]">$4.800</span>
+</div>
+<span class="ml-6 font-body-sm text-[12px] text-[#6B5D4F]">Porción grande para compartir</span>
+</div>
+<!-- Item 3 -->
+<div class="flex flex-col">
+<div class="flex items-baseline justify-between font-body-md text-body-md">
+<span class="font-semibold text-[#241B14]">
+<strong class="font-data-mono-md text-[#1F4A38] font-bold">1×</strong> Cerveza Norte 1L (Vidrio)
+                </span>
+<span class="flex-1 mx-2 border-b border-dotted border-[#DED2BD]"></span>
+<span class="font-data-mono-md text-data-mono-md font-bold text-[#241B14]">$4.500</span>
+</div>
+<div class="ml-6 flex items-center gap-1 font-body-sm text-[12px] text-[#1F4A38] font-medium">
+<span class="material-symbols-outlined text-[13px]">ac_unit</span>
+<span>Bien fría de cámara</span>
+</div>
+</div>
+<!-- Item 4: Delivery surcharge -->
+<div class="flex flex-col pt-1">
+<div class="flex items-baseline justify-between font-body-sm text-body-sm text-[#552000]">
+<span>Costo envío cadete (Radio Centro)</span>
+<span class="flex-1 mx-2 border-b border-dotted border-[#DED2BD]"></span>
+<span class="font-data-mono-sm text-data-mono-sm font-semibold text-[#241B14]">$3.500</span>
+</div>
+</div>
+</div>
+<!-- Total Calculation Ledger -->
+<div class="py-space-md border-b-2 border-dashed border-[#DED2BD] flex flex-col gap-1.5 font-data-mono-sm text-data-mono-sm">
+<div class="flex justify-between text-[#552000]">
+<span>Subtotal Alimentos &amp; Bebidas:</span>
+<span class="font-semibold text-[#241B14]">$28.900</span>
+</div>
+<div class="flex justify-between text-[#552000]">
+<span>Tarifa Despacho Logística:</span>
+<span class="font-semibold text-[#241B14]">$3.500</span>
+</div>
+<div class="flex items-baseline justify-between pt-2 border-t border-[#DED2BD]">
+<span class="font-headline-sm text-headline-sm uppercase text-[#241B14]">TOTAL COBRADO:</span>
+<span class="font-headline-lg text-headline-lg text-[#1F4A38] tracking-tight">$32.400</span>
+</div>
+<div class="flex items-center justify-between pt-1 text-[11px] text-[#793100] bg-[#FAF6EE] p-1.5 rounded border border-[#DED2BD]">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-[#1F4A38]">verified</span>
+<span>Mercado Pago QR (Aprobado #849102)</span>
+</span>
+<span class="font-bold text-[#1F4A38]">CONFIRMADO</span>
+</div>
+</div>
+<!-- Comanda Actions Footer -->
+<div class="pt-space-md flex flex-col gap-space-xs">
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="h-11 px-3 bg-[#FAF6EE] hover:bg-white border border-[#DED2BD] rounded-lg font-label-md text-label-md uppercase tracking-wider text-[#241B14] font-bold flex items-center justify-center gap-1.5 shadow-xs transition-all active:translate-y-0.5" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1F4A38]">print</span>
+<span>Reimprimir</span>
+</button>
+<button class="h-11 px-3 bg-[#FAF6EE] hover:bg-white border border-[#DED2BD] rounded-lg font-label-md text-label-md uppercase tracking-wider text-[#241B14] font-bold flex items-center justify-center gap-1.5 shadow-xs transition-all active:translate-y-0.5" type="button">
+<span class="material-symbols-outlined text-[18px] text-[#1F4A38]">share</span>
+<span>WhatsApp</span>
+</button>
+</div>
+<button class="w-full h-12 bg-[#1F4A38] hover:bg-[#265C46] text-[#FAF6EE] rounded-lg font-label-lg text-label-lg uppercase tracking-wider font-bold flex items-center justify-center gap-2 shadow-md transition-all active:translate-y-0.5" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Comanda Cerrada y Auditada</span>
+</button>
+</div>
+<!-- Physical Ticket Serrated Sawtooth Cutout at Bottom -->
+<div class="absolute -bottom-1.5 left-0 right-0 h-3 bg-[#F1EBDD] [mask-image:radial-gradient(circle,transparent_5px,black_5.5px)] [mask-size:16px_16px] pointer-events-none"></div>
+</div>
+<!-- Thermal Receipt Print Metadata subtext -->
+<div class="mt-2 text-center font-data-mono-sm text-[11px] text-[#8B938D]">
+<span>EMISIÓN FISCAL VIVOMENU • HORA IMPRESIÓN: 21:32:14 • CAJA 01</span>
+</div>
+</div>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-md"><div class="w-full px-gutter-kds flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-data-mono-sm text-data-mono-sm"><div class="flex items-center gap-space-sm"><span>VIVOMENU POS v2.6.4</span><span>•</span><span class="text-primary">SISTEMA EN LÍNEA</span><span>•</span><span>SUCURSAL CENTRO</span></div><div class="flex items-center gap-space-md"><span>PUNTO DE VENTA CAJA 01</span><span>TERMINAL FISCAL ACTIVA</span></div></div></footer></body></html>

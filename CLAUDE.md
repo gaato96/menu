@@ -175,3 +175,26 @@ when Serwist ships Turbopack support.
   `src/lib/admin/followup.ts` and are shared with the `/admin` dashboard.
 - **"Último uso" is `businesses.last_activity_at`**, stamped by `touch_business_activity()` from the
   panel layout and throttled in SQL to once per 30 minutes.
+
+## Plancha & Papel (rediseño 2026-11-23)
+
+- **Two themes, one set of tokens.** Papel (cream, back office) is the default. `.plancha` (in
+  `globals.css`) re-inks the ink scale, `--color-surface` and the status colours, so `text-ink-900`
+  is always "the strongest text" on either side. `.papel` restores the light values; a comanda is a
+  `.papel .ticket` even on the dark board. Never use `bg-white`: use `bg-surface` / `bg-paper`.
+  Overlays use a fixed `bg-[#100e0c]/NN`, because `ink-950` is cream inside Plancha.
+- **Service mode** (`src/lib/panel/mode.ts`): service routes (board, caja, salón, mesa) are Plancha
+  while the local is open and Papel when it is closed; the `vm-modo` cookie overrides it
+  (Auto/Plancha/Papel). Management routes are always Papel. The kitchen display is always Plancha.
+- **Motifs:** `.ticket`, `.perf` (perforation; the notch takes `--notch`, set on the container),
+  `TicketEdge` (its `fill` is the ticket colour, not the background), `.display`, `.num`, `.eyebrow`.
+- **"Agotar" from the board** sets `products.is_available=false` and `restore_at` (09:00 next
+  service day, `src/lib/menu/pause.ts`) through an admin-client action that checks role and tenant
+  first (a cajero can do it, a mozo cannot). The daily cron and the board itself restore expired
+  pauses. A manual toggle in Menú clears `restore_at`.
+- **Cobros** (`subscription_payments`, superadmin-only RLS) and fundadores (`subscriptions.is_founder`,
+  `price_locked_until`). Billing rules live in `src/lib/admin/billing.ts`.
+- **"Entrar como el local"**: `ownerSignInLink` generates a single-use magic link; `/auth/entrar`
+  consumes it with `verifyOtp` and always signs out the previous session first.
+- **The public carta** sets `--color-brand` on `<html>` too, because its sheets render in portals.
+  "Lo más pedido" comes from `topProductIds` (service role, ranking only, cached 1 h).

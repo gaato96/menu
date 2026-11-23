@@ -6,6 +6,7 @@ import { ConfirmSubmitButton } from "@/components/panel/confirm-submit-button";
 import { ImageUploadForm } from "@/components/panel/image-upload-form";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/field";
+import { PageFrame, PageHeader } from "@/components/ui/page-header";
 import { requireStaff } from "@/lib/auth/context";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -63,10 +64,33 @@ export default async function ConfigPage() {
   const settings = staff.settings;
 
   return (
-    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 sm:px-8 sm:py-9">
-      <h1 className="display text-4xl text-ink-900 sm:text-5xl">Configuración</h1>
+    <PageFrame>
+      <PageHeader eyebrow={staff.business.name} title="Configuración" description="Cada bloque se guarda solo, por separado." />
 
-      <section className="flex items-center justify-between rounded-2xl border border-ink-200 bg-surface p-5">
+      <div className="mt-8 grid gap-10 lg:grid-cols-[12rem_minmax(0,1fr)]">
+      <nav aria-label="Secciones de configuración" className="hidden lg:block">
+        <ul className="sticky top-6 space-y-1">
+          {[
+            ["abierto", "Abierto ahora"],
+            ["imagen", "Imagen del local"],
+            ["carta", "Vista de la carta"],
+            ["entrega", "Entrega y pago"],
+            ...(staff.modules.has("mercadopago") ? [["mercadopago", "Mercado Pago"]] : []),
+            ...(staff.modules.has("kitchen_printing") ? [["impresion", "Impresión"]] : []),
+            ["zonas", "Zonas de delivery"],
+            ["horarios", "Horarios"],
+          ].map(([id, label]) => (
+            <li key={id}>
+              <a href={`#${id}`} className="flex min-h-10 items-center rounded-lg px-3 text-sm text-ink-700 hover:bg-ink-100 hover:text-ink-900">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className="min-w-0 space-y-6">
+
+      <section id="abierto" className="scroll-mt-20 flex items-center justify-between rounded-2xl border border-ink-200 bg-surface p-5">
         <div>
           <p className="font-medium text-ink-900">Local abierto ahora</p>
           <p className="text-xs text-ink-500">
@@ -77,8 +101,8 @@ export default async function ConfigPage() {
         <AsyncToggle checked={staff.business.is_open_manual} action={toggleOpenManual} />
       </section>
 
-      <section className="rounded-2xl border border-ink-200 bg-surface p-5">
-        <h2 className="mb-3 font-semibold text-ink-900">Imagen del local</h2>
+      <section id="imagen" className="scroll-mt-20 rounded-2xl border border-ink-200 bg-surface p-5">
+        <h2 className="display mb-4 text-2xl text-ink-900">Imagen del local</h2>
         <div className="space-y-4">
           <div>
             <p className="mb-2 text-sm text-ink-700">Logo</p>
@@ -91,7 +115,7 @@ export default async function ConfigPage() {
         </div>
       </section>
 
-      <section className="flex items-center justify-between rounded-2xl border border-ink-200 bg-surface p-5">
+      <section id="carta" className="scroll-mt-20 flex items-center justify-between rounded-2xl border border-ink-200 bg-surface p-5">
         <div>
           <p className="font-medium text-ink-900">Catálogo scroll</p>
           <p className="text-xs text-ink-500">
@@ -102,7 +126,7 @@ export default async function ConfigPage() {
         <AsyncToggle checked={settings.catalog_view_enabled} action={toggleCatalogView} />
       </section>
 
-      <section className="flex items-center justify-between gap-3 rounded-2xl border border-ink-200 bg-surface p-5">
+      <section id="carta-default" className="scroll-mt-20 flex items-center justify-between gap-3 rounded-2xl border border-ink-200 bg-surface p-5">
         <div>
           <p className="font-medium text-ink-900">Abrir el menú en el catálogo</p>
           <p className="text-xs text-ink-500">
@@ -114,8 +138,8 @@ export default async function ConfigPage() {
         <AsyncToggle checked={settings.catalog_is_default} action={toggleCatalogDefault} />
       </section>
 
-      <section className="rounded-2xl border border-ink-200 bg-surface p-5">
-        <h2 className="mb-3 font-semibold text-ink-900">Entrega y pago</h2>
+      <section id="entrega" className="scroll-mt-20 rounded-2xl border border-ink-200 bg-surface p-5">
+        <h2 className="display mb-4 text-2xl text-ink-900">Entrega y pago</h2>
         <ActionForm action={updateSettings} className="space-y-3">
           <div className="flex flex-wrap gap-4">
             <label className="flex items-center gap-2 text-sm text-ink-700">
@@ -165,7 +189,7 @@ export default async function ConfigPage() {
       </section>
 
       {staff.modules.has("mercadopago") && (
-        <section className="rounded-2xl border border-ink-200 bg-surface p-5">
+        <section id="mercadopago" className="scroll-mt-20 rounded-2xl border border-ink-200 bg-surface p-5">
           <h2 className="display text-2xl text-ink-900">Mercado Pago</h2>
           {mpAccount ? (
             <div className="mt-2 space-y-3">
@@ -204,7 +228,7 @@ export default async function ConfigPage() {
       )}
 
       {staff.modules.has("kitchen_printing") && (
-        <section className="rounded-2xl border border-ink-200 bg-surface p-5">
+        <section id="impresion" className="scroll-mt-20 rounded-2xl border border-ink-200 bg-surface p-5">
           <h2 className="display text-2xl text-ink-900">Impresión de comandas</h2>
           <p className="mt-1 text-xs text-ink-500">
             Imprime en la impresora térmica que ya usa esta tablet o compu (USB, Bluetooth o red). Para que imprima sin
@@ -231,8 +255,8 @@ export default async function ConfigPage() {
         </section>
       )}
 
-      <section className="rounded-2xl border border-ink-200 bg-surface p-5">
-        <h2 className="mb-3 font-semibold text-ink-900">Zonas de delivery</h2>
+      <section id="zonas" className="scroll-mt-20 rounded-2xl border border-ink-200 bg-surface p-5">
+        <h2 className="display mb-4 text-2xl text-ink-900">Zonas de delivery</h2>
         <ul className="mb-3 divide-y divide-ink-100">
           {zones.map((zone: Tables<"delivery_zones">) => (
             <li key={zone.id} className="flex items-center gap-2 py-2">
@@ -264,8 +288,9 @@ export default async function ConfigPage() {
         </form>
       </section>
 
-      <section className="rounded-2xl border border-ink-200 bg-surface p-5">
-        <h2 className="mb-3 font-semibold text-ink-900">Horarios</h2>
+      <section id="horarios" className="scroll-mt-20 rounded-2xl border border-ink-200 bg-surface p-5">
+        <h2 className="display mb-4 text-2xl text-ink-900">Horarios</h2>
+        <WeekHours hours={hours} labels={DAY_LABELS} />
         <ul className="mb-3 divide-y divide-ink-100">
           {hours.map((h: Tables<"business_hours">) => (
             <li key={h.id} className="flex items-center gap-2 py-2 text-sm">
@@ -296,16 +321,66 @@ export default async function ConfigPage() {
             ))}
           </Select>
           <Field label="Abre">
-            <input type="time" name="opensAt" defaultValue="20:00" className="min-h-touch rounded-lg border border-ink-200 px-2 text-sm" required />
+            <input type="time" name="opensAt" defaultValue="20:00" className="min-h-touch rounded-lg border border-ink-200 bg-surface px-2 text-sm text-ink-900" required />
           </Field>
           <Field label="Cierra">
-            <input type="time" name="closesAt" defaultValue="01:00" className="min-h-touch rounded-lg border border-ink-200 px-2 text-sm" required />
+            <input type="time" name="closesAt" defaultValue="01:00" className="min-h-touch rounded-lg border border-ink-200 bg-surface px-2 text-sm text-ink-900" required />
           </Field>
           <Button type="submit" size="sm">
             Agregar
           </Button>
         </form>
       </section>
-    </main>
+      </div>
+      </div>
+    </PageFrame>
+  );
+}
+
+/**
+ * The week at a glance: one bar per day across 24 hours. A shift that
+ * crosses midnight (20:00 a 01:00) is drawn to the end of its day and the
+ * rest continues at the start of the next, the way the hours really work.
+ */
+function WeekHours({ hours, labels }: { hours: Tables<"business_hours">[]; labels: readonly string[] }) {
+  const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  const segments: { day: number; from: number; to: number }[] = [];
+  for (const h of hours) {
+    const open = toMin(h.opens_at);
+    const close = toMin(h.closes_at);
+    if (close > open) segments.push({ day: h.day_of_week, from: open, to: close });
+    else {
+      segments.push({ day: h.day_of_week, from: open, to: 1440 });
+      if (close > 0) segments.push({ day: (h.day_of_week + 1) % 7, from: 0, to: close });
+    }
+  }
+  const order = [1, 2, 3, 4, 5, 6, 0];
+  if (hours.length === 0) return null;
+  return (
+    <div className="mb-5 space-y-1.5" aria-hidden>
+      {order.map((day) => (
+        <div key={day} className="flex items-center gap-3">
+          <span className="w-10 shrink-0 text-xs text-ink-500 capitalize">{labels[day].slice(0, 3)}</span>
+          <div className="relative h-5 flex-1 rounded-md bg-ink-100">
+            {segments
+              .filter((seg) => seg.day === day)
+              .map((seg, i) => (
+                <span
+                  key={i}
+                  className="absolute inset-y-0 rounded-md bg-brand"
+                  style={{ left: `${(seg.from / 1440) * 100}%`, width: `${((seg.to - seg.from) / 1440) * 100}%` }}
+                />
+              ))}
+          </div>
+        </div>
+      ))}
+      <div className="num flex justify-between pl-[3.25rem] text-[10px] text-ink-500">
+        <span>00</span>
+        <span>06</span>
+        <span>12</span>
+        <span>18</span>
+        <span>24</span>
+      </div>
+    </div>
   );
 }

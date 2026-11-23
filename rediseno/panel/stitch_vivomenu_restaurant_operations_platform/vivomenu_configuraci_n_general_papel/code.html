@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-background": "#e8e1dd", "on-primary": "#093827", "primary-container": "#1f4a38", "surface-container": "#221f1d", "on-tertiary-fixed": "#341100", "secondary-fixed": "#ffdcbe", "error": "#ffb4ab", "outline": "#8b938d", "tertiary-fixed-dim": "#ffb692", "surface-dim": "#151311", "on-error": "#690005", "secondary": "#ffb871", "on-tertiary": "#552000", "surface-variant": "#373432", "surface-container-low": "#1d1b19", "surface-bright": "#3c3936", "on-primary-container": "#8cb9a2", "primary": "#a3d1b9", "primary-fixed-dim": "#a3d1b9", "on-tertiary-container": "#fb945e", "outline-variant": "#414944", "on-primary-fixed": "#002114", "tertiary-fixed": "#ffdbcb", "error-container": "#93000a", "surface-container-highest": "#373432", "secondary-fixed-dim": "#ffb871", "on-tertiary-fixed-variant": "#793100", "secondary-container": "#995900", "tertiary-container": "#722d00", "on-secondary-fixed-variant": "#6a3c00", "on-secondary": "#4a2800", "surface-container-high": "#2c2927", "tertiary": "#ffb692", "surface": "#151311", "on-primary-fixed-variant": "#244f3c", "inverse-on-surface": "#33302d", "on-secondary-container": "#ffe3cc", "primary-fixed": "#beedd4", "on-secondary-fixed": "#2d1600", "on-surface-variant": "#c0c8c2", "on-error-container": "#ffdad6", "surface-tint": "#a3d1b9", "on-surface": "#e8e1dd", "background": "#151311", "surface-container-lowest": "#100e0c", "inverse-surface": "#e8e1dd", "inverse-primary": "#3c6753" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-kds": "1.5rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "space-md": "1rem", "space-xl": "2.5rem", "margin": "1.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-xs": "0.25rem" }, "fontFamily": { "label-lg": [ "Geist" ], "body-lg": [ "Geist" ], "headline-lg": [ "Anton" ], "headline-sm": [ "Anton" ], "body-md": [ "Geist" ], "data-mono-md": [ "JetBrains Mono" ], "label-md": [ "Geist" ], "headline-md": [ "Anton" ], "headline-lg-mobile": [ "Anton" ], "headline-xl-mobile": [ "Anton" ], "data-mono-lg": [ "JetBrains Mono" ], "body-sm": [ "Geist" ], "headline-xl": [ "Anton" ], "data-mono-sm": [ "JetBrains Mono" ] }, "fontSize": { "label-lg": [ "14px", { "lineHeight": "20px", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "headline-lg": [ "40px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-sm": [ "20px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "400" } ], "body-md": [ "15px", { "lineHeight": "22px", "fontWeight": "400" } ], "data-mono-md": [ "14px", { "lineHeight": "18px", "fontWeight": "500" } ], "label-md": [ "12px", { "lineHeight": "16px", "fontWeight": "600" } ], "headline-md": [ "28px", { "lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-lg-mobile": [ "28px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-xl-mobile": [ "36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "data-mono-lg": [ "18px", { "lineHeight": "22px", "fontWeight": "600" } ], "body-sm": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-xl": [ "56px", { "lineHeight": "60px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "data-mono-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ] } } } };</script></head><body class="bg-surface-container-lowest font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.6)]"><div class="h-16 w-full px-gutter-kds flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface">BURGER HOUSE</span><span class="font-label-md text-label-md uppercase px-space-sm py-0.5 rounded-full bg-primary-container text-on-primary-container tracking-wider flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>ABIERTO</span></div><div class="h-6 w-px bg-surface-variant hidden sm:block"></div><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant uppercase hidden md:inline-block tracking-tight">TURNO NOCHE #42</span></div><nav class="flex items-center gap-space-xs p-1 bg-surface-container-low rounded-lg" data-active-classes="bg-primary-container text-on-primary-container font-label-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="comandas" href="#">COMANDAS</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="caja" href="#">CAJA</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="salon" href="#">SALÓN</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="arqueo" href="#">ARQUEO</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-1.5 rounded-lg"><span class="font-data-mono-lg text-data-mono-lg text-secondary font-semibold">21:34</span><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">TUC</span></div><div class="flex items-center gap-space-xs"><button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Sonido activado" type="button"><span class="material-symbols-outlined text-[20px] text-on-surface">volume_up</span></button><button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-primary transition-colors" title="Conexión Push en vivo" type="button"><span class="material-symbols-outlined text-[20px] text-primary">sync_saved_locally</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full bg-[#F1EBDD] text-[#241B14] py-space-lg px-margin sm:px-gutter-kds lg:px-margin-desktop selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Top System Breadcrumb & Page Meta -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md pb-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs font-data-mono-sm text-data-mono-sm uppercase text-[#756553] tracking-widest">
+<span class="hover:underline cursor-pointer">SISTEMA</span>
+<span>·</span>
+<span>CONFIGURACIÓN DEL LOCAL</span>
+<span>/</span>
+<span class="text-[#241B14] font-semibold">SUCURSAL CENTRO</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg tracking-normal uppercase text-[#241B14]">
+          CONFIGURACIÓN DEL LOCAL
+        </h1>
+<p class="font-body-md text-body-md text-[#55473B] max-w-2xl">
+          Ajustes de identidad gráfica, canales de despacho, logística tucumana, integración financiera y terminales térmicas.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm bg-[#FAF6EE] px-space-md py-space-sm rounded-lg shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-[#1F4A38] animate-pulse"></span>
+<div class="flex flex-col sm:flex-row sm:items-center gap-x-space-sm font-data-mono-sm text-data-mono-sm text-[#382F26]">
+<span class="font-semibold text-[#1F4A38]">BURGER HOUSE</span>
+<span class="hidden sm:inline text-[#B4A493]">·</span>
+<span>CUIT 30-71649201-4</span>
+<span class="hidden sm:inline text-[#B4A493]">·</span>
+<span class="text-[#1F4A38] uppercase font-semibold">CONEXIÓN ESTABLE</span>
+</div>
+</div>
+</div>
+<!-- Main Workspace Layout: Anchored Sidebar + Scrollable Configuration Sections -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Sub-nav Navigation Rail (Sticky) -->
+<aside class="lg:col-span-3 sticky top-20 z-20">
+<nav class="bg-[#FAF6EE] rounded-xl p-space-sm shadow-md flex flex-col gap-1 text-[#241B14]" id="settings-sidebar">
+<a class="flex items-center justify-between px-space-md py-3 rounded-lg bg-[#1F4A38] text-[#FAF6EE] font-label-lg text-label-lg transition-all group" href="#seccion-imagen">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+<span>Imagen del local</span>
+</div>
+<span class="w-1.5 h-1.5 rounded-full bg-[#a3d1b9]"></span>
+</a>
+<a class="flex items-center justify-between px-space-md py-3 rounded-lg hover:bg-[#E8E0D0] text-[#42362C] font-label-lg text-label-lg transition-colors group" href="#seccion-entrega">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-[#756553] group-hover:text-[#241B14]">local_shipping</span>
+<span>Entrega y pago</span>
+</div>
+</a>
+<a class="flex items-center justify-between px-space-md py-3 rounded-lg hover:bg-[#E8E0D0] text-[#42362C] font-label-lg text-label-lg transition-colors group" href="#seccion-zonas">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-[#756553] group-hover:text-[#241B14]">pin_drop</span>
+<span>Zonas delivery</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm bg-[#E8E0D0] px-2 py-0.5 rounded text-[#241B14] font-semibold">3 zonas</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-3 rounded-lg hover:bg-[#E8E0D0] text-[#42362C] font-label-lg text-label-lg transition-colors group" href="#seccion-horarios">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-[#756553] group-hover:text-[#241B14]">schedule</span>
+<span>Horarios</span>
+</div>
+<span class="font-label-md text-label-md bg-[#1F4A38]/15 text-[#1F4A38] px-2 py-0.5 rounded uppercase">Abierto hoy</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-3 rounded-lg hover:bg-[#E8E0D0] text-[#42362C] font-label-lg text-label-lg transition-colors group" href="#seccion-mercadopago">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-[#F0A04B]">payments</span>
+<span>Mercado Pago</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm bg-[#F0A04B]/20 text-[#8C4A00] font-semibold px-2 py-0.5 rounded animate-pulse">Pendiente</span>
+</a>
+<a class="flex items-center justify-between px-space-md py-3 rounded-lg hover:bg-[#E8E0D0] text-[#42362C] font-label-lg text-label-lg transition-colors group" href="#seccion-impresion">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-[#756553] group-hover:text-[#241B14]">receipt_long</span>
+<span>Impresión</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-[#756553]">80mm</span>
+</a>
+</nav>
+<!-- Kitchen Advice Card -->
+<div class="mt-space-md p-space-md rounded-xl bg-[#FAF6EE] shadow-sm flex flex-col gap-space-xs text-[#55473B]">
+<div class="flex items-center gap-space-xs text-[#1F4A38] font-label-md text-label-md uppercase">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Consejo de Plancha</span>
+</div>
+<p class="font-body-sm text-body-sm">
+            Los cambios en tiempos de preparación impactan inmediatamente en la comanda del cadete y los clientes en espera.
+          </p>
+</div>
+</aside>
+<!-- Scrollable Settings Workflows -->
+<div class="lg:col-span-9 flex flex-col gap-space-xl">
+<!-- ========================================== -->
+<!-- 1. SECCIÓN: Imagen del Local               -->
+<!-- ========================================== -->
+<section class="bg-[#FAF6EE] rounded-xl p-space-lg sm:p-space-xl shadow-md flex flex-col gap-space-lg scroll-mt-24" id="seccion-imagen">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm">
+<div>
+<div class="font-data-mono-sm text-data-mono-sm uppercase text-[#756553]">SECCIÓN 01 / IDENTIDAD</div>
+<h2 class="font-headline-md text-headline-md text-[#241B14] uppercase">IMAGEN DEL LOCAL Y CARTA MÓVIL</h2>
+<p class="font-body-md text-body-md text-[#55473B]">Visualización pública de tu local para comensales que escanean el QR o piden por la web.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-data-mono-sm text-data-mono-sm text-[#1F4A38] font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+                Guardado hace 12m
+              </span>
+<button class="px-space-md py-2 rounded-lg bg-[#1F4A38] text-[#FAF6EE] font-label-lg text-label-lg hover:bg-[#265C46] transition-transform active:translate-y-0.5 shadow-sm" type="button">
+                Guardar imagen
+              </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg">
+<!-- Left Controls: Assets & Palette -->
+<div class="md:col-span-7 flex flex-col gap-space-md">
+<!-- Logo Upload Box -->
+<div class="bg-[#F1EBDD] p-space-md rounded-xl flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-16 h-16 rounded-full bg-[#1F4A38] text-[#FAF6EE] flex items-center justify-center font-headline-md text-headline-md shadow-sm shrink-0">
+                    BH
+                  </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-[#241B14]">Isotipo / Emblema principal</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#756553]">SVG, PNG transparente · Máx 2MB</span>
+</div>
+</div>
+<button class="px-space-md py-2 bg-[#FAF6EE] hover:bg-[#E8E0D0] text-[#241B14] font-label-lg text-label-lg rounded-lg shadow-sm" type="button">
+                  Cambiar logo
+                </button>
+</div>
+<!-- Banner Upload Box -->
+<div class="bg-[#F1EBDD] p-space-md rounded-xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-lg text-label-lg text-[#241B14]">Foto de portada / Banner de carta</span>
+<p class="font-data-mono-sm text-data-mono-sm text-[#756553]">Relación recomendada 16:9 (1920×1080px)</p>
+</div>
+<button class="px-space-md py-2 bg-[#FAF6EE] hover:bg-[#E8E0D0] text-[#241B14] font-label-lg text-label-lg rounded-lg shadow-sm" type="button">
+                    Reemplazar
+                  </button>
+</div>
+<div class="w-full h-36 rounded-lg overflow-hidden relative shadow-inner">
+<img class="w-full h-full object-cover" data-alt="A sizzling artisan smash burger with melted cheddar cheese, crispy panceta, and caramelized onions on a brioche bun resting on a hot cast iron grill surface with warm rustic kitchen lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARl1cjCmqKgNF7a8gZBEBgxwpVaI1xYUbOT9Qc83mRfJcf_9ElyBab8BaK9dfcvg9uClSe1xjUGd5dYQaZdwc2vljGjEZfFyhmJhWek9vTyIZuEXrZgh9re3WutrlohDTFvvV0q2_sJ24_yyLlz60d3D2EoBzr7fouOf9b9zD8Id0-GrRZR9Gf6lXsO8glNQ_8huxiZvM6HHehTkpEyy7mlBO-cM8u7ckG_HsaIPuG"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#241B14]/80 via-transparent to-transparent flex items-end p-space-sm">
+<span class="font-data-mono-sm text-data-mono-sm text-[#FAF6EE] uppercase tracking-wider">Portada_BurgerHouse_Verano2025.webp</span>
+</div>
+</div>
+</div>
+<!-- Color de Marca Palette Selector -->
+<div class="bg-[#F1EBDD] p-space-md rounded-xl flex flex-col gap-space-sm">
+<label class="font-label-lg text-label-lg text-[#241B14]">Color de marca (Botones y destacados)</label>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full bg-[#1F4A38] shadow-md ring-2 ring-offset-2 ring-[#1F4A38] flex items-center justify-center text-[#FAF6EE]" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-[#8F2314] shadow-md hover:scale-105 transition-transform" title="Rojo Brasa (#8F2314)" type="button"></button>
+<button class="w-10 h-10 rounded-full bg-[#B45309] shadow-md hover:scale-105 transition-transform" title="Mostaza Tostada (#B45309)" type="button"></button>
+<button class="w-10 h-10 rounded-full bg-[#241B14] shadow-md hover:scale-105 transition-transform" title="Carbón Puro (#241B14)" type="button"></button>
+</div>
+<div class="flex items-center gap-2 bg-[#FAF6EE] px-3 py-1.5 rounded-lg shadow-sm">
+<span class="w-4 h-4 rounded-full bg-[#1F4A38]"></span>
+<span class="font-data-mono-md text-data-mono-md font-semibold text-[#241B14]">#1F4A38</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#756553]">(Verde Botella)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Preview: Live Mobile Phone Mockup -->
+<div class="md:col-span-5 flex flex-col items-center justify-center">
+<span class="font-data-mono-sm text-data-mono-sm uppercase text-[#756553] mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">smartphone</span>
+                VISTA PREVIA EN VIVO (MÓVIL)
+              </span>
+<div class="w-64 bg-[#FAF6EE] rounded-3xl shadow-xl overflow-hidden p-2 bg-gradient-to-b from-[#241B14] to-[#151311]">
+<div class="w-full bg-[#FAF6EE] rounded-2xl overflow-hidden flex flex-col text-[#241B14]">
+<!-- Mobile Cover -->
+<div class="w-full h-24 relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Top view of gourmet double cheese smash burgers and golden french fries served on greaseproof thermal paper with rustic wood ambiance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCut05DSBLaPxiiRGwv8fMg3esls6Mk57r9-jKQyT50ZhaIuMjWx404Z_IaBuTC5XgObCTxzxHem5ivskkgqsf-BVtbxtFYW2y6oH7fc-KD2eKfHDOVRcaDlcVFh_v_bcc8vGsHHCGHKQyCGCrupyi3ELaMLoWb1-zh09aGPT8mGZU9alGe9jC376_xc9rjQEvAduk0QX0YOwMjgLHUAIFoAqDvOgGv-UzLDUmgLkV0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#FAF6EE] via-transparent to-black/20"></div>
+</div>
+<!-- Mobile Brand Header -->
+<div class="px-3 pb-3 flex flex-col items-center text-center -mt-8 relative z-10">
+<div class="w-14 h-14 rounded-full bg-[#1F4A38] text-[#FAF6EE] flex items-center justify-center font-headline-sm text-headline-sm shadow-md ring-4 ring-[#FAF6EE]">
+                      BH
+                    </div>
+<h3 class="font-headline-sm text-headline-sm text-[#241B14] mt-1 tracking-tight">BURGER HOUSE</h3>
+<div class="flex items-center gap-1 mt-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#1F4A38]"></span>
+<span class="font-label-md text-label-md text-[#1F4A38] uppercase font-semibold">ABIERTO AHORA</span>
+</div>
+<div class="flex items-center gap-2 mt-2 font-data-mono-sm text-data-mono-sm text-[#55473B]">
+<span class="flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px] text-[#756553]">timer</span>
+                        25-35 min
+                      </span>
+<span>·</span>
+<span class="flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px] text-[#756553]">location_on</span>
+                        S.M. de Tucumán
+                      </span>
+</div>
+<!-- Mock Menu Button -->
+<div class="w-full mt-3 py-1.5 bg-[#1F4A38] text-[#FAF6EE] rounded font-label-md text-label-md uppercase tracking-wider">
+                      Ver carta digital
+                    </div>
+</div>
+<!-- Mock Category Tab -->
+<div class="bg-[#F1EBDD] px-3 py-2 flex justify-between font-data-mono-sm text-data-mono-sm text-[#55473B]">
+<span class="font-semibold text-[#1F4A38]">Smash Burgers</span>
+<span>Papas &amp; Sides</span>
+<span>Bebidas</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- 2. SECCIÓN: Entrega y Pago                 -->
+<!-- ========================================== -->
+<section class="bg-[#FAF6EE] rounded-xl p-space-lg sm:p-space-xl shadow-md flex flex-col gap-space-lg scroll-mt-24" id="seccion-entrega">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm">
+<div>
+<div class="font-data-mono-sm text-data-mono-sm uppercase text-[#756553]">SECCIÓN 02 / OPERACIONES</div>
+<h2 class="font-headline-md text-headline-md text-[#241B14] uppercase">ENTREGA, DESPACHO Y COBRO DIRECTO</h2>
+<p class="font-body-md text-body-md text-[#55473B]">Parámetros operativos de la cocina y datos bancarios para transferencia inmediata.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-[#1F4A38] text-[#FAF6EE] font-label-lg text-label-lg hover:bg-[#265C46] transition-transform active:translate-y-0.5 shadow-sm" type="button">
+                Guardar entrega y pago
+              </button>
+</div>
+</div>
+<!-- Operative Inputs Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-[#241B14] flex items-center justify-between">
+<span>Pedido mínimo para despacho</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#756553]">ARS ($)</span>
+</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 font-data-mono-lg text-data-mono-lg text-[#756553]">$</span>
+<input class="w-full h-12 pl-8 pr-4 bg-[#F1EBDD] text-[#241B14] rounded-lg font-data-mono-lg text-data-mono-lg focus:outline-none focus:ring-2 focus:ring-[#1F4A38] shadow-inner" type="text" value="8.000"/>
+</div>
+<span class="font-body-sm text-body-sm text-[#756553]">Pedidos inferiores no habilitan la cadetería a domicilio.</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-[#241B14] flex items-center justify-between">
+<span>Tiempo base de preparación en plancha</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#756553]">Minutos</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-12 px-4 bg-[#F1EBDD] text-[#241B14] rounded-lg font-data-mono-lg text-data-mono-lg focus:outline-none focus:ring-2 focus:ring-[#1F4A38] shadow-inner" type="number" value="25"/>
+<span class="absolute right-4 font-data-mono-md text-data-mono-md text-[#756553]">minutos</span>
+</div>
+<span class="font-body-sm text-body-sm text-[#756553]">Aparece reflejado en vivo en el ticket impreso y la app.</span>
+</div>
+</div>
+<!-- Modos de Despacho Toggles -->
+<div class="bg-[#F1EBDD] p-space-md rounded-xl flex flex-col gap-space-sm">
+<span class="font-label-lg text-label-lg text-[#241B14]">Canales de despacho habilitados</span>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<label class="flex items-center gap-3 p-3 bg-[#FAF6EE] rounded-lg shadow-sm cursor-pointer select-none">
+<input checked="" class="w-5 h-5 accent-[#1F4A38] rounded cursor-pointer" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-[#241B14]">Delivery propio</span>
+<span class="font-body-sm text-body-sm text-[#756553]">Con flota de cadetes</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-3 bg-[#FAF6EE] rounded-lg shadow-sm cursor-pointer select-none">
+<input checked="" class="w-5 h-5 accent-[#1F4A38] rounded cursor-pointer" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-[#241B14]">Retiro en mostrador</span>
+<span class="font-body-sm text-body-sm text-[#756553]">Take-away Centro</span>
+</div>
+</label>
+<label class="flex items-center gap-3 p-3 bg-[#FAF6EE] rounded-lg shadow-sm cursor-pointer select-none">
+<input checked="" class="w-5 h-5 accent-[#1F4A38] rounded cursor-pointer" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-[#241B14]">Salón con comanda QR</span>
+<span class="font-body-sm text-body-sm text-[#756553]">Mesas 01 a 24</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Datos Bancarios Card -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-[#241B14] uppercase">Transferencia bancaria directa (Sin comisiones)</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#1F4A38]">Mostrado al cerrar el pedido</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-data-mono-sm text-data-mono-sm text-[#756553]">ALIAS REGISTRADO</label>
+<div class="relative flex items-center">
+<input class="w-full h-11 px-3 bg-[#F1EBDD] text-[#241B14] font-data-mono-md text-data-mono-md font-semibold rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1F4A38]" type="text" value="BURGERHOUSE.TUC.MP"/>
+<button class="absolute right-2 px-2 py-1 text-data-mono-sm font-data-mono-sm text-[#1F4A38] hover:bg-[#E8E0D0] rounded" type="button">Copiar</button>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-data-mono-sm text-data-mono-sm text-[#756553]">CBU / CVU BANCARIO</label>
+<input class="w-full h-11 px-3 bg-[#F1EBDD] text-[#241B14] font-data-mono-md text-data-mono-md rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1F4A38]" type="text" value="0000003100049281726481"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-data-mono-sm text-data-mono-sm text-[#756553]">TITULAR DE LA CUENTA</label>
+<input class="w-full h-11 px-3 bg-[#F1EBDD] text-[#241B14] font-data-mono-md text-data-mono-md rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1F4A38]" type="text" value="BURGER HOUSE S.R.L."/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-data-mono-sm text-data-mono-sm text-[#756553]">ENTIDAD RECEPTORA</label>
+<input class="w-full h-11 px-3 bg-[#F1EBDD] text-[#241B14] font-body-md text-body-md rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1F4A38]" type="text" value="Mercado Pago / Banco Galicia"/>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- 3. SECCIÓN: Zonas de Delivery              -->
+<!-- ========================================== -->
+<section class="bg-[#FAF6EE] rounded-xl p-space-lg sm:p-space-xl shadow-md flex flex-col gap-space-lg scroll-mt-24" id="seccion-zonas">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm">
+<div>
+<div class="font-data-mono-sm text-data-mono-sm uppercase text-[#756553]">SECCIÓN 03 / LOGÍSTICA URBANA</div>
+<h2 class="font-headline-md text-headline-md text-[#241B14] uppercase">ZONAS DE DELIVERY · SAN MIGUEL DE TUCUMÁN</h2>
+<p class="font-body-md text-body-md text-[#55473B]">Tarifas fijas de cadetería por área geográfica y radio de entrega.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-[#FAF6EE] hover:bg-[#E8E0D0] text-[#241B14] font-label-lg text-label-lg shadow-sm" type="button">
+                + Nueva zona
+              </button>
+<button class="px-space-md py-2 rounded-lg bg-[#1F4A38] text-[#FAF6EE] font-label-lg text-label-lg hover:bg-[#265C46] transition-transform active:translate-y-0.5 shadow-sm" type="button">
+                Guardar zonas
+              </button>
+</div>
+</div>
+<!-- Split: Zones List & Stylized Warm Paper Cartography Map -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-stretch">
+<!-- Zones List -->
+<div class="lg:col-span-5 flex flex-col gap-space-sm justify-between">
+<div class="flex flex-col gap-space-sm">
+<!-- Zone 1 -->
+<div class="p-space-md bg-[#F1EBDD] rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-start gap-3">
+<span class="w-3.5 h-3.5 rounded-full bg-[#1F4A38] mt-1 shrink-0"></span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-[#241B14]">Zona 1 · Barrio Norte / Centro</span>
+<span class="font-body-sm text-body-sm text-[#756553]">Radio 2.5 km · Demora: 15-20 min</span>
+</div>
+</div>
+<span class="font-data-mono-lg text-data-mono-lg font-bold text-[#1F4A38]">$1.500</span>
+</div>
+<!-- Zone 2 -->
+<div class="p-space-md bg-[#F1EBDD] rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-start gap-3">
+<span class="w-3.5 h-3.5 rounded-full bg-[#B45309] mt-1 shrink-0"></span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-[#241B14]">Zona 2 · Barrio Sur / Ciudadela</span>
+<span class="font-body-sm text-body-sm text-[#756553]">Radio 4.5 km · Demora: 20-30 min</span>
+</div>
+</div>
+<span class="font-data-mono-lg text-data-mono-lg font-bold text-[#B45309]">$1.800</span>
+</div>
+<!-- Zone 3 -->
+<div class="p-space-md bg-[#F1EBDD] rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-start gap-3">
+<span class="w-3.5 h-3.5 rounded-full bg-[#8F2314] mt-1 shrink-0"></span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-[#241B14]">Zona 3 · Yerba Buena / Marcos Paz</span>
+<span class="font-body-sm text-body-sm text-[#756553]">Corredor Aconquija · Demora: 35-45 min</span>
+</div>
+</div>
+<span class="font-data-mono-lg text-data-mono-lg font-bold text-[#8F2314]">$3.000</span>
+</div>
+</div>
+<!-- Cadete Operational Warning Note -->
+<div class="p-space-sm bg-[#FAF6EE] rounded-lg text-[#55473B] font-body-sm text-body-sm flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#756553] shrink-0">info</span>
+<span>Los pedidos fuera de este polígono se cancelan automáticamente avisándole al cliente con WhatsApp directo.</span>
+</div>
+</div>
+<!-- Warm Paper Cartography Map Graphic -->
+<div class="lg:col-span-7 bg-[#E8E0D0] rounded-xl p-space-md flex flex-col justify-between shadow-inner relative overflow-hidden min-h-[300px]">
+<!-- SVG Schematic Map of San Miguel de Tucumán -->
+<svg class="w-full h-full text-[#756553]/40 stroke-current" fill="none" viewbox="0 0 500 320">
+<!-- Grid Lines (Streets & Avenidas) -->
+<path d="M 50 40 L 450 40 M 50 90 L 450 90 M 50 140 L 450 140 M 50 190 L 450 190 M 50 240 L 450 240 M 50 290 L 450 290" stroke-dasharray="2,4" stroke-width="1"></path>
+<path d="M 90 20 L 90 300 M 150 20 L 150 300 M 210 20 L 210 300 M 270 20 L 270 300 M 330 20 L 330 300 M 390 20 L 390 300" stroke-dasharray="2,4" stroke-width="1"></path>
+<!-- Major Avenues (Thick Lines) -->
+<!-- Av. Mate de Luna -->
+<path d="M 30 160 L 470 160" stroke="#55473B" stroke-width="2.5"></path>
+<!-- Av. Avellaneda / Sarmiento -->
+<path d="M 270 20 L 270 300" stroke="#55473B" stroke-width="2.5"></path>
+<!-- Polygons for Delivery Zones -->
+<!-- Zona 1: Barrio Norte / Centro (Verde Botella) -->
+<polygon fill="#1F4A38" fill-opacity="0.25" points="210,100 330,100 330,190 210,190" stroke="#1F4A38" stroke-width="2"></polygon>
+<!-- Zona 2: Barrio Sur / Ciudadela (Mostaza) -->
+<polygon fill="#B45309" fill-opacity="0.2" points="150,190 330,190 310,270 170,270" stroke="#B45309" stroke-width="2"></polygon>
+<!-- Zona 3: Hacia Yerba Buena (Rojo) -->
+<polygon fill="#8F2314" fill-opacity="0.18" points="50,120 180,120 180,210 50,210" stroke="#8F2314" stroke-dasharray="4,4" stroke-width="2"></polygon>
+<!-- Landmark Marker: Plaza Independencia -->
+<circle cx="270" cy="160" fill="#241B14" r="5"></circle>
+<circle cx="270" cy="160" r="10" stroke="#241B14" stroke-width="1.5"></circle>
+<!-- Local Marker: Burger House Sucursal Centro -->
+<circle cx="285" cy="145" fill="#1F4A38" r="4"></circle>
+<rect fill="#1F4A38" height="16" rx="3" width="72" x="295" y="138"></rect>
+</svg>
+<!-- Map Overlay Legend Labels -->
+<div class="absolute top-4 left-4 bg-[#FAF6EE]/90 backdrop-blur-sm px-2.5 py-1 rounded shadow-sm flex flex-col font-data-mono-sm text-data-mono-sm text-[#241B14]">
+<span class="font-bold text-[11px] uppercase">PLANO URBANO OPERATIVO</span>
+<span class="text-[10px] text-[#756553]">S.M. DE TUCUMÁN</span>
+</div>
+<div class="absolute bottom-4 right-4 bg-[#FAF6EE]/90 backdrop-blur-sm px-3 py-1.5 rounded shadow-sm flex items-center gap-3 font-data-mono-sm text-data-mono-sm">
+<span class="flex items-center gap-1 text-[#1F4A38] font-semibold">
+<span class="w-2 h-2 rounded-full bg-[#1F4A38]"></span>
+                  Local Centro (Calle 25 de Mayo)
+                </span>
+<span class="text-[#756553]">·</span>
+<span class="text-[#55473B]">Plaza Indep. (Eje Cero)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- 4. SECCIÓN: Horarios de Atención           -->
+<!-- ========================================== -->
+<section class="bg-[#FAF6EE] rounded-xl p-space-lg sm:p-space-xl shadow-md flex flex-col gap-space-lg scroll-mt-24" id="seccion-horarios">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm">
+<div>
+<div class="font-data-mono-sm text-data-mono-sm uppercase text-[#756553]">SECCIÓN 04 / TURNOS</div>
+<h2 class="font-headline-md text-headline-md text-[#241B14] uppercase">HORARIOS DE ATENCIÓN Y TRASNOCHE</h2>
+<p class="font-body-md text-body-md text-[#55473B]">Vigencia de recepción automática de pedidos en caja y comanda online.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-[#1F4A38] text-[#FAF6EE] font-label-lg text-label-lg hover:bg-[#265C46] transition-transform active:translate-y-0.5 shadow-sm" type="button">
+                Guardar horarios
+              </button>
+</div>
+</div>
+<!-- Weekdays Grid -->
+<div class="flex flex-col gap-space-xs">
+<!-- Lunes -->
+<div class="p-space-sm px-space-md bg-[#F1EBDD] rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 opacity-70">
+<span class="font-label-lg text-label-lg text-[#241B14] w-36">Lunes</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#8C4A00] uppercase font-semibold bg-[#F0A04B]/20 px-2.5 py-0.5 rounded w-fit">CERRADO (FRANCO GENERAL)</span>
+<span class="font-body-sm text-body-sm text-[#756553]">Sin atención en local ni delivery</span>
+</div>
+<!-- Martes a Jueves -->
+<div class="p-space-sm px-space-md bg-[#FAF6EE] rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+<span class="font-label-lg text-label-lg text-[#241B14] w-36">Martes a Jueves</span>
+<div class="flex items-center gap-space-sm font-data-mono-md text-data-mono-md text-[#241B14]">
+<span class="bg-[#F1EBDD] px-3 py-1 rounded font-semibold">20:00</span>
+<span>a</span>
+<span class="bg-[#F1EBDD] px-3 py-1 rounded font-semibold">00:30</span>
+</div>
+<span class="font-label-md text-label-md text-[#1F4A38] uppercase">Turno Regular</span>
+</div>
+<!-- Viernes -->
+<div class="p-space-sm px-space-md bg-[#FAF6EE] rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+<div class="flex items-center gap-2 w-36">
+<span class="font-label-lg text-label-lg text-[#241B14]">Viernes</span>
+<span class="w-2 h-2 rounded-full bg-[#F0A04B]"></span>
+</div>
+<div class="flex items-center gap-space-sm font-data-mono-md text-data-mono-md text-[#241B14]">
+<span class="bg-[#F1EBDD] px-3 py-1 rounded font-semibold">20:00</span>
+<span>a</span>
+<span class="bg-[#F1EBDD] px-3 py-1 rounded font-semibold">02:00</span>
+<span class="font-data-mono-sm text-data-mono-sm bg-[#1F4A38] text-[#FAF6EE] px-2 py-0.5 rounded font-bold">+1 DÍA</span>
+</div>
+<span class="font-label-md text-label-md text-[#8C4A00] uppercase font-semibold">Trasnochador</span>
+</div>
+<!-- Sábado -->
+<div class="p-space-sm px-space-md bg-[#FAF6EE] rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+<div class="flex items-center gap-2 w-36">
+<span class="font-label-lg text-label-lg text-[#241B14]">Sábado</span>
+<span class="w-2 h-2 rounded-full bg-[#F0A04B]"></span>
+</div>
+<div class="flex items-center gap-space-sm font-data-mono-md text-data-mono-md text-[#241B14]">
+<span class="bg-[#F1EBDD] px-3 py-1 rounded font-semibold">20:00</span>
+<span>a</span>
+<span class="bg-[#F1EBDD] px-3 py-1 rounded font-semibold">02:30</span>
+<span class="font-data-mono-sm text-data-mono-sm bg-[#1F4A38] text-[#FAF6EE] px-2 py-0.5 rounded font-bold">+1 DÍA</span>
+</div>
+<span class="font-label-md text-label-md text-[#8C4A00] uppercase font-semibold">Pico Máximo</span>
+</div>
+<!-- Domingo -->
+<div class="p-space-sm px-space-md bg-[#FAF6EE] rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+<span class="font-label-lg text-label-lg text-[#241B14] w-36">Domingo</span>
+<div class="flex items-center gap-space-sm font-data-mono-md text-data-mono-md text-[#241B14]">
+<span class="bg-[#F1EBDD] px-3 py-1 rounded font-semibold">20:00</span>
+<span>a</span>
+<span class="bg-[#F1EBDD] px-3 py-1 rounded font-semibold">00:00</span>
+</div>
+<span class="font-label-md text-label-md text-[#1F4A38] uppercase">Cierre Dominical</span>
+</div>
+</div>
+<!-- Visual Timeline Representation -->
+<div class="bg-[#F1EBDD] p-space-md rounded-xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-[#241B14]">VENTANA HORARIA VISUAL (TRASNOCHE CRUZA 00:00)</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#756553]">Eje continuo 18:00 a 03:00</span>
+</div>
+<!-- Timeline graphic bar -->
+<div class="w-full relative py-4">
+<!-- Background ruler track -->
+<div class="w-full h-3 bg-[#E8E0D0] rounded-full overflow-hidden relative">
+<!-- Service Window (Viernes/Sábado) -->
+<div class="absolute left-[22%] w-[68%] h-full bg-[#1F4A38] rounded-full"></div>
+</div>
+<!-- Midnight Vertical Indicator Line -->
+<div class="absolute top-0 left-[66.6%] bottom-0 flex flex-col items-center">
+<div class="h-full w-0.5 bg-[#8F2314] stroke-dashed"></div>
+<span class="font-data-mono-sm text-data-mono-sm text-[#8F2314] font-bold mt-1 bg-[#FAF6EE] px-1 rounded shadow-sm">00:00 MEDIANOCHE</span>
+</div>
+<!-- Hour Ticks -->
+<div class="flex justify-between font-data-mono-sm text-data-mono-sm text-[#756553] mt-3 px-1">
+<span>18:00</span>
+<span>20:00 (Apertura)</span>
+<span>22:00</span>
+<span class="text-[#8F2314] font-semibold">00:00</span>
+<span>02:30 (Cierre)</span>
+<span>03:30</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- 5. SECCIÓN: Mercado Pago                   -->
+<!-- ========================================== -->
+<section class="bg-[#FAF6EE] rounded-xl p-space-lg sm:p-space-xl shadow-md flex flex-col gap-space-lg scroll-mt-24" id="seccion-mercadopago">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm">
+<div>
+<div class="font-data-mono-sm text-data-mono-sm uppercase text-[#756553]">SECCIÓN 05 / COBROS DIGITALES</div>
+<h2 class="font-headline-md text-headline-md text-[#241B14] uppercase">INTEGRACIÓN MERCADO PAGO</h2>
+<p class="font-body-md text-body-md text-[#55473B]">Cobro con tarjeta de débito, crédito y dinero en cuenta con acreditación directa.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-[#1F4A38] text-[#FAF6EE] font-label-lg text-label-lg hover:bg-[#265C46] transition-transform active:translate-y-0.5 shadow-sm" type="button">
+                Guardar credenciales
+              </button>
+</div>
+</div>
+<!-- Unconnected Warning Banner -->
+<div class="p-space-md rounded-xl bg-[#F0A04B]/15 flex items-start sm:items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-[#F0A04B] text-[#100E0C] flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[28px]">warning</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm uppercase text-[#8C4A00]">ESTADO: SIN CONECTAR</span>
+<span class="font-data-mono-sm text-data-mono-sm bg-[#8C4A00] text-[#FAF6EE] px-2 py-0.5 rounded font-semibold">Requiere configuración</span>
+</div>
+<span class="font-body-sm text-body-sm text-[#55473B]">No se podrán cobrar pedidos web hasta que vincules tus llaves de producción.</span>
+</div>
+</div>
+<button class="hidden sm:inline-flex px-space-md py-2 bg-[#8C4A00] hover:bg-[#6D3900] text-[#FAF6EE] rounded-lg font-label-lg text-label-lg shadow-sm" type="button">
+              Vincular cuenta
+            </button>
+</div>
+<!-- Credentials Form -->
+<div class="flex flex-col gap-space-md">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-[#241B14] flex items-center justify-between">
+<span>Access Token de Producción</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#756553]">Credenciales privadas</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-12 px-4 bg-[#F1EBDD] text-[#241B14] rounded-lg font-data-mono-md text-data-mono-md tracking-wider focus:outline-none focus:ring-2 focus:ring-[#1F4A38] shadow-inner" type="password" value="APP_USR-8492019482910482-102948-2891bca728e918"/>
+<button class="absolute right-3 p-1.5 text-[#756553] hover:text-[#241B14] rounded" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-[#241B14]">Public Key de Producción</label>
+<input class="w-full h-12 px-4 bg-[#F1EBDD] text-[#241B14] rounded-lg font-data-mono-md text-data-mono-md focus:outline-none focus:ring-2 focus:ring-[#1F4A38] shadow-inner" type="text" value="APP_USR-pub-7182948192-d928b172a"/>
+</div>
+</div>
+<!-- Rioplatense Honest Helper Note -->
+<div class="p-space-md bg-[#F1EBDD] rounded-xl flex items-start gap-space-sm text-[#382F26]">
+<span class="material-symbols-outlined text-[#1F4A38] text-[24px] shrink-0">verified</span>
+<div class="flex flex-col gap-1 font-body-md text-body-md">
+<span class="font-bold text-[#1F4A38]">Nota clara y sin rodeos:</span>
+<p>
+                Conectá tu cuenta de Mercado Pago para acreditar los cobros directo en tu billetera. 
+                <strong>VivoMenu no cobra comisión por transacción ni retiene un solo peso de tu dinero</strong>; 
+                las comisiones son las que tengas pactadas directamente con Mercado Pago según tus plazos de retiro.
+              </p>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- 6. SECCIÓN: Impresión de Comandas          -->
+<!-- ========================================== -->
+<section class="bg-[#FAF6EE] rounded-xl p-space-lg sm:p-space-xl shadow-md flex flex-col gap-space-lg scroll-mt-24" id="seccion-impresion">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm">
+<div>
+<div class="font-data-mono-sm text-data-mono-sm uppercase text-[#756553]">SECCIÓN 06 / HARDWARE</div>
+<h2 class="font-headline-md text-headline-md text-[#241B14] uppercase">IMPRESIÓN TÉRMICA DE COMANDAS</h2>
+<p class="font-body-md text-body-md text-[#55473B]">Configuración de impresoras físicas ESC/POS en cocina, barra y despacho.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-[#FAF6EE] hover:bg-[#E8E0D0] text-[#241B14] font-label-lg text-label-lg shadow-sm" type="button">
+                Imprimir ticket de prueba
+              </button>
+<button class="px-space-md py-2 rounded-lg bg-[#1F4A38] text-[#FAF6EE] font-label-lg text-label-lg hover:bg-[#265C46] transition-transform active:translate-y-0.5 shadow-sm" type="button">
+                Guardar hardware
+              </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg items-start">
+<!-- Hardware Settings Options -->
+<div class="md:col-span-7 flex flex-col gap-space-md">
+<!-- Paper Width Segmented Control -->
+<div class="flex flex-col gap-2">
+<label class="font-label-lg text-label-lg text-[#241B14]">Ancho de rollo térmico</label>
+<div class="grid grid-cols-2 gap-space-sm p-1 bg-[#F1EBDD] rounded-xl">
+<button class="py-2.5 rounded-lg font-data-mono-md text-data-mono-md text-[#756553] hover:text-[#241B14] transition-colors" type="button">
+                    58 mm
+                  </button>
+<button class="py-2.5 rounded-lg bg-[#1F4A38] text-[#FAF6EE] font-data-mono-md text-data-mono-md font-bold shadow-sm" type="button">
+                    80 mm (Recomendado)
+                  </button>
+</div>
+</div>
+<!-- Printing Triggers -->
+<div class="bg-[#F1EBDD] p-space-md rounded-xl flex flex-col gap-space-sm">
+<span class="font-label-lg text-label-lg text-[#241B14]">Disparadores de impresión</span>
+<div class="flex flex-col gap-space-sm">
+<label class="flex items-center gap-3 p-2 bg-[#FAF6EE] rounded-lg shadow-sm cursor-pointer">
+<input checked="" class="w-5 h-5 accent-[#1F4A38] rounded" type="checkbox"/>
+<span class="font-body-md text-body-md text-[#241B14]">Imprimir cuando el pedido sea confirmado por el cajero</span>
+</label>
+<label class="flex items-center gap-3 p-2 bg-[#FAF6EE] rounded-lg shadow-sm cursor-pointer">
+<input class="w-5 h-5 accent-[#1F4A38] rounded" type="checkbox"/>
+<span class="font-body-md text-body-md text-[#241B14]">Apenas entra el pedido (Automático sin revisar)</span>
+</label>
+<label class="flex items-center gap-3 p-2 bg-[#FAF6EE] rounded-lg shadow-sm cursor-pointer">
+<input checked="" class="w-5 h-5 accent-[#1F4A38] rounded" type="checkbox"/>
+<span class="font-body-md text-body-md text-[#241B14]">Reimprimir copia para cadete en pedidos de delivery</span>
+</label>
+</div>
+</div>
+<!-- Connection Status Pill -->
+<div class="p-space-md bg-[#FAF6EE] rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-[#1F4A38] animate-ping"></span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-[#241B14]">ESC/POS Térmica Red / USB</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#756553]">IP: 192.168.1.120:9100 · En línea</span>
+</div>
+</div>
+<button class="text-data-mono-sm font-data-mono-sm text-[#1F4A38] hover:underline" type="button">
+                  Reconectar
+                </button>
+</div>
+</div>
+<!-- Live Printed Ticket Physical Receipt Preview -->
+<div class="md:col-span-5 flex flex-col items-center">
+<span class="font-data-mono-sm text-data-mono-sm uppercase text-[#756553] mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">receipt</span>
+                VISTA PREVIA TÉRMICA REAL (80MM)
+              </span>
+<!-- Physical Comanda Ticket -->
+<div class="w-full max-w-[280px] bg-[#FAF6EE] text-[#100E0C] shadow-2xl rounded-t-sm relative font-data-mono-sm text-data-mono-sm">
+<!-- Sawtooth Top Cut Motif -->
+<div class="w-full h-2 bg-[#F1EBDD] [clip-path:polygon(0%_100%,5%_0%,10%_100%,15%_0%,20%_100%,25%_0%,30%_100%,35%_0%,40%_100%,45%_0%,50%_100%,55%_0%,60%_100%,65%_0%,70%_100%,75%_0%,80%_100%,85%_0%,90%_100%,95%_0%,100%_100%)]"></div>
+<div class="p-4 flex flex-col gap-2">
+<!-- Receipt Header -->
+<div class="flex flex-col items-center text-center">
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider text-[#100E0C]">BURGER HOUSE</span>
+<span class="text-[11px] text-[#55473B]">CALLE 25 DE MAYO 482 · TUCUMÁN</span>
+<span class="text-[11px] text-[#55473B]">CUIT: 30-71649201-4</span>
+</div>
+<!-- Perforated Line with punch circles -->
+<div class="relative py-2 flex items-center justify-between">
+<span class="w-full border-b border-dashed border-[#B4A493]"></span>
+</div>
+<!-- Order Meta -->
+<div class="flex items-center justify-between font-bold text-data-mono-md">
+<span class="font-headline-md text-headline-md leading-none text-[#100E0C]">#0148</span>
+<span class="bg-[#100E0C] text-[#FAF6EE] px-1.5 py-0.5 rounded text-[11px] uppercase">DELIVERY</span>
+</div>
+<div class="flex justify-between text-[11px] text-[#55473B]">
+<span>FECHA: 24/10/2025</span>
+<span>HORA: 21:34:10</span>
+</div>
+<div class="text-[11px] text-[#241B14] font-semibold">
+                    CADETE: JUAN PÉREZ (ZONA 1)
+                  </div>
+<!-- Divider -->
+<div class="border-b border-dashed border-[#B4A493] my-1"></div>
+<!-- Order Items -->
+<div class="flex flex-col gap-2">
+<div>
+<div class="flex justify-between font-bold text-[#100E0C]">
+<span>2× DOBLE SMASH BACON</span>
+<span>$19.600</span>
+</div>
+<div class="text-[11px] text-[#8F2314] font-semibold pl-4">
+                        * SIN MAYONESA
+                      </div>
+<div class="text-[11px] text-[#55473B] pl-4">
+                        + Extra Cheddar Fundido
+                      </div>
+</div>
+<div>
+<div class="flex justify-between font-bold text-[#100E0C]">
+<span>1× PAPAS FRITAS RÚSTICAS</span>
+<span>$4.200</span>
+</div>
+<div class="text-[11px] text-[#55473B] pl-4">
+                        Con dip barbacoa ahumada
+                      </div>
+</div>
+<div>
+<div class="flex justify-between font-bold text-[#100E0C]">
+<span>2× COCA-COLA ZERO 500ML</span>
+<span>$3.600</span>
+</div>
+</div>
+</div>
+<!-- Divider -->
+<div class="border-b border-dashed border-[#B4A493] my-1"></div>
+<!-- Financial Totals -->
+<div class="flex flex-col gap-0.5">
+<div class="flex justify-between text-[#55473B]">
+<span>SUBTOTAL COMIDA:</span>
+<span>$27.400</span>
+</div>
+<div class="flex justify-between text-[#55473B]">
+<span>CADETERÍA ZONA 1:</span>
+<span>$1.500</span>
+</div>
+<div class="flex justify-between font-bold text-data-mono-lg text-[#100E0C] pt-1">
+<span>TOTAL:</span>
+<span>$28.900</span>
+</div>
+<div class="text-[10px] text-[#55473B] text-center mt-1">
+                      PAGADO VÍA TRANSFERENCIA (ALIAS MP)
+                    </div>
+</div>
+<!-- Barcode Placeholder Graphic -->
+<div class="flex flex-col items-center mt-2 pt-2 border-t border-dashed border-[#B4A493]">
+<div class="flex gap-0.5 h-7 items-center">
+<span class="w-0.5 h-full bg-[#100E0C]"></span>
+<span class="w-1 h-full bg-[#100E0C]"></span>
+<span class="w-0.5 h-full bg-[#100E0C]"></span>
+<span class="w-1.5 h-full bg-[#100E0C]"></span>
+<span class="w-0.5 h-full bg-[#100E0C]"></span>
+<span class="w-1 h-full bg-[#100E0C]"></span>
+<span class="w-2 h-full bg-[#100E0C]"></span>
+<span class="w-0.5 h-full bg-[#100E0C]"></span>
+<span class="w-1.5 h-full bg-[#100E0C]"></span>
+<span class="w-0.5 h-full bg-[#100E0C]"></span>
+<span class="w-1 h-full bg-[#100E0C]"></span>
+<span class="w-2 h-full bg-[#100E0C]"></span>
+<span class="w-0.5 h-full bg-[#100E0C]"></span>
+</div>
+<span class="text-[9px] tracking-widest mt-0.5">TUC-BH-0148-2025</span>
+</div>
+</div>
+<!-- Sawtooth Bottom Cut Motif -->
+<div class="w-full h-2 bg-[#F1EBDD] [clip-path:polygon(0%_0%,5%_100%,10%_0%,15%_100%,20%_0%,25%_100%,30%_0%,35%_100%,40%_0%,45%_100%,50%_0%,55%_100%,60%_0%,65%_100%,70%_0%,75%_100%,80%_0%,85%_100%,90%_0%,95%_100%,100%_0%)]"></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<script>
+    // Smooth scroll and active state sync for settings sub-nav
+    document.querySelectorAll('#settings-sidebar a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        document.querySelectorAll('#settings-sidebar a').forEach(el => {
+          el.classList.remove('bg-[#1F4A38]', 'text-[#FAF6EE]');
+          el.classList.add('text-[#42362C]');
+          const dot = el.querySelector('.bg-\\[\\#a3d1b9\\]');
+          if (dot) dot.remove();
+        });
+        this.classList.add('bg-[#1F4A38]', 'text-[#FAF6EE]');
+        this.classList.remove('text-[#42362C]');
+        
+        const dotSpan = document.createElement('span');
+        dotSpan.className = 'w-1.5 h-1.5 rounded-full bg-[#a3d1b9]';
+        this.appendChild(dotSpan);
+      });
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-md"><div class="w-full px-gutter-kds flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-data-mono-sm text-data-mono-sm"><div class="flex items-center gap-space-sm"><span>VIVOMENU POS v2.6.4</span><span>•</span><span class="text-primary">SISTEMA EN LÍNEA</span><span>•</span><span>SUCURSAL CENTRO</span></div><div class="flex items-center gap-space-md"><span>PUNTO DE VENTA CAJA 01</span><span>TERMINAL FISCAL ACTIVA</span></div></div></footer></body></html>

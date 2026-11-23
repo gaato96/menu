@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Trash2 } from "lucide-react";
+import { AlertTriangle, Plus, Trash2 } from "lucide-react";
 import { useMemo } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -40,6 +40,8 @@ export function CartSheet({
   onUpdateQuantity,
   onRemove,
   onCheckout,
+  suggestion = null,
+  onAddSuggestion,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -50,6 +52,9 @@ export function CartSheet({
   onUpdateQuantity: (lineId: string, quantity: number) => void;
   onRemove: (lineId: string) => void;
   onCheckout: () => void;
+  /** "Sumale…": one product to add in a tap (see lib/menu/upsell). */
+  suggestion?: { name: string; priceCents: number; imageUrl: string | null } | null;
+  onAddSuggestion?: () => void;
 }) {
   const views = useMemo(() => priceCartLines(lines, snapshot), [lines, snapshot]);
   const hasBlockingErrors = views.some((v) => v.errorMessage);
@@ -64,7 +69,7 @@ export function CartSheet({
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-sm text-ink-500">Subtotal</span>
-            <span className="font-mono text-lg font-semibold text-ink-900">
+            <span className="num text-2xl font-semibold text-ink-900">
               {formatMoney(subtotalCents, { currency })}
             </span>
           </div>
@@ -85,7 +90,7 @@ export function CartSheet({
       ) : (
         <ul className="space-y-4">
           {views.map(({ line, priced, errorMessage }) => (
-            <li key={line.lineId} className="flex gap-3 border-b border-ink-100 pb-4 last:border-0">
+            <li key={line.lineId} className="flex gap-3 border-b border-dashed border-ink-200 pb-4 last:border-0">
               <div className="min-w-0 flex-1">
                 {priced ? (
                   <>
@@ -130,6 +135,28 @@ export function CartSheet({
             </li>
           ))}
         </ul>
+      )}
+
+      {suggestion && onAddSuggestion && views.length > 0 && (
+        <div className="mt-5 flex items-center gap-3 rounded-xl border border-dashed border-ink-300 p-3">
+          {suggestion.imageUrl && (
+            // eslint-disable-next-line @next/next/no-img-element -- small thumbnail
+            <img src={suggestion.imageUrl} alt="" className="size-14 shrink-0 rounded-lg object-cover" />
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="eyebrow">¿Le sumás algo?</p>
+            <p className="truncate font-semibold text-ink-900">{suggestion.name}</p>
+            <p className="num text-sm text-ink-700">{formatMoney(suggestion.priceCents, { currency })}</p>
+          </div>
+          <button
+            type="button"
+            onClick={onAddSuggestion}
+            aria-label={`Sumar ${suggestion.name}`}
+            className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand text-brand-fg active:translate-y-px"
+          >
+            <Plus className="size-5" aria-hidden />
+          </button>
+        </div>
       )}
     </Sheet>
   );

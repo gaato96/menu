@@ -34,7 +34,7 @@ test.describe("panel de superadmin", () => {
         await page.getByRole("button", { name: "Entrar" }).click();
         await expect(page).toHaveURL(/\/admin/);
 
-        await page.getByRole("link", { name: "+ Nuevo negocio" }).click();
+        await page.getByRole("link", { name: "Nuevo negocio" }).filter({ visible: true }).first().click();
         // Named locators, not getByLabel: "Nombre" and "Email" appear twice on
         // this form (business + owner), and the accessible names collide.
         await page.locator('input[name="name"]').fill(businessName);
@@ -54,7 +54,7 @@ test.describe("panel de superadmin", () => {
         const row = page.getByRole("row", { name: new RegExp(businessName) });
         await expect(row).toBeVisible();
 
-        await row.getByRole("link", { name: "Administrar" }).click();
+        await row.getByRole("link").first().click();
         await page.waitForURL(/\/admin\/negocios\/[0-9a-f-]{36}$/);
         businessId = new URL(page.url()).pathname.split("/").pop();
 
@@ -67,9 +67,8 @@ test.describe("panel de superadmin", () => {
       await test.step("el dueño se loguea de verdad y ve su propio local", async () => {
         // proxy.ts redirects an already-signed-in visit to /login straight to
         // /admin — has to actually sign out first, not just navigate away.
-        // The "Salir" button only lives on /admin, not on the detail page.
         await page.goto("/admin");
-        await page.getByRole("button", { name: "Salir" }).click();
+        await page.getByRole("button", { name: "Cerrar sesión" }).filter({ visible: true }).first().click();
         await expect(page).toHaveURL(/\/login/);
 
         await page.getByLabel("Email").fill(ownerEmail);
@@ -82,6 +81,8 @@ test.describe("panel de superadmin", () => {
         await expect(page).toHaveURL(/\/panel/, { timeout: 15_000 });
         await expect(page.getByRole("banner").getByText(businessName)).toBeVisible();
         await expect(page.getByRole("banner").getByText("Dueño")).toBeVisible();
+        // A brand-new owner gets the first-run tour on top of the panel.
+        await page.getByRole("button", { name: "Saltear" }).click();
 
         const { data } = await admin
           .from("profiles")
@@ -93,7 +94,7 @@ test.describe("panel de superadmin", () => {
       });
 
       await test.step("el superadmin lo borra", async () => {
-        await page.getByRole("button", { name: "Cerrar sesión" }).click();
+        await page.getByRole("button", { name: "Cerrar sesión" }).filter({ visible: true }).first().click();
         await expect(page).toHaveURL(/\/login/);
 
         await page.getByLabel("Email").fill("agencia.gutmark@gmail.com");

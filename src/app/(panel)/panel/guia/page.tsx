@@ -2,6 +2,8 @@ import { CheckCircle2, Circle, MessageCircle } from "lucide-react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
+import { TicketEdge } from "@/components/ui/ticket-edge";
 import { requireStaff } from "@/lib/auth/context";
 import { canConfigure } from "@/lib/auth/roles";
 import { siteUrl } from "@/lib/site-url";
@@ -82,27 +84,40 @@ export default async function GuidePage() {
   const doneCount = checks.filter((c) => c.done).length;
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 p-3 sm:p-4">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
-          <h1 className="display text-4xl text-ink-900 sm:text-5xl">Guía de uso</h1>
-          <p className="text-sm text-ink-600">Todo lo que hace falta para el primer pedido y para el día a día.</p>
-        </div>
-        {isManager && (
-          <form action={restartTour}>
-            <Button type="submit" variant="outline" size="sm">
-              Ver el recorrido de nuevo
-            </Button>
-          </form>
-        )}
-      </div>
+    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 px-4 py-6 sm:px-8 sm:py-9">
+      <PageHeader
+        eyebrow="Puesta a punto"
+        title="Guía de uso"
+        description="Todo lo que hace falta para el primer pedido y para el día a día."
+        actions={
+          isManager ? (
+            <form action={restartTour}>
+              <Button type="submit" variant="outline">
+                Ver el recorrido de nuevo
+              </Button>
+            </form>
+          ) : undefined
+        }
+      />
 
       {isManager && (
-        <section className="rounded-2xl border border-ink-200 bg-surface p-5">
-          <h2 className="display text-2xl text-ink-900">
-            Puesta en marcha · {doneCount} de {checks.length}
-          </h2>
-          <ul className="mt-3 space-y-2">
+        <section className="[--notch:var(--color-ink-50)]">
+          <div className="ticket rounded-t-[14px] py-6 shadow-ticket">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 className="display text-3xl text-ink-900">
+              Tu local está listo al {Math.round((doneCount / checks.length) * 100)}%
+            </h2>
+            <span className="num text-sm text-ink-500">
+              {doneCount} de {checks.length}
+            </span>
+          </div>
+          <div className="mt-4 flex gap-1" aria-hidden>
+            {checks.map((c) => (
+              <span key={c.label} className={c.done ? "h-2 flex-1 rounded-full bg-success" : "h-2 flex-1 rounded-full bg-ink-200"} />
+            ))}
+          </div>
+          <div className="perf my-5" />
+          <ul className="space-y-3">
             {checks.map((check) => (
               <li key={check.label} className="flex items-start gap-2">
                 {check.done ? (
@@ -123,6 +138,8 @@ export default async function GuidePage() {
               </li>
             ))}
           </ul>
+          </div>
+          <TicketEdge />
         </section>
       )}
 

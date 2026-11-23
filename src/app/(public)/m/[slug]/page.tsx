@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { getPublicMenu } from "@/lib/menu/queries";
+import { topProductIds } from "@/lib/menu/top-products";
 
 import { MenuClient } from "./menu-client";
 
@@ -25,5 +26,6 @@ export default async function PublicMenuPage({
     redirect(mesa ? `/m/${slug}/catalogo?mesa=${encodeURIComponent(mesa)}` : `/m/${slug}/catalogo`);
   }
 
-  return <MenuClient data={data} />;
+  const topIds = await topProductIds(data.business.id);
+  return <MenuClient data={data} topProductIds={topIds} />;
 }

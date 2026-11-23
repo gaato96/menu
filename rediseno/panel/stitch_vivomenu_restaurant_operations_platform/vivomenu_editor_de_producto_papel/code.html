@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-background": "#e8e1dd", "on-primary": "#093827", "primary-container": "#1f4a38", "surface-container": "#221f1d", "on-tertiary-fixed": "#341100", "secondary-fixed": "#ffdcbe", "error": "#ffb4ab", "outline": "#8b938d", "tertiary-fixed-dim": "#ffb692", "surface-dim": "#151311", "on-error": "#690005", "secondary": "#ffb871", "on-tertiary": "#552000", "surface-variant": "#373432", "surface-container-low": "#1d1b19", "surface-bright": "#3c3936", "on-primary-container": "#8cb9a2", "primary": "#a3d1b9", "primary-fixed-dim": "#a3d1b9", "on-tertiary-container": "#fb945e", "outline-variant": "#414944", "on-primary-fixed": "#002114", "tertiary-fixed": "#ffdbcb", "error-container": "#93000a", "surface-container-highest": "#373432", "secondary-fixed-dim": "#ffb871", "on-tertiary-fixed-variant": "#793100", "secondary-container": "#995900", "tertiary-container": "#722d00", "on-secondary-fixed-variant": "#6a3c00", "on-secondary": "#4a2800", "surface-container-high": "#2c2927", "tertiary": "#ffb692", "surface": "#151311", "on-primary-fixed-variant": "#244f3c", "inverse-on-surface": "#33302d", "on-secondary-container": "#ffe3cc", "primary-fixed": "#beedd4", "on-secondary-fixed": "#2d1600", "on-surface-variant": "#c0c8c2", "on-error-container": "#ffdad6", "surface-tint": "#a3d1b9", "on-surface": "#e8e1dd", "background": "#151311", "surface-container-lowest": "#100e0c", "inverse-surface": "#e8e1dd", "inverse-primary": "#3c6753" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-kds": "1.5rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "space-md": "1rem", "space-xl": "2.5rem", "margin": "1.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-xs": "0.25rem" }, "fontFamily": { "label-lg": [ "Geist" ], "body-lg": [ "Geist" ], "headline-lg": [ "Anton" ], "headline-sm": [ "Anton" ], "body-md": [ "Geist" ], "data-mono-md": [ "JetBrains Mono" ], "label-md": [ "Geist" ], "headline-md": [ "Anton" ], "headline-lg-mobile": [ "Anton" ], "headline-xl-mobile": [ "Anton" ], "data-mono-lg": [ "JetBrains Mono" ], "body-sm": [ "Geist" ], "headline-xl": [ "Anton" ], "data-mono-sm": [ "JetBrains Mono" ] }, "fontSize": { "label-lg": [ "14px", { "lineHeight": "20px", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "headline-lg": [ "40px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-sm": [ "20px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "400" } ], "body-md": [ "15px", { "lineHeight": "22px", "fontWeight": "400" } ], "data-mono-md": [ "14px", { "lineHeight": "18px", "fontWeight": "500" } ], "label-md": [ "12px", { "lineHeight": "16px", "fontWeight": "600" } ], "headline-md": [ "28px", { "lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-lg-mobile": [ "28px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-xl-mobile": [ "36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "data-mono-lg": [ "18px", { "lineHeight": "22px", "fontWeight": "600" } ], "body-sm": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-xl": [ "56px", { "lineHeight": "60px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "data-mono-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ] } } } };</script></head><body class="bg-surface-container-lowest font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.6)]"><div class="h-16 w-full px-gutter-kds flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface">BURGER HOUSE</span><span class="font-label-md text-label-md uppercase px-space-sm py-0.5 rounded-full bg-primary-container text-on-primary-container tracking-wider flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>ABIERTO</span></div><div class="h-6 w-px bg-surface-variant hidden sm:block"></div><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant uppercase hidden md:inline-block tracking-tight">TURNO NOCHE #42</span></div><nav class="flex items-center gap-space-xs p-1 bg-surface-container-low rounded-lg" data-active-classes="bg-primary-container text-on-primary-container font-label-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="comandas" href="#">COMANDAS</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="caja" href="#">CAJA</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="salon" href="#">SALÓN</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="arqueo" href="#">ARQUEO</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-1.5 rounded-lg"><span class="font-data-mono-lg text-data-mono-lg text-secondary font-semibold">21:34</span><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">TUC</span></div><div class="flex items-center gap-space-xs"><button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Sonido activado" type="button"><span class="material-symbols-outlined text-[20px] text-on-surface">volume_up</span></button><button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-primary transition-colors" title="Conexión Push en vivo" type="button"><span class="material-symbols-outlined text-[20px] text-primary">sync_saved_locally</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<!-- PAPEL WORKSPACE SHELL: Warm thermal paper vibe layered on plancha canvas -->
+<div class="w-full bg-[#F1EBDD] text-[#241B14] p-4 sm:p-6 lg:p-8 min-h-screen">
+<!-- TOP BAR: BREADCRUMBS, METADATA & QUICK ACTIONS -->
+<header class="flex flex-col gap-4 pb-6 border-b border-[#D6CFC1]">
+<div class="flex flex-wrap items-center justify-between gap-3 text-[#6B5D4F]">
+<div class="flex items-center gap-2 font-data-mono-sm text-data-mono-sm uppercase tracking-wider">
+<a class="hover:text-[#241B14] transition-colors" href="#">CARTA DIGITAL</a>
+<span>/</span>
+<a class="hover:text-[#241B14] transition-colors" href="#">SMASH BURGERS</a>
+<span>/</span>
+<span class="text-[#241B14] font-semibold">EDITAR PRODUCTO</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-data-mono-sm text-data-mono-sm bg-[#FAF6EE] px-2.5 py-1 rounded shadow-sm text-[#241B14] font-medium">ID #PRD-042</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">Última modif. hoy 19:40 hs por Martín</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<h1 class="font-headline-lg text-headline-lg uppercase tracking-tight text-[#241B14]">
+            EDITAR PRODUCTO: DOBLE BACON SMASH
+          </h1>
+<span class="bg-[#1F4A38] text-[#FAF6EE] px-3 py-1 rounded-full font-label-md text-label-md tracking-wider uppercase inline-flex items-center gap-1.5 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-[#A3D1B9]"></span>
+            PUBLICADO
+          </span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 rounded-lg bg-[#FAF6EE] hover:bg-white text-[#241B14] font-label-lg text-label-lg tracking-wide transition-all shadow-sm flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+            Ver comensal
+          </button>
+<button class="px-3.5 py-2 rounded-lg bg-[#241B14] hover:bg-[#373432] text-[#FAF6EE] font-label-lg text-label-lg tracking-wide transition-all shadow-sm flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[18px]">replace_video</span>
+            Duplicar plato
+          </button>
+</div>
+</div>
+</header>
+<!-- TWO COLUMN BODY: 7 Cols (Left Form) / 5 Cols (Right Assets) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 pb-28">
+<!-- LEFT COLUMN: STRUCTURED PRODUCT SPECIFICATION (7 Cols) -->
+<section class="lg:col-span-7 flex flex-col gap-8">
+<!-- 1. DATOS GENERALES -->
+<div class="bg-[#FAF6EE] p-6 rounded-xl shadow-sm flex flex-col gap-5">
+<div class="flex items-center justify-between border-b border-[#DED8CA] pb-3">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider text-[#241B14]">1. DATOS GENERALES</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F] uppercase">Obligatorio</span>
+</div>
+<!-- Nombre -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg uppercase text-[#241B14] tracking-wide" for="plato-nombre">
+              Nombre del plato en carta
+            </label>
+<input class="w-full h-12 px-4 rounded-lg bg-white border border-[#D6CFC1] focus:border-[#1F4A38] text-[#241B14] font-body-lg text-body-lg focus:outline-none transition-colors shadow-inner" id="plato-nombre" type="text" value="Doble Bacon Smash"/>
+</div>
+<!-- Descripción -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg uppercase text-[#241B14] tracking-wide" for="plato-desc">
+                Descripción para comensales (carta web y WhatsApp)
+              </label>
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">124 / 240 car.</span>
+</div>
+<textarea class="w-full p-4 rounded-lg bg-white border border-[#D6CFC1] focus:border-[#1F4A38] text-[#241B14] font-body-md text-body-md focus:outline-none transition-colors shadow-inner leading-relaxed" id="plato-desc" rows="3">Doble medallón 110g crispy edges, cheddar x4, panceta ahumada crocante, salsa de la casa en pan brioche artesanal tostado con manteca.</textarea>
+</div>
+<!-- Categoria y Precio Base -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg uppercase text-[#241B14] tracking-wide">Categoría del menú</label>
+<div class="relative">
+<select class="w-full h-12 pl-4 pr-10 rounded-lg bg-white border border-[#D6CFC1] text-[#241B14] font-body-md text-body-md appearance-none focus:outline-none focus:border-[#1F4A38] transition-colors">
+<option selected="">Smash Burgers (14)</option>
+<option>Burgers Clásicas (8)</option>
+<option>Papas &amp; Tapeos (6)</option>
+<option>Bebidas y Cervezas (12)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-[#6B5D4F]">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg uppercase text-[#241B14] tracking-wide">Precio base de lista</label>
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">Canales directos</span>
+</div>
+<div class="relative flex items-center">
+<span class="absolute left-3.5 font-data-mono-lg text-data-mono-lg text-[#6B5D4F] font-bold">$</span>
+<input class="w-full h-12 pl-9 pr-4 rounded-lg bg-white border border-[#D6CFC1] focus:border-[#1F4A38] text-[#241B14] font-data-mono-lg text-data-mono-lg font-semibold focus:outline-none transition-colors" type="text" value="19.600"/>
+</div>
+<p class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F] leading-snug">
+                Precio de referencia para canales sin tamaño seleccionado.
+              </p>
+</div>
+</div>
+</div>
+<!-- 2. TAMAÑOS Y VARIANTES -->
+<div class="bg-[#FAF6EE] p-6 rounded-xl shadow-sm flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between border-b border-[#DED8CA] pb-3 gap-2">
+<div>
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider text-[#241B14]">2. TAMAÑOS Y VARIANTES</span>
+<p class="font-body-sm text-body-sm text-[#6B5D4F]">Define porciones con precio independiente para comandas y despacho.</p>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm bg-[#DED8CA]/40 px-2 py-0.5 rounded text-[#241B14]">3 ACTIVOS</span>
+</div>
+<!-- Table Container -->
+<div class="flex flex-col gap-2">
+<!-- Row 1: Simple -->
+<div class="flex items-center justify-between gap-3 p-3 bg-white rounded-lg border border-[#D6CFC1] hover:border-[#1F4A38]/50 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#6B5D4F] cursor-grab">drag_indicator</span>
+<div>
+<div class="font-label-lg text-label-lg text-[#241B14]">Simple (1 medallón 110g)</div>
+<div class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">Cheddar x2 · Panceta x1</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-[#F1EBDD] rounded px-3 py-1.5">
+<span class="font-data-mono-md text-data-mono-md text-[#6B5D4F] mr-1">$</span>
+<input class="w-20 bg-transparent font-data-mono-md text-data-mono-md font-semibold text-[#241B14] focus:outline-none text-right" type="text" value="14.800"/>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-[#D6CFC1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1F4A38]"></div>
+</label>
+</div>
+</div>
+<!-- Row 2: Doble (Default) -->
+<div class="flex items-center justify-between gap-3 p-3 bg-[#F1EBDD]/60 rounded-lg border border-[#1F4A38]/30 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#1F4A38] cursor-grab">drag_indicator</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-[#241B14] font-bold">Doble (2 medallones 220g)</span>
+<span class="font-data-mono-sm text-data-mono-sm bg-[#1F4A38] text-[#FAF6EE] px-1.5 py-0.5 rounded uppercase text-[10px]">Predeterminado</span>
+</div>
+<div class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">Cheddar x4 · Panceta x2</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-white rounded px-3 py-1.5 border border-[#D6CFC1]">
+<span class="font-data-mono-md text-data-mono-md text-[#6B5D4F] mr-1">$</span>
+<input class="w-20 bg-transparent font-data-mono-md text-data-mono-md font-semibold text-[#241B14] focus:outline-none text-right" type="text" value="19.600"/>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-[#D6CFC1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1F4A38]"></div>
+</label>
+</div>
+</div>
+<!-- Row 3: Triple -->
+<div class="flex items-center justify-between gap-3 p-3 bg-white rounded-lg border border-[#D6CFC1] hover:border-[#1F4A38]/50 transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#6B5D4F] cursor-grab">drag_indicator</span>
+<div>
+<div class="font-label-lg text-label-lg text-[#241B14]">Triple (3 medallones 330g)</div>
+<div class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">Cheddar x6 · Panceta x3</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-[#F1EBDD] rounded px-3 py-1.5">
+<span class="font-data-mono-md text-data-mono-md text-[#6B5D4F] mr-1">$</span>
+<input class="w-20 bg-transparent font-data-mono-md text-data-mono-md font-semibold text-[#241B14] focus:outline-none text-right" type="text" value="23.400"/>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-[#D6CFC1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1F4A38]"></div>
+</label>
+</div>
+</div>
+</div>
+<button class="mt-1 w-full py-2.5 rounded-lg border border-dashed border-[#8B938D] text-[#241B14] font-label-lg text-label-lg hover:bg-white transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            + Agregar tamaño o gramaje
+          </button>
+</div>
+<!-- 3. AGREGADOS Y ADICIONALES (UPSELLING) -->
+<div class="bg-[#FAF6EE] p-6 rounded-xl shadow-sm flex flex-col gap-6">
+<div class="flex flex-wrap items-center justify-between border-b border-[#DED8CA] pb-3 gap-2">
+<div>
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider text-[#241B14]">3. AGREGADOS Y ADICIONALES (UPSELLING)</span>
+<p class="font-body-sm text-body-sm text-[#6B5D4F]">Opciones con costo adicional que suman al ticket medio.</p>
+</div>
+<button class="text-xs font-label-md text-label-md uppercase text-[#1F4A38] font-bold hover:underline" type="button">
+              Reordenar grupos
+            </button>
+</div>
+<!-- Group A: Extras de cocina -->
+<div class="border border-[#DED8CA] rounded-lg p-4 bg-white/70 flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#DED8CA]/70 pb-2.5">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-[#241B14] font-bold">Extras de plancha y cocina</span>
+<span class="font-data-mono-sm text-data-mono-sm bg-[#DED8CA]/50 text-[#241B14] px-2 py-0.5 rounded">Mín 0 / Máx 3</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">4 opciones activas</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+<div class="flex items-center justify-between p-2.5 bg-white rounded border border-[#D6CFC1]">
+<span class="font-body-sm text-body-sm text-[#241B14]">Extra Cheddar fundido</span>
+<span class="font-data-mono-sm text-data-mono-sm font-semibold text-[#1F4A38]">+$1.200</span>
+</div>
+<div class="flex items-center justify-between p-2.5 bg-white rounded border border-[#D6CFC1]">
+<span class="font-body-sm text-body-sm text-[#241B14]">Panceta crocante adicional</span>
+<span class="font-data-mono-sm text-data-mono-sm font-semibold text-[#1F4A38]">+$1.800</span>
+</div>
+<div class="flex items-center justify-between p-2.5 bg-white rounded border border-[#D6CFC1]">
+<span class="font-body-sm text-body-sm text-[#241B14]">Medallón smash 110g</span>
+<span class="font-data-mono-sm text-data-mono-sm font-semibold text-[#1F4A38]">+$2.900</span>
+</div>
+<div class="flex items-center justify-between p-2.5 bg-white rounded border border-[#D6CFC1]">
+<span class="font-body-sm text-body-sm text-[#241B14]">Huevo a la plancha</span>
+<span class="font-data-mono-sm text-data-mono-sm font-semibold text-[#1F4A38]">+$900</span>
+</div>
+</div>
+</div>
+<!-- Group B: Salsas en pote -->
+<div class="border border-[#DED8CA] rounded-lg p-4 bg-white/70 flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#DED8CA]/70 pb-2.5">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-[#241B14] font-bold">Salsas adicionales en pote (2 oz)</span>
+<span class="font-data-mono-sm text-data-mono-sm bg-[#DED8CA]/50 text-[#241B14] px-2 py-0.5 rounded">Mín 0 / Máx 2</span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">2 opciones activas</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+<div class="flex items-center justify-between p-2.5 bg-white rounded border border-[#D6CFC1]">
+<span class="font-body-sm text-body-sm text-[#241B14]">Salsa Burger House secreta</span>
+<span class="font-data-mono-sm text-data-mono-sm font-semibold text-[#1F4A38]">+$750</span>
+</div>
+<div class="flex items-center justify-between p-2.5 bg-white rounded border border-[#D6CFC1]">
+<span class="font-body-sm text-body-sm text-[#241B14]">Mayo ahumada casera</span>
+<span class="font-data-mono-sm text-data-mono-sm font-semibold text-[#1F4A38]">+$750</span>
+</div>
+</div>
+</div>
+<button class="py-2.5 rounded-lg border border-dashed border-[#8B938D] text-[#241B14] font-label-lg text-label-lg hover:bg-white transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">post_add</span>
+            + Nuevo grupo de agregados
+          </button>
+</div>
+<!-- 4. SE PUEDE QUITAR (PERSONALIZACIÓN SIN CARGO) -->
+<div class="bg-[#FAF6EE] p-6 rounded-xl shadow-sm flex flex-col gap-4">
+<div class="flex flex-wrap items-center justify-between border-b border-[#DED8CA] pb-3 gap-2">
+<div>
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider text-[#241B14]">4. SE PUEDE QUITAR (SIN CARGO)</span>
+<p class="font-body-sm text-body-sm text-[#6B5D4F]">Permite al comensal sacar ingredientes para agilizar cocina sin notas confusas.</p>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-[#1F4A38] font-bold">5 CONFIGURADOS</span>
+</div>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#1F4A38] text-[#1F4A38] font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">check</span>
+              Pepinillos agridulces
+              <button class="hover:text-red-700 ml-1"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#1F4A38] text-[#1F4A38] font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">check</span>
+              Cebolla morada
+              <button class="hover:text-red-700 ml-1"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#1F4A38] text-[#1F4A38] font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">check</span>
+              Salsa de la casa
+              <button class="hover:text-red-700 ml-1"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#1F4A38] text-[#1F4A38] font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">check</span>
+              Panceta
+              <button class="hover:text-red-700 ml-1"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#1F4A38] text-[#1F4A38] font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-[16px]">check</span>
+              Mostaza dijon
+              <button class="hover:text-red-700 ml-1"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+</div>
+<div class="flex items-center gap-2 pt-2">
+<input class="flex-1 h-10 px-3 rounded-lg bg-white border border-[#D6CFC1] text-[#241B14] font-body-sm text-body-sm focus:outline-none focus:border-[#1F4A38]" placeholder="Ej: Pan tostado, Sal en el medallón..." type="text"/>
+<button class="px-4 h-10 rounded-lg bg-[#241B14] text-[#FAF6EE] font-label-md text-label-md tracking-wider uppercase hover:bg-black transition-colors" type="button">
+              + Agregar
+            </button>
+</div>
+</div>
+<!-- 5. CONTROL DE STOCK E INVENTARIO -->
+<div class="bg-[#FAF6EE] p-6 rounded-xl shadow-sm flex flex-col gap-5">
+<div class="flex flex-wrap items-center justify-between border-b border-[#DED8CA] pb-3 gap-2">
+<div>
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider text-[#241B14]">5. CONTROL DE STOCK E INVENTARIO</span>
+<p class="font-body-sm text-body-sm text-[#6B5D4F]">Descuenta raciones en tiempo real para evitar pedidos sin mercadería.</p>
+</div>
+<span class="font-label-md text-label-md bg-[#A3D1B9]/30 text-[#093827] px-2.5 py-0.5 rounded-full font-bold">AUTOMÁTICO</span>
+</div>
+<div class="flex items-center justify-between p-3.5 bg-white rounded-lg border border-[#D6CFC1]">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-[#241B14] font-semibold">Descontar stock automáticamente por comanda</span>
+<span class="font-body-sm text-body-sm text-[#6B5D4F]">Suma el consumo de medallones al imprimir comanda en plancha</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-[#D6CFC1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#1F4A38]"></div>
+</label>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg uppercase text-[#241B14]">Stock disponible hoy</label>
+<div class="flex items-center gap-2">
+<input class="w-24 h-12 px-3 text-center rounded-lg bg-white border border-[#D6CFC1] font-data-mono-lg text-data-mono-lg font-bold text-[#241B14] focus:outline-none focus:border-[#1F4A38]" type="number" value="38"/>
+<span class="font-data-mono-md text-data-mono-md text-[#6B5D4F]">porciones preparadas</span>
+</div>
+</div>
+<!-- Warning Box with Ember Accents strictly for alerts -->
+<div class="p-3 bg-[#FFB692]/20 border border-[#F0A04B] rounded-lg flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#F0A04B] text-[20px] shrink-0 mt-0.5">warning</span>
+<p class="font-body-sm text-body-sm text-[#722D00] leading-snug">
+                Al llegar a <strong>0</strong> se pausa de inmediato en carta QR, WhatsApp Bot y delivery externo.
+              </p>
+</div>
+</div>
+<label class="flex items-center gap-2.5 pt-1 cursor-pointer">
+<input checked="" class="w-5 h-5 rounded border-[#8B938D] text-[#1F4A38] focus:ring-[#1F4A38]" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-[#241B14]">Avisar en pantalla del KDS cuando queden menos de 5 unidades</span>
+</label>
+</div>
+</section>
+<!-- RIGHT COLUMN: MULTIMEDIA & STUDIO AI (5 Cols) -->
+<aside class="lg:col-span-5 flex flex-col gap-8">
+<!-- FOTO PRINCIPAL & IA SLIDER COMPARISON -->
+<div class="bg-[#FAF6EE] p-6 rounded-xl shadow-sm flex flex-col gap-5">
+<div class="flex items-center justify-between border-b border-[#DED8CA] pb-3">
+<div>
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider text-[#241B14]">FOTO PRINCIPAL DE CARTA</span>
+<p class="font-body-sm text-body-sm text-[#6B5D4F]">Menú QR, WhatsApp Bot y aplicaciones de delivery.</p>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm bg-[#1F4A38] text-[#FAF6EE] px-2 py-0.5 rounded font-bold">3.2× CLICKS</span>
+</div>
+<!-- BEFORE / AFTER INTERACTIVE SLIDER -->
+<div class="relative w-full h-80 rounded-xl overflow-hidden shadow-md select-none group bg-stone-900" id="comparison-container">
+<!-- Full Right Image (Optimized VivoMenu AI) -->
+<img class="absolute inset-0 w-full h-full object-cover pointer-events-none" data-alt="Mouth-watering gourmet double bacon cheeseburger close-up, commercial food photography, gleaming melted cheddar sauce cascades down crispy smashed beef patties, shiny brioche bun with toasted butter glazes, sharp studio rim lighting, charcoal dark backdrops, ultra high resolution food magazine style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9Y5irUcnkUnHEcaNMR0HGAWmvMwfPZwncJtotbw5080sR2d9frNQChINL5gslk2ApE1BzXs9fI0pwnvL9Dy6dEWyK-4dn-dumGOmSsa9Km3y8osSMz0b1x9C_yJ3VgS4hmyBJ9HKX3DF2EaAbK2J1YvZwFgqfJEZG1MiVe5oTorT5zgzA5on8KYFPfWzlF4dyFzim_-1_WSdi4HhFr1Adxnd7eM22sWp8hEk6b9yu"/>
+<div class="absolute top-3 right-3 bg-[#1F4A38]/90 text-[#FAF6EE] font-label-md text-label-md px-2.5 py-1 rounded backdrop-blur-sm z-20 flex items-center gap-1 shadow">
+<span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+              OPTIMIZADA VIVOMENU IA
+            </div>
+<!-- Left Image Clipped (Original Camera Phone) -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none" id="slider-clipper" style="width: 50%;">
+<img class="absolute top-0 left-0 max-w-none h-full object-cover" data-alt="Unedited snapshot of a double cheeseburger on a rustic wooden board inside a slightly dark kitchen, captured with a mobile phone camera, warm tungsten ambient restaurant lighting, slight steam haze, raw authentic gastro atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVIY5G3_2K3f5VSNbR0al1sv-jXpAgEtj0vWDqTnvcwb1LzkkG_S8sth6w4YW9221m2KqJlOq-nI7Xrl6YtOGt83co2vjZMgkWUiM53fcF4WluemLdkg1iykvtfGWbeSK0DSjiNFaAyaqiWsMSrEYC8bBmB4vGdrCMQuWb9vR2dvUN9G_C1yjsOWY7_CIH_KSKjSyay8u0YJzmLhji65BswXI0mJXmlL7I2khPEyM6" style="width: 100%; min-width: 380px;"/>
+<div class="absolute top-3 left-3 bg-[#241B14]/80 text-[#FAF6EE] font-label-md text-label-md px-2.5 py-1 rounded backdrop-blur-sm shadow">
+                FOTO ORIGINAL CELULAR
+              </div>
+</div>
+<!-- Draggable Divider Line & Handle -->
+<div class="absolute top-0 bottom-0 z-30 cursor-ew-resize flex items-center justify-center pointer-events-auto" id="slider-handle" style="left: 50%; transform: translateX(-50%);">
+<div class="w-1 h-full bg-[#FAF6EE] shadow-[0_0_10px_rgba(0,0,0,0.5)]"></div>
+<div class="absolute w-9 h-9 rounded-full bg-[#FAF6EE] text-[#241B14] shadow-xl flex items-center justify-center border-2 border-[#241B14]">
+<span class="material-symbols-outlined text-[18px]">drag_pan</span>
+</div>
+</div>
+<!-- Drag Instruction tooltip -->
+<div class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#100E0C]/80 text-[#FAF6EE] font-data-mono-sm text-data-mono-sm px-3 py-1 rounded-full backdrop-blur-sm pointer-events-none z-10">
+              Deslizá para comparar resultado
+            </div>
+</div>
+<!-- Action bar underneath slider -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-3 bg-white rounded-lg border border-[#D6CFC1]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#1F4A38]">shutter_speed</span>
+<span class="font-body-sm text-body-sm text-[#241B14]">
+                  Plan Pro: Te quedan <strong>18 de 30</strong> mejoras de fotos este mes.
+                </span>
+</div>
+<button class="px-3 py-1 bg-[#1F4A38] text-[#FAF6EE] rounded font-label-md text-label-md hover:bg-[#265C46] transition-colors" type="button">
+                Regenerar IA
+              </button>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex-1 py-2.5 bg-white border border-[#D6CFC1] hover:border-[#1F4A38] rounded-lg font-label-md text-label-md text-[#241B14] flex items-center justify-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+                Reemplazar foto original
+              </button>
+<button class="px-3.5 py-2.5 bg-white border border-[#D6CFC1] hover:bg-red-50 text-red-700 rounded-lg" title="Eliminar foto" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 2. VIDEO CORTO VERTICAL (HISTORIAS / REEL 9:16) -->
+<div class="bg-[#FAF6EE] p-6 rounded-xl shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-[#DED8CA] pb-3">
+<div>
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider text-[#241B14]">VIDEO VERTICAL (REEL 9:16)</span>
+<p class="font-body-sm text-body-sm text-[#6B5D4F]">Formato historias para cartas táctiles y QR interactivo.</p>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm bg-[#A3D1B9]/30 text-[#093827] px-2 py-0.5 rounded font-bold">ACTIVO</span>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-5">
+<!-- 9:16 Mockup Card -->
+<div class="relative w-44 h-72 rounded-2xl overflow-hidden shadow-lg border-2 border-[#241B14] shrink-0 bg-black">
+<img class="w-full h-full object-cover opacity-90" data-alt="Vertical 9:16 shot of thick warm melted cheddar cheese slowly pouring over stacked smashed burger patties in extreme slow motion, glistening steam rising, cinematic gastropub lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQyz9iTeRBZy9A843OMVFAPEJK-2_WsTSJXnwq6q8LNBWYYR0_doEqDN5m6jD2q_-_nkx3tCu6aFpvaPei8IMXPovevqF9Z19fwIGJYVB0qEIPXUh3liNG6ROh3uDb8sY3Ptp9Ir2jynmx0DHq1HJhArUa1JT7BJqn5UvoT6L2w37_5oFsFqonOAuiV5wW3X8WbEo4YGdsN2ZBP6PW6IiK3HVXgCdZwKkAoVQSuwJy"/>
+<!-- Video Overlay Badges -->
+<div class="absolute top-2.5 left-2.5 bg-black/60 px-2 py-0.5 rounded text-[10px] text-white font-data-mono-sm">
+                9:16 · 0:06
+              </div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 rounded-full bg-white/80 text-[#241B14] flex items-center justify-center shadow-lg hover:scale-105 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-[26px] ml-0.5">play_arrow</span>
+</div>
+</div>
+<!-- Progress bar bottom -->
+<div class="absolute bottom-2 left-2 right-2 flex flex-col gap-1">
+<div class="w-full bg-white/30 h-1 rounded-full overflow-hidden">
+<div class="bg-[#F0A04B] h-full w-1/2"></div>
+</div>
+<div class="flex justify-between text-[9px] text-white font-data-mono-sm">
+<span>0:03</span>
+<span>0:06</span>
+</div>
+</div>
+</div>
+<!-- Video settings and specs -->
+<div class="flex flex-col gap-3 justify-center">
+<div class="space-y-1">
+<span class="font-label-lg text-label-lg text-[#241B14] font-bold">Cheddar-pour-slowmo.mp4</span>
+<p class="font-body-sm text-body-sm text-[#6B5D4F]">
+                  Máximo 8 segundos. Se reproduce en bucle silenciado sin consumir datos excesivos.
+                </p>
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+<button class="px-3 py-2 bg-white border border-[#D6CFC1] rounded-lg text-[#241B14] font-label-md text-label-md hover:bg-stone-50 transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+                  Cambiar video
+                </button>
+<button class="px-3 py-2 bg-transparent text-[#722D00] hover:bg-red-50 rounded-lg font-label-md text-label-md transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">videocam_off</span>
+                  Quitar video
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- ACCESOS RÁPIDOS Y ETIQUETAS DE DIETA -->
+<div class="bg-[#FAF6EE] p-5 rounded-xl shadow-sm flex flex-col gap-3">
+<span class="font-label-lg text-label-lg uppercase tracking-wider text-[#241B14]">Sellos de carta para el comensal</span>
+<div class="flex flex-wrap gap-2">
+<label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#D6CFC1] text-[#241B14] font-body-sm text-body-sm cursor-pointer">
+<input class="rounded text-[#1F4A38]" type="checkbox"/>
+<span>Sin TACC / Apto celíacos</span>
+</label>
+<label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#D6CFC1] text-[#241B14] font-body-sm text-body-sm cursor-pointer">
+<input class="rounded text-[#1F4A38]" type="checkbox"/>
+<span>Opción Veggie disponible</span>
+</label>
+<label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#1F4A38] text-[#1F4A38] font-body-sm text-body-sm font-semibold cursor-pointer">
+<input checked="" class="rounded text-[#1F4A38]" type="checkbox"/>
+<span>Recomendación del Chef</span>
+</label>
+</div>
+</div>
+</aside>
+</div>
+<!-- STICKY BOTTOM FOOTER BAR (Full-width ticket paper finish) -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-[#FAF6EE] border-t-2 border-[#D6CFC1] px-6 py-3.5 shadow-[0_-8px_25px_rgba(36,27,20,0.15)]">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+<!-- Status indicator left -->
+<div class="flex items-center gap-3">
+<div class="w-2.5 h-2.5 rounded-full bg-[#F0A04B] animate-pulse"></div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-[#241B14] font-semibold">Cambios pendientes sin guardar</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">Último autoguardado local hace 2 min</span>
+</div>
+</div>
+<!-- Action triggers right -->
+<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+<button class="px-4 py-2.5 rounded-lg text-[#6B5D4F] hover:text-[#241B14] hover:bg-[#F1EBDD] font-label-lg text-label-lg transition-colors" type="button">
+            Descartar cambios
+          </button>
+<button class="px-4 py-2.5 rounded-lg bg-white border border-[#D6CFC1] hover:bg-stone-50 text-[#241B14] font-label-lg text-label-lg flex items-center gap-2 shadow-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+            Vista previa comensal
+          </button>
+<button class="px-6 py-2.5 rounded-lg bg-[#1F4A38] hover:bg-[#265C46] text-[#FAF6EE] font-label-lg text-label-lg font-semibold tracking-wide flex items-center gap-2 shadow-md transition-all active:translate-y-0.5" type="button">
+<span class="material-symbols-outlined text-[18px]">save</span>
+            GUARDAR CAMBIOS (CTRL + S)
+          </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple interactive image comparison slider logic
+  (function initComparisonSlider() {
+    const container = document.getElementById('comparison-container');
+    const clipper = document.getElementById('slider-clipper');
+    const handle = document.getElementById('slider-handle');
+
+    if (!container || !clipper || !handle) return;
+
+    let isDragging = false;
+
+    function setPosition(xPos) {
+      const rect = container.getBoundingClientRect();
+      let offsetX = xPos - rect.left;
+      if (offsetX < 0) offsetX = 0;
+      if (offsetX > rect.width) offsetX = rect.width;
+
+      const percentage = (offsetX / rect.width) * 100;
+      clipper.style.width = percentage + '%';
+      handle.style.left = percentage + '%';
+    }
+
+    container.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      setPosition(e.clientX);
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      setPosition(e.clientX);
+    });
+
+    // Touch support for tablets and mobile devices
+    container.addEventListener('touchstart', (e) => {
+      isDragging = true;
+      if (e.touches[0]) setPosition(e.touches[0].clientX);
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      isDragging = false;
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!isDragging || !e.touches[0]) return;
+      setPosition(e.touches[0].clientX);
+    }, { passive: true });
+  })();
+</script></main><footer class="w-full bg-surface-container-lowest py-space-md"><div class="w-full px-gutter-kds flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-data-mono-sm text-data-mono-sm"><div class="flex items-center gap-space-sm"><span>VIVOMENU POS v2.6.4</span><span>•</span><span class="text-primary">SISTEMA EN LÍNEA</span><span>•</span><span>SUCURSAL CENTRO</span></div><div class="flex items-center gap-space-md"><span>PUNTO DE VENTA CAJA 01</span><span>TERMINAL FISCAL ACTIVA</span></div></div></footer></body></html>

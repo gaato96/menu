@@ -33,14 +33,14 @@ export function Sheet({
         <Dialog.Overlay className="fixed inset-0 z-40 bg-[#100e0c]/50 data-[state=open]:animate-in data-[state=open]:fade-in data-[state=closed]:animate-out data-[state=closed]:fade-out" />
         <Dialog.Content
           className={cn(
-            "shadow-ticket fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col rounded-t-2xl bg-surface",
+            "papel shadow-ticket fixed inset-x-0 bottom-0 z-50 flex max-h-[90dvh] flex-col rounded-t-2xl bg-paper",
             "data-[state=open]:animate-in data-[state=open]:slide-in-from-bottom data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom",
             "sm:inset-x-auto sm:left-1/2 sm:top-1/2 sm:bottom-auto sm:max-h-[85dvh] sm:w-full sm:max-w-md sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl",
           )}
         >
-          <div className="flex items-start justify-between gap-3 border-b border-ink-100 px-5 py-4">
+          <div className="flex items-start justify-between gap-3 border-b border-dashed border-ink-200 px-5 py-4">
             <div>
-              <Dialog.Title className="text-base font-semibold text-ink-900">{title}</Dialog.Title>
+              <Dialog.Title className="display text-2xl text-ink-900">{title}</Dialog.Title>
               {description && (
                 <Dialog.Description className="mt-0.5 text-sm text-ink-500">
                   {description}
@@ -62,7 +62,7 @@ export function Sheet({
 
           {footer && (
             <div
-              className="border-t border-ink-100 px-5 py-4"
+              className="border-t border-dashed border-ink-200 px-5 py-4"
               style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
             >
               {footer}

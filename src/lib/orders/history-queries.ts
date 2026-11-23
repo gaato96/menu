@@ -101,3 +101,57 @@ export function summarizeOrders(orders: BoardOrder[]): DailySummary {
     cancelledCount: orders.filter((o) => o.status === "cancelled").length,
   };
 }
+
+/** "Nombre, teléfono o #": matches the code (with or without #), the
+ *  customer's name, or the digits of the phone. */
+export function filterOrders(orders: BoardOrder[], query: string): BoardOrder[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return orders;
+  const digits = q.replace(/\D/g, "");
+  const code = q.replace(/^#/, "");
+  return orders.filter(
+    (o) =>
+      o.code.toLowerCase().replace(/^#/, "").includes(code) ||
+      o.customer_name.toLowerCase().includes(q) ||
+      (digits.length >= 3 && (o.customer_phone ?? "").replace(/\D/g, "").includes(digits)),
+  );
+}
+
+const FULFILLMENT_CSV: Record<string, string> = { delivery: "Delivery", pickup: "Retiro", dine_in: "Mesa" };
+const PAYMENT_CSV: Record<string, string> = { cash: "Efectivo", transfer: "Transferencia", mercadopago: "Mercado Pago" };
+
+function csvCell(value: string | number | null | undefined): string {
+  const s = value === null || value === undefined ? "" : String(value);
+  // Quote everything that could break a row, and neutralise formulas
+  // (a name starting with "=" must not run in Excel).
+  const safe = /^[=+\-@]/.test(s) ? `'${s}` : s;
+  return /[";\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+}
+
+/**
+ * The history as a CSV that Excel in Spanish opens directly: semicolon
+ * separated, BOM for the accents, amounts in pesos with a comma decimal.
+ */
+export function ordersToCsv(orders: BoardOrder[], timeZone: string, statusLabel: (s: BoardOrder["status"]) => string): string {
+  const header = ["Fecha", "Hora", "Pedido", "Cliente", "Teléfono", "Entrega", "Pago", "Estado", "Productos", "Total"];
+  const rows = orders.map((o) => {
+    const d = new Date(o.created_at);
+    const date = d.toLocaleDateString("es-AR", { timeZone });
+    const time = d.toLocaleTimeString("es-AR", { timeZone, hour: "2-digit", minute: "2-digit", hour12: false });
+    return [
+      date,
+      time,
+      o.code,
+      o.customer_name,
+      o.customer_phone,
+      FULFILLMENT_CSV[o.fulfillment_type] ?? o.fulfillment_type,
+      PAYMENT_CSV[o.payment_method] ?? o.payment_method,
+      statusLabel(o.status),
+      o.items.map((i) => `${i.quantity}x ${i.productName}`).join(", "),
+      (o.total_cents / 100).toFixed(2).replace(".", ","),
+    ]
+      .map(csvCell)
+      .join(";");
+  });
+  return `\uFEFF${[header.join(";"), ...rows].join("\r\n")}\r\n`;
+}

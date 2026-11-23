@@ -11,7 +11,12 @@ export const metadata = { title: "Comandas" };
 // stale board on the one screen that must never lag.
 export const dynamic = "force-dynamic";
 
-export default async function BoardPage() {
+export default async function BoardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ agotar?: string }>;
+}) {
+  const { agotar } = await searchParams;
   const staff = await requireStaff();
   const supabase = await createClient();
 
@@ -59,6 +64,7 @@ export default async function BoardPage() {
         tableNames={tableNames}
         timeZone={staff.business.timezone}
         prepMinutes={staff.settings.prep_time_minutes}
+        openAgotar={agotar === "1"}
         initialPaused={(pausedResult.data ?? []).map((p) => ({
           id: p.id,
           name: p.name,

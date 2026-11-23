@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VivoMenu - App Shell Plancha & Papel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            papel: {
+              cream: '#F1EBDD',
+              card: '#FAF6EE',
+              ink: '#241B14',
+              muted: '#6B5D4F',
+              line: '#DED2BD',
+              green: '#1F4A38',
+              emberInk: '#8A3D0C',
+            },
+            plancha: {
+              night: '#100E0C',
+              surface: '#1C1712',
+              raised: '#2A221B',
+              line: 'rgba(241, 235, 221, 0.10)',
+              ember: '#F0A04B',
+              card: '#FAF6EE',
+            },
+            status: {
+              nuevo: '#93650A',
+              confirmado: '#2A5C8A',
+              cocina: '#B33607',
+              listo: '#1F4A38',
+              entregado: '#6B5D4F',
+              cancelado: '#8C2F3C',
+            }
+          },
+          fontFamily: {
+            display: ['"Big Shoulders Display"', 'Anton', 'sans-serif'],
+            sans: ['"Schibsted Grotesk"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Ticket jagged tear edge (SVG mask/clip) */
+    .ticket-edge-bottom {
+      background: radial-gradient(circle, transparent, transparent 4px, #FAF6EE 4px, #FAF6EE);
+      background-size: 16px 16px;
+    }
+    .sawtooth-bottom {
+      position: relative;
+    }
+    .sawtooth-bottom::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 100%;
+      height: 8px;
+      background-image: linear-gradient(135deg, #FAF6EE 25%, transparent 25%),
+                        linear-gradient(225deg, #FAF6EE 25%, transparent 25%);
+      background-size: 16px 8px;
+      background-position: left bottom;
+    }
+    .sawtooth-bottom-papel::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -7px;
+      width: 100%;
+      height: 7px;
+      background-image: linear-gradient(135deg, #FAF6EE 25%, transparent 25%),
+                        linear-gradient(225deg, #FAF6EE 25%, transparent 25%);
+      background-size: 14px 7px;
+      background-position: left bottom;
+    }
+    /* Subtle film grain for Plancha night */
+    .film-grain {
+      background-image: radial-gradient(rgba(241, 235, 221, 0.04) 1px, transparent 0);
+      background-size: 8px 8px;
+    }
+    /* Perforation line with semi-circle cutouts */
+    .perforated-divider {
+      position: relative;
+      border-top: 1px dashed #DED2BD;
+      margin: 10px 0;
+    }
+    .perforated-divider::before {
+      content: '';
+      position: absolute;
+      left: -12px;
+      top: -6px;
+      width: 12px;
+      height: 12px;
+      background-color: #100E0C;
+      border-radius: 50%;
+    }
+    .perforated-divider::after {
+      content: '';
+      position: absolute;
+      right: -12px;
+      top: -6px;
+      width: 12px;
+      height: 12px;
+      background-color: #100E0C;
+      border-radius: 50%;
+    }
+    /* Pulse indicator */
+    @keyframes emberPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .ember-breathe {
+      animation: emberPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DED2BD;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-[#181512] text-papel-ink font-sans antialiased p-3 sm:p-4 min-h-screen">
+
+  <!-- Container for the 3 frames presentation -->
+  <div class="max-w-md mx-auto space-y-6">
+
+    <!-- Header / System Context Banner -->
+    <header class="bg-[#1C1712] border border-plancha-line rounded-xl p-3.5 flex items-center justify-between text-[#F1EBDD]">
+      <div class="flex items-center space-x-2.5">
+        <div class="w-8 h-8 rounded-lg bg-papel-green text-papel-cream flex items-center justify-center font-display font-black text-xl tracking-tight">
+          V
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="font-display font-black text-lg tracking-tight uppercase leading-none">VivoMenu</h1>
+            <span class="text-[10px] font-mono uppercase bg-[#2A221B] px-1.5 py-0.5 rounded text-plancha-ember border border-plancha-line">Plancha & Papel</span>
+          </div>
+          <p class="text-[11px] text-papel-muted font-mono leading-tight mt-0.5">Burger House · San Miguel de Tucumán</p>
+        </div>
+      </div>
+      <div class="text-right">
+        <div class="flex items-center space-x-1.5 justify-end">
+          <span class="w-2 h-2 rounded-full bg-papel-green ember-breathe"></span>
+          <span class="text-[11px] font-mono text-[#F1EBDD] font-semibold">ONLINE</span>
+        </div>
+        <span class="text-[10px] text-papel-muted font-mono">App Shell v1.0</span>
+      </div>
+    </header>
+
+    <!-- FRAME C: MOBILE (Primary Target Frame for Mobile Device Context) -->
+    <section class="bg-papel-cream border-2 border-papel-line rounded-2xl overflow-hidden shadow-xl">
+      <!-- Frame Title Tag -->
+      <div class="bg-papel-card px-4 py-2 border-b border-papel-line flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <span class="px-2 py-0.5 bg-papel-green text-papel-cream text-[10px] font-mono font-bold rounded uppercase">Frame C</span>
+          <span class="text-xs font-semibold text-papel-ink">Mobile Shell (Pantalla Principal)</span>
+        </div>
+        <span class="text-[11px] font-mono text-papel-muted">390×844 · Rioplatense</span>
+      </div>
+
+      <!-- Mobile Screen Mockup Inner Container -->
+      <div class="relative bg-papel-cream min-h-[580px] flex flex-col justify-between">
+        
+        <!-- Mobile Top Nav / Local Bar -->
+        <div class="bg-papel-card border-b border-papel-line px-3.5 py-2.5 flex items-center justify-between sticky top-0 z-20">
+          <div class="flex items-center space-x-2.5">
+            <div class="w-7 h-7 bg-papel-ink rounded-lg flex items-center justify-center text-papel-cream font-display font-black text-sm">
+              BH
+            </div>
+            <div>
+              <div class="flex items-center space-x-1.5">
+                <span class="font-display font-black text-base uppercase tracking-tight text-papel-ink leading-none">Burger House</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-papel-green"></span>
+              </div>
+              <span class="text-[10px] font-mono text-papel-muted">Cierra 00:30 · Tucumán</span>
+            </div>
+          </div>
+
+          <!-- Quick Action / Status Chip -->
+          <div class="flex items-center space-x-2">
+            <div class="flex items-center space-x-1 bg-[#1F4A38]/10 text-papel-green px-2 py-1 rounded-full text-[11px] font-mono font-bold border border-papel-green/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-papel-green"></span>
+              <span>ABIERTO</span>
+            </div>
+            <button class="w-8 h-8 rounded-lg border border-papel-line flex items-center justify-center text-papel-ink active:translate-y-px">
+              <i class="ph-bold ph-bell text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Main Content (Previewing Live Comandas Ticket feed) -->
+        <div class="p-3.5 space-y-3.5 flex-1">
+          <!-- Top alert banner for local service -->
+          <div class="bg-papel-card border border-papel-line p-2.5 rounded-xl flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <i class="ph-bold ph-whatsapp-logo text-papel-green text-lg"></i>
+              <span class="text-xs font-semibold text-papel-ink">Pedidos de WhatsApp en vivo</span>
+            </div>
+            <span class="font-mono text-xs font-bold text-papel-green bg-papel-green/10 px-2 py-0.5 rounded-md">3 PENDIENTES</span>
+          </div>
+
+          <!-- Live Ticket Preview (with physical ticket motifs: perforation & sawtooth) -->
+          <div class="relative bg-papel-card border border-papel-line rounded-xl p-3.5 pb-5 sawtooth-bottom-papel shadow-sm">
+            <!-- Ticket Header -->
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="flex items-center space-x-2">
+                  <span class="font-mono font-bold text-sm text-papel-ink">#0148</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-[#93650A]/15 text-[#93650A] border border-[#93650A]/20 uppercase">Nuevo</span>
+                </div>
+                <h4 class="font-bold text-sm text-papel-ink mt-0.5">Lucía Paz</h4>
+                <p class="text-[11px] text-papel-muted">Barrio Norte · Envío propio</p>
+              </div>
+              <div class="text-right">
+                <span class="font-mono font-bold text-xs text-papel-emberInk bg-[#F0A04B]/15 px-2 py-0.5 rounded border border-[#F0A04B]/30">04:18 min</span>
+                <p class="font-mono text-[11px] text-papel-muted mt-1">21:30</p>
+              </div>
+            </div>
+
+            <!-- Ticket Perforation Line -->
+            <div class="my-2.5 border-t border-dashed border-papel-line"></div>
+
+            <!-- Items preview -->
+            <div class="space-y-1 text-xs">
+              <div class="flex justify-between items-center">
+                <span class="text-papel-ink"><span class="font-mono font-bold text-papel-muted mr-1.5">2×</span>Doble cheddar</span>
+                <span class="font-mono font-medium text-papel-ink">$15.800</span>
+              </div>
+              <div class="flex justify-between items-center text-papel-muted text-[11px]">
+                <span class="italic pl-4 text-papel-muted">Sin cebolla, aderezo aparte</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-papel-ink"><span class="font-mono font-bold text-papel-muted mr-1.5">1×</span>Papas con cheddar</span>
+                <span class="font-mono font-medium text-papel-ink">$5.400</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-papel-ink"><span class="font-mono font-bold text-papel-muted mr-1.5">1×</span>Coca 1,5 L</span>
+                <span class="font-mono font-medium text-papel-ink">$3.200</span>
+              </div>
+            </div>
+
+            <!-- Total -->
+            <div class="mt-2.5 pt-2 border-t border-papel-line flex justify-between items-baseline">
+              <span class="text-xs font-semibold uppercase tracking-wider text-papel-muted">Total a cobrar</span>
+              <span class="font-mono font-bold text-base text-papel-ink">$24.400</span>
+            </div>
+
+            <!-- Fast Action Button -->
+            <div class="mt-3 pt-1">
+              <button class="w-full h-11 bg-papel-green hover:bg-[#183a2c] text-papel-cream font-semibold text-xs tracking-wide uppercase rounded-lg flex items-center justify-center space-x-1.5 active:translate-y-px transition-all">
+                <i class="ph-bold ph-check text-sm"></i>
+                <span>Confirmar y mandar a cocina</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Secondary Micro ticket -->
+          <div class="bg-papel-card border border-papel-line rounded-xl p-3 flex items-center justify-between opacity-80">
+            <div class="flex items-center space-x-2.5">
+              <span class="font-mono font-bold text-xs text-papel-muted">#0147</span>
+              <div>
+                <p class="text-xs font-semibold text-papel-ink leading-tight">Martín Juárez · Yerba Buena</p>
+                <p class="text-[10px] font-mono text-papel-muted">1× Smash bacon + Papas · $12.800</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#B33607]/15 text-[#B33607]">En cocina</span>
+          </div>
+        </div>
+
+        <!-- FRAME C: SPECIFIED MOBILE BOTTOM TAB BAR -->
+        <nav class="bg-papel-card border-t border-papel-line px-2 py-2 sticky bottom-0 z-30 shadow-[0_-4px_16px_rgba(36,27,20,0.06)]">
+          <div class="grid grid-cols-5 gap-1 text-center">
+            
+            <!-- Tab 1: Comandas (Active with Badge) -->
+            <button class="flex flex-col items-center justify-center py-1 px-1 rounded-lg text-papel-green bg-papel-green/10 relative">
+              <!-- Live Mono Badge -->
+              <span class="absolute -top-1 right-2 bg-plancha-ember text-papel-ink font-mono font-bold text-[9px] w-4 h-4 rounded-full flex items-center justify-center shadow-sm">
+                3
+              </span>
+              <i class="ph-bold ph-receipt text-lg mb-0.5"></i>
+              <span class="font-display font-black text-[11px] uppercase tracking-tight">Comandas</span>
+            </button>
+
+            <!-- Tab 2: Salón -->
+            <button class="flex flex-col items-center justify-center py-1 px-1 rounded-lg text-papel-muted hover:text-papel-ink">
+              <i class="ph ph-armchair text-lg mb-0.5"></i>
+              <span class="font-display font-black text-[11px] uppercase tracking-tight">Salón</span>
+            </button>
+
+            <!-- Tab 3: Caja -->
+            <button class="flex flex-col items-center justify-center py-1 px-1 rounded-lg text-papel-muted hover:text-papel-ink">
+              <i class="ph ph-cash-register text-lg mb-0.5"></i>
+              <span class="font-display font-black text-[11px] uppercase tracking-tight">Caja</span>
+            </button>
+
+            <!-- Tab 4: Menú -->
+            <button class="flex flex-col items-center justify-center py-1 px-1 rounded-lg text-papel-muted hover:text-papel-ink">
+              <i class="ph ph-book-open text-lg mb-0.5"></i>
+              <span class="font-display font-black text-[11px] uppercase tracking-tight">Menú</span>
+            </button>
+
+            <!-- Tab 5: Más -->
+            <button class="flex flex-col items-center justify-center py-1 px-1 rounded-lg text-papel-muted hover:text-papel-ink">
+              <i class="ph ph-dots-three-outline-vertical text-lg mb-0.5"></i>
+              <span class="font-display font-black text-[11px] uppercase tracking-tight">Más</span>
+            </button>
+            
+          </div>
+        </nav>
+
+      </div>
+    </section>
+
+    <!-- FRAME B: PLANCHA (Tablet Landscape / Kitchen Pass) -->
+    <section class="bg-plancha-night border border-plancha-line rounded-2xl overflow-hidden shadow-2xl film-grain text-[#FAF6EE]">
+      <!-- Frame Title Tag -->
+      <div class="bg-plancha-surface px-4 py-2 border-b border-plancha-line flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <span class="px-2 py-0.5 bg-plancha-ember text-papel-ink text-[10px] font-mono font-bold rounded uppercase">Frame B</span>
+          <span class="text-xs font-semibold text-[#FAF6EE]">PLANCHA (Pase de Cocina · Tablet Landscape)</span>
+        </div>
+        <span class="text-[10px] font-mono text-plancha-ember">56px Rail · Noche</span>
+      </div>
+
+      <!-- Auto-Switch Note Banner -->
+      <div class="bg-plancha-raised/80 border-b border-plancha-line px-3.5 py-1.5 flex items-center justify-between text-[11px]">
+        <div class="flex items-center space-x-1.5 text-papel-cream/80">
+          <i class="ph-bold ph-arrows-clockwise text-plancha-ember"></i>
+          <span>Modo adaptativo: <strong>Abre el local → pasa a Plancha</strong>. Cierra → vuelve a Papel.</span>
+        </div>
+        <span class="text-[10px] font-mono text-plancha-ember">AUTO</span>
+      </div>
+
+      <!-- THE 56PX THIN TOP RAIL -->
+      <header class="h-14 bg-plancha-surface border-b border-plancha-line px-3 flex items-center justify-between">
+        <!-- Left: Logo & Navigation Tabs -->
+        <div class="flex items-center space-x-3">
+          <!-- Small Brand Logo -->
+          <div class="flex items-center space-x-1.5">
+            <div class="w-8 h-8 bg-plancha-raised border border-plancha-line rounded-lg flex items-center justify-center font-display font-black text-sm text-plancha-ember">
+              BH
+            </div>
+            <span class="font-display font-black text-sm tracking-tight text-white uppercase hidden sm:inline">Burger House</span>
+          </div>
+
+          <div class="h-5 w-px bg-plancha-line mx-1"></div>
+
+          <!-- Large Tabs: Comandas · Caja · Salón -->
+          <nav class="flex items-center space-x-1">
+            <!-- Active Tab: Comandas -->
+            <button class="px-2.5 py-1.5 rounded-lg bg-plancha-raised text-white border border-plancha-line flex items-center space-x-1.5">
+              <span class="font-display font-black text-sm uppercase tracking-tight">Comandas</span>
+              <span class="w-2 h-2 rounded-full bg-plancha-ember ember-breathe"></span>
+            </button>
+            <button class="px-2.5 py-1.5 rounded-lg text-papel-muted hover:text-white transition-colors">
+              <span class="font-display font-black text-sm uppercase tracking-tight">Caja</span>
+            </button>
+            <button class="px-2.5 py-1.5 rounded-lg text-papel-muted hover:text-white transition-colors">
+              <span class="font-display font-black text-sm uppercase tracking-tight">Salón</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Right Utilities: Clock, Sound, Push Dot, Chip Abierto -->
+        <div class="flex items-center space-x-2">
+          <!-- Live Clock in Mono -->
+          <div class="bg-plancha-night px-2.5 py-1 rounded-md border border-plancha-line">
+            <span class="font-mono font-bold text-sm text-plancha-ember tracking-wider">21:34</span>
+          </div>
+
+          <!-- Sound Icon (On) -->
+          <button class="w-8 h-8 rounded-lg bg-plancha-night border border-plancha-line flex items-center justify-center text-white hover:text-plancha-ember">
+            <i class="ph-bold ph-speaker-high text-sm"></i>
+          </button>
+
+          <!-- Push Status Dot -->
+          <div class="flex items-center px-1.5" title="Conexión en vivo activa">
+            <span class="w-2.5 h-2.5 rounded-full bg-papel-green ember-breathe"></span>
+          </div>
+
+          <!-- Abierto Chip -->
+          <div class="bg-[#1F4A38]/20 border border-papel-green/30 px-2 py-1 rounded-full flex items-center space-x-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-papel-green"></span>
+            <span class="font-mono text-[10px] font-bold text-papel-green uppercase">Abierto</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Plancha Live Pass Preview Strip (Showing glowing ticket cards) -->
+      <div class="p-3 bg-plancha-night overflow-x-auto">
+        <div class="flex space-x-2.5 min-w-[340px]">
+          <!-- Column: Nuevo with warm soft glow -->
+          <div class="flex-1 bg-plancha-surface/90 border border-plancha-line rounded-xl p-2.5 relative">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center space-x-1.5">
+                <span class="font-display font-black text-xs uppercase tracking-tight text-white">Nuevos</span>
+                <span class="w-2 h-2 rounded-full bg-plancha-ember ember-breathe"></span>
+              </div>
+              <span class="font-mono text-[10px] text-plancha-ember font-bold">1 TICKET</span>
+            </div>
+
+            <!-- Cream Ticket Card on Dark Surface -->
+            <div class="bg-plancha-card text-papel-ink rounded-lg p-2.5 sawtooth-bottom shadow-lg">
+              <div class="flex justify-between items-baseline">
+                <span class="font-mono font-bold text-xs">#0148</span>
+                <span class="font-mono text-[10px] font-bold text-papel-emberInk bg-[#F0A04B]/20 px-1 rounded">04:18</span>
+              </div>
+              <p class="font-bold text-xs mt-0.5 truncate">Lucía Paz</p>
+              <div class="perforated-divider"></div>
+              <p class="font-mono text-[11px] leading-tight">2× Doble cheddar<br>1× Papas c/ cheddar</p>
+              <div class="mt-2 pt-1 border-t border-papel-line flex justify-between items-center">
+                <span class="font-mono font-bold text-xs">$24.400</span>
+                <button class="bg-plancha-ember text-papel-ink font-bold text-[10px] px-2 py-1 rounded uppercase font-mono">
+                  Marchar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column: En Cocina -->
+          <div class="flex-1 bg-plancha-surface/90 border border-plancha-line rounded-xl p-2.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display font-black text-xs uppercase tracking-tight text-papel-muted">En Cocina</span>
+              <span class="font-mono text-[10px] text-papel-muted">1 TICKET</span>
+            </div>
+            <!-- Second ticket -->
+            <div class="bg-plancha-card/95 text-papel-ink rounded-lg p-2.5 sawtooth-bottom">
+              <div class="flex justify-between items-baseline">
+                <span class="font-mono font-bold text-xs">#0147</span>
+                <span class="font-mono text-[10px] text-papel-muted">12:30</span>
+              </div>
+              <p class="font-bold text-xs mt-0.5 truncate">Martín Juárez</p>
+              <div class="perforated-divider"></div>
+              <p class="font-mono text-[11px]">1× Smash bacon + Papas</p>
+              <div class="mt-2 pt-1 border-t border-papel-line flex justify-between items-center">
+                <span class="font-mono font-bold text-xs">$12.800</span>
+                <button class="bg-papel-green text-papel-cream font-bold text-[10px] px-2 py-1 rounded uppercase font-mono">
+                  Listo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRAME A: PAPEL (Desktop Sidebar & Management Layout) -->
+    <section class="bg-papel-card border-2 border-papel-line rounded-2xl overflow-hidden shadow-xl">
+      <!-- Frame Title Tag -->
+      <div class="bg-papel-cream px-4 py-2 border-b border-papel-line flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <span class="px-2 py-0.5 bg-papel-ink text-papel-cream text-[10px] font-mono font-bold rounded uppercase">Frame A</span>
+          <span class="text-xs font-semibold text-papel-ink">PAPEL (Desktop Shell · Backoffice & Administración)</span>
+        </div>
+        <span class="text-[10px] font-mono text-papel-muted">Sidebar 248px</span>
+      </div>
+
+      <!-- Desktop Shell Representation -->
+      <div class="p-3.5 space-y-4">
+        
+        <!-- The Left Sidebar Representation (248px equivalent) -->
+        <aside class="w-full bg-papel-card border border-papel-line rounded-xl p-3.5 space-y-4">
+          
+          <!-- Top: Brand Header with Local Name -->
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-papel-green text-papel-cream rounded-xl flex items-center justify-center font-display font-black text-xl shadow-sm">
+              BH
+            </div>
+            <div class="flex-1 min-w-0">
+              <h2 class="font-display font-black text-lg tracking-tight uppercase leading-none text-papel-ink truncate">
+                Burger House
+              </h2>
+              <span class="text-[11px] font-mono text-papel-muted">San Miguel de Tucumán</span>
+            </div>
+          </div>
+
+          <!-- BIG TOGGLE "Local Abierto" -->
+          <div class="bg-papel-cream border border-papel-line rounded-xl p-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-papel-ink block">Local abierto</span>
+                <span class="font-mono text-[11px] text-papel-green font-semibold">Cierra 00:30</span>
+              </div>
+              <!-- Green Toggle Switch -->
+              <div class="w-12 h-6 bg-papel-green rounded-full p-0.5 flex items-center justify-end cursor-pointer shadow-inner">
+                <div class="w-5 h-5 bg-papel-card rounded-full shadow-md"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-papel-line"></div>
+
+          <!-- NAV GROUP 1: SERVICIO -->
+          <div class="space-y-1">
+            <div class="px-2 py-1 flex items-center justify-between">
+              <span class="font-display font-extrabold text-xs text-papel-muted uppercase tracking-wider">Servicio</span>
+              <span class="text-[9px] font-mono text-papel-muted">VIVO</span>
+            </div>
+            
+            <!-- Comandas (Active with Live Badge) -->
+            <a href="#" class="flex items-center justify-between px-2.5 py-2 rounded-lg bg-papel-cream text-papel-ink font-semibold text-xs border border-papel-line shadow-sm">
+              <div class="flex items-center space-x-2.5">
+                <i class="ph-bold ph-receipt text-papel-green text-base"></i>
+                <span>Comandas</span>
+              </div>
+              <span class="font-mono font-bold text-[11px] bg-plancha-ember text-papel-ink px-1.5 py-0.5 rounded">3</span>
+            </a>
+
+            <!-- Caja -->
+            <a href="#" class="flex items-center justify-between px-2.5 py-2 rounded-lg text-papel-muted hover:bg-papel-cream/60 text-xs transition-colors">
+              <div class="flex items-center space-x-2.5">
+                <i class="ph ph-cash-register text-base"></i>
+                <span>Caja</span>
+              </div>
+              <span class="font-mono text-[10px] text-papel-muted">$142.800</span>
+            </a>
+
+            <!-- Salón -->
+            <a href="#" class="flex items-center justify-between px-2.5 py-2 rounded-lg text-papel-muted hover:bg-papel-cream/60 text-xs transition-colors">
+              <div class="flex items-center space-x-2.5">
+                <i class="ph ph-armchair text-base"></i>
+                <span>Salón</span>
+              </div>
+              <span class="font-mono text-[10px] text-papel-muted">8/12</span>
+            </a>
+          </div>
+
+          <!-- NAV GROUP 2: NEGOCIO -->
+          <div class="space-y-1">
+            <div class="px-2 py-1">
+              <span class="font-display font-extrabold text-xs text-papel-muted uppercase tracking-wider">Negocio</span>
+            </div>
+
+            <a href="#" class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded-lg text-papel-muted hover:bg-papel-cream/60 text-xs">
+              <i class="ph ph-chart-line-up text-base"></i>
+              <span>Resumen</span>
+            </a>
+            <a href="#" class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded-lg text-papel-muted hover:bg-papel-cream/60 text-xs">
+              <i class="ph ph-shopping-bag text-base"></i>
+              <span>Pedidos</span>
+            </a>
+            <a href="#" class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded-lg text-papel-muted hover:bg-papel-cream/60 text-xs">
+              <i class="ph ph-book-open text-base"></i>
+              <span>Menú</span>
+            </a>
+            <a href="#" class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded-lg text-papel-muted hover:bg-papel-cream/60 text-xs">
+              <i class="ph ph-package text-base"></i>
+              <span>Stock</span>
+            </a>
+            <a href="#" class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded-lg text-papel-muted hover:bg-papel-cream/60 text-xs">
+              <i class="ph ph-users text-base"></i>
+              <span>Clientes</span>
+            </a>
+          </div>
+
+          <!-- NAV GROUP 3: AJUSTES -->
+          <div class="space-y-1">
+            <div class="px-2 py-1">
+              <span class="font-display font-extrabold text-xs text-papel-muted uppercase tracking-wider">Ajustes</span>
+            </div>
+
+            <a href="#" class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded-lg text-papel-muted hover:bg-papel-cream/60 text-xs">
+              <i class="ph ph-gear text-base"></i>
+              <span>Configuración</span>
+            </a>
+            <a href="#" class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded-lg text-papel-muted hover:bg-papel-cream/60 text-xs">
+              <i class="ph ph-user-circle-gear text-base"></i>
+              <span>Usuarios</span>
+            </a>
+            <a href="#" class="flex items-center space-x-2.5 px-2.5 py-1.5 rounded-lg text-papel-muted hover:bg-papel-cream/60 text-xs">
+              <i class="ph ph-question text-base"></i>
+              <span>Guía</span>
+            </a>
+          </div>
+
+          <!-- Footer of Sidebar -->
+          <div class="pt-2 border-t border-papel-line flex items-center justify-between text-[11px] font-mono text-papel-muted">
+            <span>VivoMenu v2.4</span>
+            <span class="text-papel-green font-semibold">Tucumán, AR</span>
+          </div>
+
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- Footer System Specs -->
+    <footer class="text-center py-2 text-[11px] font-mono text-papel-muted">
+      VivoMenu Sistema: Plancha & Papel · Rioplatense (vos) · ARS $12.400
+    </footer>
+
+  </div>
+
+</body>
+</html>

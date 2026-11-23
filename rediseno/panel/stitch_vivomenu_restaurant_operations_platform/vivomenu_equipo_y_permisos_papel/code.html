@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-background": "#e8e1dd", "on-primary": "#093827", "primary-container": "#1f4a38", "surface-container": "#221f1d", "on-tertiary-fixed": "#341100", "secondary-fixed": "#ffdcbe", "error": "#ffb4ab", "outline": "#8b938d", "tertiary-fixed-dim": "#ffb692", "surface-dim": "#151311", "on-error": "#690005", "secondary": "#ffb871", "on-tertiary": "#552000", "surface-variant": "#373432", "surface-container-low": "#1d1b19", "surface-bright": "#3c3936", "on-primary-container": "#8cb9a2", "primary": "#a3d1b9", "primary-fixed-dim": "#a3d1b9", "on-tertiary-container": "#fb945e", "outline-variant": "#414944", "on-primary-fixed": "#002114", "tertiary-fixed": "#ffdbcb", "error-container": "#93000a", "surface-container-highest": "#373432", "secondary-fixed-dim": "#ffb871", "on-tertiary-fixed-variant": "#793100", "secondary-container": "#995900", "tertiary-container": "#722d00", "on-secondary-fixed-variant": "#6a3c00", "on-secondary": "#4a2800", "surface-container-high": "#2c2927", "tertiary": "#ffb692", "surface": "#151311", "on-primary-fixed-variant": "#244f3c", "inverse-on-surface": "#33302d", "on-secondary-container": "#ffe3cc", "primary-fixed": "#beedd4", "on-secondary-fixed": "#2d1600", "on-surface-variant": "#c0c8c2", "on-error-container": "#ffdad6", "surface-tint": "#a3d1b9", "on-surface": "#e8e1dd", "background": "#151311", "surface-container-lowest": "#100e0c", "inverse-surface": "#e8e1dd", "inverse-primary": "#3c6753" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-kds": "1.5rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "space-md": "1rem", "space-xl": "2.5rem", "margin": "1.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-xs": "0.25rem" }, "fontFamily": { "label-lg": [ "Geist" ], "body-lg": [ "Geist" ], "headline-lg": [ "Anton" ], "headline-sm": [ "Anton" ], "body-md": [ "Geist" ], "data-mono-md": [ "JetBrains Mono" ], "label-md": [ "Geist" ], "headline-md": [ "Anton" ], "headline-lg-mobile": [ "Anton" ], "headline-xl-mobile": [ "Anton" ], "data-mono-lg": [ "JetBrains Mono" ], "body-sm": [ "Geist" ], "headline-xl": [ "Anton" ], "data-mono-sm": [ "JetBrains Mono" ] }, "fontSize": { "label-lg": [ "14px", { "lineHeight": "20px", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "headline-lg": [ "40px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-sm": [ "20px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "400" } ], "body-md": [ "15px", { "lineHeight": "22px", "fontWeight": "400" } ], "data-mono-md": [ "14px", { "lineHeight": "18px", "fontWeight": "500" } ], "label-md": [ "12px", { "lineHeight": "16px", "fontWeight": "600" } ], "headline-md": [ "28px", { "lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-lg-mobile": [ "28px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-xl-mobile": [ "36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "data-mono-lg": [ "18px", { "lineHeight": "22px", "fontWeight": "600" } ], "body-sm": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-xl": [ "56px", { "lineHeight": "60px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "data-mono-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ] } } } };</script></head><body class="bg-surface-container-lowest font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.6)]"><div class="h-16 w-full px-gutter-kds flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface">BURGER HOUSE</span><span class="font-label-md text-label-md uppercase px-space-sm py-0.5 rounded-full bg-primary-container text-on-primary-container tracking-wider flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>ABIERTO</span></div><div class="h-6 w-px bg-surface-variant hidden sm:block"></div><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant uppercase hidden md:inline-block tracking-tight">TURNO NOCHE #42</span></div><nav class="flex items-center gap-space-xs p-1 bg-surface-container-low rounded-lg" data-active-classes="bg-primary-container text-on-primary-container font-label-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="comandas" href="#">COMANDAS</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="caja" href="#">CAJA</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="salon" href="#">SALÓN</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="arqueo" href="#">ARQUEO</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-1.5 rounded-lg"><span class="font-data-mono-lg text-data-mono-lg text-secondary font-semibold">21:34</span><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">TUC</span></div><div class="flex items-center gap-space-xs"><button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Sonido activado" type="button"><span class="material-symbols-outlined text-[20px] text-on-surface">volume_up</span></button><button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-primary transition-colors" title="Conexión Push en vivo" type="button"><span class="material-symbols-outlined text-[20px] text-primary">sync_saved_locally</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full bg-[#F1EBDD] text-[#241B14] px-margin-desktop py-space-xl flex flex-col gap-space-xl min-h-[calc(100vh-4rem)]">
+<!-- Header Section -->
+<header class="flex flex-col gap-space-sm w-full">
+<div class="flex flex-wrap items-center gap-space-xs text-on-surface-variant font-data-mono-sm text-data-mono-sm uppercase tracking-wider text-[#6B5D4F]">
+<span>EQUIPO &amp; SEGURIDAD</span>
+<span class="opacity-40">/</span>
+<span>ROLES Y ACCESOS</span>
+<span class="opacity-40">/</span>
+<span class="text-[#241B14] font-semibold">BURGER HOUSE CENTRO</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg uppercase text-[#241B14] tracking-tight">EQUIPO Y PERMISOS</h1>
+<p class="font-body-md text-body-md text-[#6B5D4F] mt-1 max-w-3xl">
+            Administración de usuarios, asignación de turnos y control de acceso por puesto de trabajo.
+          </p>
+</div>
+<div class="flex items-center gap-space-sm bg-[#E8E1CF] px-space-md py-space-sm rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-[18px] text-[#1F4A38]">verified_user</span>
+<span class="font-data-mono-sm text-data-mono-sm text-[#241B14]">Seguridad 2FA activa para Dueño y Encargados</span>
+</div>
+</div>
+<!-- Metric Strip -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md mt-space-sm">
+<div class="bg-[#FAF6EE] p-space-md rounded-lg shadow-sm flex flex-col">
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F] uppercase">Personal Activo</span>
+<span class="font-headline-md text-headline-md text-[#241B14] mt-0.5">6 COLABORADORES</span>
+</div>
+<div class="bg-[#FAF6EE] p-space-md rounded-lg shadow-sm flex flex-col">
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F] uppercase">Perfiles Definidos</span>
+<span class="font-headline-md text-headline-md text-[#241B14] mt-0.5">4 ROLES ACTIVOS</span>
+</div>
+<div class="bg-[#FAF6EE] p-space-md rounded-lg shadow-sm flex flex-col">
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F] uppercase">Última Invitación</span>
+<span class="font-data-mono-lg text-data-mono-lg text-[#241B14] mt-1.5">HACE 2 DÍAS</span>
+</div>
+<div class="bg-[#FAF6EE] p-space-md rounded-lg shadow-sm flex flex-col">
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F] uppercase">Terminales Conectadas</span>
+<span class="font-data-mono-lg text-data-mono-lg text-[#1F4A38] mt-1.5">3 EN SERVICIO</span>
+</div>
+</div>
+</header>
+<!-- Main Content 2-Column Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg w-full items-start">
+<!-- Left Column: Staff List (approx 65%) -->
+<section class="lg:col-span-8 flex flex-col gap-space-md">
+<!-- Filter Toolbar -->
+<div class="bg-[#FAF6EE] p-space-md rounded-lg shadow-sm flex flex-col sm:flex-row gap-space-md justify-between items-stretch sm:items-center">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-[#6B5D4F]">search</span>
+<input class="w-full h-11 pl-10 pr-3 rounded bg-[#F1EBDD] text-[#241B14] placeholder-[#6B5D4F] font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-[#1F4A38]" id="searchStaff" placeholder="Buscar por nombre o correo..." type="text"/>
+</div>
+<!-- Filter Pills -->
+<div class="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0" id="roleFilterPills">
+<button class="filter-pill active px-space-sm py-1.5 rounded font-label-md text-label-md uppercase bg-[#1F4A38] text-[#FAF6EE] tracking-wide" data-role="all">Todos (6)</button>
+<button class="filter-pill px-space-sm py-1.5 rounded font-label-md text-label-md uppercase bg-[#E8E1CF] hover:bg-[#ded2bd] text-[#241B14] tracking-wide transition-colors" data-role="dueno">Dueño (1)</button>
+<button class="filter-pill px-space-sm py-1.5 rounded font-label-md text-label-md uppercase bg-[#E8E1CF] hover:bg-[#ded2bd] text-[#241B14] tracking-wide transition-colors" data-role="encargado">Encargados (2)</button>
+<button class="filter-pill px-space-sm py-1.5 rounded font-label-md text-label-md uppercase bg-[#E8E1CF] hover:bg-[#ded2bd] text-[#241B14] tracking-wide transition-colors" data-role="cajero">Cajeros (1)</button>
+<button class="filter-pill px-space-sm py-1.5 rounded font-label-md text-label-md uppercase bg-[#E8E1CF] hover:bg-[#ded2bd] text-[#241B14] tracking-wide transition-colors" data-role="mozo">Mozos (2)</button>
+</div>
+</div>
+<!-- Staff List (Physical Ticket Cards Stack) -->
+<div class="flex flex-col gap-space-sm" id="staffCardContainer">
+<!-- Staff 1: Martín Juárez (Dueño) -->
+<article class="staff-card bg-[#FAF6EE] rounded-lg shadow-sm p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-md transition-all hover:shadow-md" data-role="dueno">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-12 h-12 rounded bg-[#1F4A38] text-[#FAF6EE] font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                MJ
+              </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h3 class="font-headline-sm text-headline-sm text-[#241B14] uppercase leading-none tracking-tight">Martín Juárez</h3>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#1F4A38] text-[#FAF6EE] font-label-md text-label-md uppercase tracking-wider">
+<span class="material-symbols-outlined text-[14px]">lock</span> DUEÑO
+                  </span>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F] truncate mt-0.5">martin@burgerhouse.com.ar</span>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="w-2 h-2 rounded-full bg-[#1F4A38] shrink-0"></span>
+<span class="font-body-sm text-body-sm text-[#241B14] font-medium">En servicio ahora</span>
+<span class="text-[#6B5D4F] font-data-mono-sm text-data-mono-sm">· Hace 4 min (Mostrador Caja 01)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-end md:self-center shrink-0">
+<span class="px-space-md py-2 bg-[#E8E1CF] text-[#6B5D4F] font-label-md text-label-md uppercase rounded tracking-wider cursor-not-allowed select-none">
+                Titular de cuenta
+              </span>
+</div>
+</article>
+<!-- Staff 2: Roberto Díaz (Encargado) -->
+<article class="staff-card bg-[#FAF6EE] rounded-lg shadow-sm p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-md transition-all hover:shadow-md" data-role="encargado">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-12 h-12 rounded bg-[#93650A] text-[#FAF6EE] font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                RD
+              </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h3 class="font-headline-sm text-headline-sm text-[#241B14] uppercase leading-none tracking-tight">Roberto "Tito" Díaz</h3>
+<div class="relative inline-block">
+<select class="appearance-none bg-[#E8E1CF] hover:bg-[#ded2bd] text-[#241B14] font-label-md text-label-md uppercase py-0.5 pl-2.5 pr-6 rounded cursor-pointer tracking-wider focus:outline-none">
+<option selected="">Encargado</option>
+<option>Cajero</option>
+<option>Mozo</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-[14px] text-[#241B14]">expand_more</span>
+</div>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F] truncate mt-0.5">rdiaz.tuc@gmail.com</span>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="w-2 h-2 rounded-full bg-[#1F4A38] shrink-0"></span>
+<span class="font-body-sm text-body-sm text-[#241B14] font-medium">En servicio</span>
+<span class="text-[#6B5D4F] font-data-mono-sm text-data-mono-sm">· Hace 18 min (KDS Cocina)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end md:self-center shrink-0">
+<button class="px-space-md py-2 rounded text-[#6B5D4F] hover:text-[#93000a] hover:bg-[#fbdcd9] font-label-md text-label-md uppercase tracking-wider transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                Quitar
+              </button>
+</div>
+</article>
+<!-- Staff 3: Luciana Gómez (Cajera) -->
+<article class="staff-card bg-[#FAF6EE] rounded-lg shadow-sm p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-md transition-all hover:shadow-md" data-role="cajero">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-12 h-12 rounded bg-[#722d00] text-[#FAF6EE] font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                LG
+              </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h3 class="font-headline-sm text-headline-sm text-[#241B14] uppercase leading-none tracking-tight">Luciana Gómez</h3>
+<div class="relative inline-block">
+<select class="appearance-none bg-[#E8E1CF] hover:bg-[#ded2bd] text-[#241B14] font-label-md text-label-md uppercase py-0.5 pl-2.5 pr-6 rounded cursor-pointer tracking-wider focus:outline-none">
+<option>Encargado</option>
+<option selected="">Cajero</option>
+<option>Mozo</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-[14px] text-[#241B14]">expand_more</span>
+</div>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F] truncate mt-0.5">lgomez.caja@gmail.com</span>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="w-2 h-2 rounded-full bg-[#6B5D4F] shrink-0"></span>
+<span class="font-body-sm text-body-sm text-[#6B5D4F]">Turno Tarde finalizado</span>
+<span class="text-[#6B5D4F] font-data-mono-sm text-data-mono-sm">· Hoy 17:30 hs (Caja 01)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end md:self-center shrink-0">
+<button class="px-space-md py-2 rounded text-[#6B5D4F] hover:text-[#93000a] hover:bg-[#fbdcd9] font-label-md text-label-md uppercase tracking-wider transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                Quitar
+              </button>
+</div>
+</article>
+<!-- Staff 4: Gonzalo Morales (Mozo) -->
+<article class="staff-card bg-[#FAF6EE] rounded-lg shadow-sm p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-md transition-all hover:shadow-md" data-role="mozo">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-12 h-12 rounded bg-[#373432] text-[#FAF6EE] font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                GM
+              </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h3 class="font-headline-sm text-headline-sm text-[#241B14] uppercase leading-none tracking-tight">Gonzalo Morales</h3>
+<div class="relative inline-block">
+<select class="appearance-none bg-[#E8E1CF] hover:bg-[#ded2bd] text-[#241B14] font-label-md text-label-md uppercase py-0.5 pl-2.5 pr-6 rounded cursor-pointer tracking-wider focus:outline-none">
+<option>Encargado</option>
+<option>Cajero</option>
+<option selected="">Mozo</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-[14px] text-[#241B14]">expand_more</span>
+</div>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F] truncate mt-0.5">gmorales381@gmail.com</span>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="w-2 h-2 rounded-full bg-[#1F4A38] shrink-0"></span>
+<span class="font-body-sm text-body-sm text-[#241B14] font-medium">En servicio (Móvil Salón)</span>
+<span class="text-[#6B5D4F] font-data-mono-sm text-data-mono-sm">· Hace 8 min (Mesa 04)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end md:self-center shrink-0">
+<button class="px-space-md py-2 rounded text-[#6B5D4F] hover:text-[#93000a] hover:bg-[#fbdcd9] font-label-md text-label-md uppercase tracking-wider transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                Quitar
+              </button>
+</div>
+</article>
+<!-- Staff 5: Camila Soria (Moza) -->
+<article class="staff-card bg-[#FAF6EE] rounded-lg shadow-sm p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-md transition-all hover:shadow-md" data-role="mozo">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-12 h-12 rounded bg-[#373432] text-[#FAF6EE] font-headline-sm text-headline-sm flex items-center justify-center shrink-0">
+                CS
+              </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h3 class="font-headline-sm text-headline-sm text-[#241B14] uppercase leading-none tracking-tight">Camila Soria</h3>
+<div class="relative inline-block">
+<select class="appearance-none bg-[#E8E1CF] hover:bg-[#ded2bd] text-[#241B14] font-label-md text-label-md uppercase py-0.5 pl-2.5 pr-6 rounded cursor-pointer tracking-wider focus:outline-none">
+<option>Encargado</option>
+<option>Cajero</option>
+<option selected="">Mozo</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-[14px] text-[#241B14]">expand_more</span>
+</div>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F] truncate mt-0.5">cami.soria.tuc@hotmail.com</span>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="w-2 h-2 rounded-full bg-[#6B5D4F] shrink-0"></span>
+<span class="font-body-sm text-body-sm text-[#6B5D4F]">Franco</span>
+<span class="text-[#6B5D4F] font-data-mono-sm text-data-mono-sm">· Ayer 23:45 hs</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end md:self-center shrink-0">
+<button class="px-space-md py-2 rounded text-[#6B5D4F] hover:text-[#93000a] hover:bg-[#fbdcd9] font-label-md text-label-md uppercase tracking-wider transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                Quitar
+              </button>
+</div>
+</article>
+<!-- Staff 6: Federico Albarracín (Invitación pendiente) -->
+<article class="staff-card bg-[#FAF6EE] rounded-lg shadow-sm p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-md transition-all hover:shadow-md" data-role="encargado">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-12 h-12 rounded bg-[#E8E1CF] text-[#6B5D4F] font-headline-sm text-headline-sm flex items-center justify-center shrink-0 border-2 border-dashed border-[#6B5D4F]">
+                FA
+              </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h3 class="font-headline-sm text-headline-sm text-[#241B14] uppercase leading-none tracking-tight">Federico Albarracín</h3>
+<div class="relative inline-block">
+<select class="appearance-none bg-[#E8E1CF] hover:bg-[#ded2bd] text-[#241B14] font-label-md text-label-md uppercase py-0.5 pl-2.5 pr-6 rounded cursor-pointer tracking-wider focus:outline-none">
+<option selected="">Encargado</option>
+<option>Cajero</option>
+<option>Mozo</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 text-[14px] text-[#241B14]">expand_more</span>
+</div>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F] truncate mt-0.5">falbarracin@outlook.com</span>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="w-2 h-2 rounded-full bg-[#F0A04B] shrink-0 animate-pulse"></span>
+<span class="font-body-sm text-body-sm text-[#995900] font-semibold">Invitación pendiente (WhatsApp &amp; Mail)</span>
+<span class="text-[#6B5D4F] font-data-mono-sm text-data-mono-sm">· Pendiente de registro</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-end md:self-center shrink-0">
+<button class="px-space-md py-1.5 rounded bg-[#E8E1CF] hover:bg-[#ded2bd] text-[#241B14] font-label-md text-label-md uppercase tracking-wider transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px] text-[#1F4A38]">forward_to_inbox</span>
+                Reenviar
+              </button>
+<button class="px-space-sm py-1.5 rounded text-[#6B5D4F] hover:text-[#93000a] font-label-md text-label-md uppercase tracking-wider transition-colors" type="button">
+                Cancelar
+              </button>
+</div>
+</article>
+</div>
+</section>
+<!-- Right Column: Invite Form + Permission Matrix (approx 35%) -->
+<section class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Panel 1: Invitar a alguien -->
+<div class="bg-[#FAF6EE] p-space-lg rounded-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm pb-space-xs">
+<span class="material-symbols-outlined text-[24px] text-[#1F4A38]">person_add</span>
+<h2 class="font-headline-md text-headline-md text-[#241B14] uppercase tracking-tight">INVITAR A ALGUIEN</h2>
+</div>
+<p class="font-body-sm text-body-sm text-[#6B5D4F]">
+            Enviaremos un enlace de acceso directo por email o WhatsApp para configurar su clave y PIN de mostrador.
+          </p>
+<form class="flex flex-col gap-space-md mt-1" id="inviteForm" onsubmit="event.preventDefault(); alert('Invitación enviada correctamente.');">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md uppercase text-[#241B14] tracking-wider">Correo electrónico o WhatsApp</label>
+<input class="w-full h-11 px-3 rounded bg-[#F1EBDD] text-[#241B14] placeholder-[#6B5D4F] font-body-md text-body-md focus:outline-none focus:ring-1 focus:ring-[#1F4A38]" placeholder="ej. franco@burgerhouse.com.ar o +54 9 381..." required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md uppercase text-[#241B14] tracking-wider">Rol asignado</label>
+<div class="grid grid-cols-2 gap-2 mt-1">
+<label class="role-selector-pill flex items-center justify-center p-2 rounded bg-[#F1EBDD] text-[#241B14] cursor-pointer hover:bg-[#E8E1CF] transition-colors has-[:checked]:bg-[#1F4A38] has-[:checked]:text-[#FAF6EE]">
+<input class="hidden" name="newRole" type="radio" value="dueño"/>
+<span class="font-label-md text-label-md uppercase tracking-wider">Dueño</span>
+</label>
+<label class="role-selector-pill flex items-center justify-center p-2 rounded bg-[#F1EBDD] text-[#241B14] cursor-pointer hover:bg-[#E8E1CF] transition-colors has-[:checked]:bg-[#1F4A38] has-[:checked]:text-[#FAF6EE]">
+<input checked="" class="hidden" name="newRole" type="radio" value="encargado"/>
+<span class="font-label-md text-label-md uppercase tracking-wider">Encargado</span>
+</label>
+<label class="role-selector-pill flex items-center justify-center p-2 rounded bg-[#F1EBDD] text-[#241B14] cursor-pointer hover:bg-[#E8E1CF] transition-colors has-[:checked]:bg-[#1F4A38] has-[:checked]:text-[#FAF6EE]">
+<input class="hidden" name="newRole" type="radio" value="cajero"/>
+<span class="font-label-md text-label-md uppercase tracking-wider">Cajero</span>
+</label>
+<label class="role-selector-pill flex items-center justify-center p-2 rounded bg-[#F1EBDD] text-[#241B14] cursor-pointer hover:bg-[#E8E1CF] transition-colors has-[:checked]:bg-[#1F4A38] has-[:checked]:text-[#FAF6EE]">
+<input class="hidden" name="newRole" type="radio" value="mozo"/>
+<span class="font-label-md text-label-md uppercase tracking-wider">Mozo</span>
+</label>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md uppercase text-[#241B14] tracking-wider">PIN de ingreso rápido</label>
+<span class="font-data-mono-sm text-data-mono-sm text-[#6B5D4F]">OPCIONAL</span>
+</div>
+<input class="w-full h-11 px-3 rounded bg-[#F1EBDD] text-[#241B14] placeholder-[#6B5D4F] font-data-mono-md text-data-mono-md tracking-widest focus:outline-none focus:ring-1 focus:ring-[#1F4A38]" maxlength="4" placeholder="4 dígitos para tablet de caja/mozo (••••)" type="password"/>
+</div>
+<button class="w-full h-12 mt-2 bg-[#1F4A38] hover:bg-[#265C46] active:translate-y-px text-[#FAF6EE] font-label-lg text-label-lg uppercase rounded tracking-wider flex items-center justify-center gap-2 transition-all shadow-sm" type="submit">
+<span class="material-symbols-outlined text-[20px]">send</span>
+              ENVIAR INVITACIÓN
+            </button>
+</form>
+</div>
+<!-- Panel 2: Qué ve cada rol (Matrix) -->
+<div class="bg-[#FAF6EE] p-space-lg rounded-lg shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm pb-space-xs">
+<span class="material-symbols-outlined text-[24px] text-[#1F4A38]">shield</span>
+<h2 class="font-headline-md text-headline-md text-[#241B14] uppercase tracking-tight">QUÉ VE CADA ROL</h2>
+</div>
+<p class="font-body-sm text-body-sm text-[#6B5D4F]">
+            Matriz técnica de visibilidad operativa por sección del sistema:
+          </p>
+<div class="w-full overflow-x-auto mt-space-xs">
+<table class="w-full text-left font-data-mono-sm text-data-mono-sm">
+<thead>
+<tr class="bg-[#E8E1CF] text-[#241B14]">
+<th class="p-2 font-semibold">SECCIÓN</th>
+<th class="p-2 text-center font-semibold">DUE</th>
+<th class="p-2 text-center font-semibold">ENC</th>
+<th class="p-2 text-center font-semibold">CAJ</th>
+<th class="p-2 text-center font-semibold">MOZ</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-[#241B14]">
+<tr class="hover:bg-[#F1EBDD]/50 transition-colors">
+<td class="p-2 font-body-sm text-body-sm font-medium">Comandas (Tablero en vivo)</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+</tr>
+<tr class="bg-[#FAF6EE]/50 hover:bg-[#F1EBDD]/50 transition-colors">
+<td class="p-2 font-body-sm text-body-sm font-medium">Caja y Arqueos</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+<td class="p-2 text-center text-[#8b938d]">―</td>
+</tr>
+<tr class="hover:bg-[#F1EBDD]/50 transition-colors">
+<td class="p-2 font-body-sm text-body-sm font-medium">Salón y Mesas</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+</tr>
+<tr class="bg-[#FAF6EE]/50 hover:bg-[#F1EBDD]/50 transition-colors">
+<td class="p-2 font-body-sm text-body-sm font-medium">Menú y Precios</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+<td class="p-2 text-center text-[#8b938d]">―</td>
+<td class="p-2 text-center text-[#8b938d]">―</td>
+</tr>
+<tr class="hover:bg-[#F1EBDD]/50 transition-colors">
+<td class="p-2 font-body-sm text-body-sm font-medium">Resumen e Informes</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+<td class="p-2 text-center text-[#8b938d]">―</td>
+<td class="p-2 text-center text-[#8b938d]">―</td>
+<td class="p-2 text-center text-[#8b938d]">―</td>
+</tr>
+<tr class="bg-[#FAF6EE]/50 hover:bg-[#F1EBDD]/50 transition-colors">
+<td class="p-2 font-body-sm text-body-sm font-medium">Configuración y Facturas</td>
+<td class="p-2 text-center text-[#1F4A38] font-bold">✓</td>
+<td class="p-2 text-center text-[#8b938d]">―</td>
+<td class="p-2 text-center text-[#8b938d]">―</td>
+<td class="p-2 text-center text-[#8b938d]">―</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-space-sm p-space-sm bg-[#E8E1CF] rounded text-[#6B5D4F] font-data-mono-sm text-data-mono-sm leading-relaxed flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-[#93650A] shrink-0 mt-0.5">info</span>
+<span>Nota: Los mozos solo acceden a la comanda móvil de salón y no pueden anular ítems despachados sin PIN de Encargado o Dueño.</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script>
+    (function initStaffFilter() {
+      const searchInput = document.getElementById('searchStaff');
+      const pills = document.querySelectorAll('#roleFilterPills .filter-pill');
+      const cards = document.querySelectorAll('#staffCardContainer .staff-card');
+
+      let currentRole = 'all';
+
+      function applyFilter() {
+        const query = (searchInput.value || '').toLowerCase().trim();
+
+        cards.forEach(card => {
+          const cardRole = card.getAttribute('data-role');
+          const text = card.textContent.toLowerCase();
+
+          const matchesRole = (currentRole === 'all') || (cardRole === currentRole);
+          const matchesQuery = !query || text.includes(query);
+
+          if (matchesRole && matchesQuery) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+
+      pills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          pills.forEach(p => {
+            p.classList.remove('bg-[#1F4A38]', 'text-[#FAF6EE]');
+            p.classList.add('bg-[#E8E1CF]', 'text-[#241B14]');
+          });
+          pill.classList.remove('bg-[#E8E1CF]', 'text-[#241B14]');
+          pill.classList.add('bg-[#1F4A38]', 'text-[#FAF6EE]');
+
+          currentRole = pill.getAttribute('data-role');
+          applyFilter();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-md"><div class="w-full px-gutter-kds flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-data-mono-sm text-data-mono-sm"><div class="flex items-center gap-space-sm"><span>VIVOMENU POS v2.6.4</span><span>•</span><span class="text-primary">SISTEMA EN LÍNEA</span><span>•</span><span>SUCURSAL CENTRO</span></div><div class="flex items-center gap-space-md"><span>PUNTO DE VENTA CAJA 01</span><span>TERMINAL FISCAL ACTIVA</span></div></div></footer></body></html>

@@ -91,6 +91,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     >
       <PanelShell
         business={{
+          id: business.id,
           name: business.name,
           slug: business.slug,
           logoUrl: business.logo_url,

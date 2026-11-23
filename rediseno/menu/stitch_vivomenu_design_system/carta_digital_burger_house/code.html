@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#151311;color:#e8e1dd;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed": "#002114", "tertiary-container": "#fe9760", "surface-bright": "#3c3936", "on-primary-container": "#663900", "on-tertiary": "#552000", "surface-container-lowest": "#100e0c", "on-error-container": "#ffdad6", "secondary-fixed": "#beedd4", "inverse-primary": "#8b5000", "error": "#ffb4ab", "secondary-container": "#244f3c", "surface-tint": "#ffb871", "primary": "#ffc185", "on-error": "#690005", "surface-container-high": "#2c2927", "primary-fixed-dim": "#ffb871", "tertiary-fixed-dim": "#ffb692", "background": "#151311", "surface-dim": "#151311", "tertiary": "#ffbe9f", "on-secondary-container": "#92bfa8", "on-primary": "#4a2800", "surface": "#151311", "primary-fixed": "#ffdcbe", "outline": "#a08d7e", "secondary-fixed-dim": "#a3d1b9", "on-background": "#e8e1dd", "on-secondary": "#093827", "tertiary-fixed": "#ffdbcb", "on-tertiary-fixed": "#341100", "surface-container": "#221f1d", "on-surface": "#e8e1dd", "on-tertiary-fixed-variant": "#793100", "surface-container-highest": "#373432", "inverse-on-surface": "#33302d", "secondary": "#a3d1b9", "surface-variant": "#373432", "on-primary-fixed": "#2d1600", "on-secondary-fixed-variant": "#244f3c", "on-primary-fixed-variant": "#6a3c00", "surface-container-low": "#1d1b19", "error-container": "#93000a", "on-surface-variant": "#d8c3b2", "outline-variant": "#534437", "inverse-surface": "#e8e1dd", "primary-container": "#f0a04b", "on-tertiary-container": "#742f00" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1rem", "margin-tablet": "1.5rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "space-md": "1rem", "margin-desktop": "2rem", "margin": "1rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "gutter-kds": "1.25rem" }, "fontFamily": { "display-lg-mobile": ["Anton"], "headline-sm": ["Anton"], "body-sm": ["Geist"], "display-lg": ["Anton"], "body-md": ["Geist"], "label-caps": ["JetBrains Mono"], "body-lg": ["Geist"], "headline-lg": ["Anton"], "mono-metric": ["JetBrains Mono"], "mono-order": ["JetBrains Mono"], "title-md": ["Geist"], "headline-md": ["Anton"], "mono-sm": ["JetBrains Mono"] }, "fontSize": { "display-lg-mobile": ["36px", { "lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "800" }], "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "800" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "display-lg": ["56px", { "lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "800" }], "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }], "label-caps": ["11px", { "lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg": ["32px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "800" }], "mono-metric": ["16px", { "lineHeight": "20px", "fontWeight": "500" }], "mono-order": ["22px", { "lineHeight": "26px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "title-md": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "800" }], "mono-sm": ["13px", { "lineHeight": "16px", "fontWeight": "500" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.25)]"><div class="h-16 px-gutter flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Volver" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:text-primary transition-colors flex-shrink-0 active:scale-95" onclick="if(window.history.length &gt; 1){history.back()}else{window.close()}"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><img alt='Rustic craft burger joint logo emblem stamp, vintage hand-pressed typography with "BURGER HOUSE" and a minimalist burger skillet silhouette, dark ink on warm cream background' class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC36EgNvUc0DuReRsUBfTme1tEheqYGOIA1FZqlPLqQtVxF0jTo63Xk1VYkauViADQH4LwKIRo6bXOzxcpYZvCl7vzoGlrttO-Tx04sDqE62xP8hbUcn-Xd9vuTBETP87dH73NGYGDoMPvJHw92tEZStuWAbpZEpm8eZggjMzbGG6JtHWH3vZSp58hFGF6fJHlOtauu-GjRDh7yIk-0Q8N516k62WNpc2vlCxL-pOu5"/><div class="flex flex-col min-w-0"><span class="font-label-caps text-label-caps uppercase tracking-wider text-primary truncate">BURGER HOUSE</span><h1 class="font-headline-sm text-headline-sm uppercase text-on-surface truncate leading-none">Carta Digital</h1></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Compartir carta" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-primary transition-colors active:scale-95" onclick="if(navigator.share){navigator.share({title:document.title,url:window.location.href})}else{navigator.clipboard.writeText(window.location.href)}"><span class="material-symbols-outlined text-[20px]">share</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full text-on-surface">
+<!-- Cover Header Visual Hero -->
+<div class="relative w-full h-[210px] overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover brightness-[0.92] contrast-[1.05]" data-alt="Close up artisanal double smash burger with melted golden cheddar cheese, crispy bacon rashers, and grilled onions on rustic greaseproof paper in a warm dim ambient restaurant lighting with rich bokeh and cast iron griddle tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCSFD3oKQpgI9xnGfdCJy4wewKMYKCfkqfqtBQOhNB2m_6zlnYdFLfA6nnBi2O-CS3rFbI-nr1scK2zTo6eCkkXX2jyvL7bum0mrFGX8M4T-K-WP379jGwA0v-RDpFIfVV2QzTM268EjwylIVSVD62ELK0u_4Onp3KzepXbK6ksrJ9s-d8zM-a1vBuG4cVonIfJVGZtddXSAneaUN1MMCSvTdJli4F4f23d8nprRrW"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent"></div>
+</div>
+<!-- Restaurant Profile & Details Block -->
+<div class="relative px-gutter -mt-12 flex flex-col gap-space-sm z-10">
+<!-- Brand Seal / Logo Stamp Overlap -->
+<div class="flex items-end justify-between">
+<div class="w-[74px] h-[74px] rounded-full overflow-hidden shadow-xl bg-surface-container-high p-1 flex-shrink-0">
+<img class="w-full h-full object-cover rounded-full" data-alt="Vintage round stamp emblem for BURGER HOUSE with cast iron skillet silhouette and handcrafted burger illustration, aged ink print on textured artisanal paper" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACWOXK1gHpGc2vWIDYXai5OJpLo-H1bzufKlV5kW5QyrOoaDSiH_LjhtLr8Ti0DgB7aKlnJ5unN5hIRkuv50-3QM8UNBkFUaDTJEY1_DGwgS5HuNoXpXT81ilwfLtVabQnDygyzu6275cx4tEfvutJgY_8EKlvrwqNKJ1PVcYk73u_OmJvcxJqat9zFwQudHEHflI_ypvSiXKcw3BIBq7tQSeJV2yIFnhrkFKy2dXH"/>
+</div>
+<!-- Interactive Table / Dispatch Indicator Tag -->
+<div class="flex items-center gap-space-xs bg-surface-container-high/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary">Despacho activo</span>
+</div>
+</div>
+<!-- Title and Kitchen Status -->
+<div class="flex flex-col gap-1 mt-1">
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-tight leading-none">
+        BURGER HOUSE
+      </h2>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">schedule</span>
+<span>Abierto hasta 00:30 · Cocina a pleno en San Miguel de Tucumán</span>
+</div>
+</div>
+<!-- Dispatch & Operational Metrics Row -->
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-1 text-on-surface-variant font-mono-sm text-mono-sm">
+<div class="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-full whitespace-nowrap shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">two_wheeler</span>
+<span>Envío desde <span class="font-semibold text-on-surface">$1.500</span></span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-full whitespace-nowrap shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">receipt_long</span>
+<span>Mínimo <span class="font-semibold text-on-surface">$8.000</span></span>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-full whitespace-nowrap shadow-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">timer</span>
+<span>Demora <span class="font-semibold text-on-surface">≈ 35 min</span></span>
+</div>
+</div>
+<!-- Mode Switcher Utility -->
+<button class="flex items-center justify-between w-full p-3 rounded-lg bg-surface-container-low active:bg-surface-container transition-colors">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">local_fire_department</span>
+<span class="font-label-caps text-label-caps uppercase text-on-surface">Mirá las tandas de cocción al día</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_forward_ios</span>
+</button>
+</div>
+<!-- Sticky Categories Navigation -->
+<div class="sticky top-16 z-40 bg-surface/95 backdrop-blur-md mt-space-md py-space-xs px-gutter shadow-sm">
+<div class="flex items-center gap-space-md overflow-x-auto no-scrollbar">
+<button class="relative py-2 font-headline-sm text-headline-sm uppercase text-primary whitespace-nowrap">
+        Hamburguesas
+        <span class="absolute bottom-0 left-0 w-full h-[2.5px] bg-primary rounded-full"></span>
+</button>
+<button class="py-2 font-headline-sm text-headline-sm uppercase text-outline hover:text-on-surface transition-colors whitespace-nowrap">
+        Papas &amp; Entradas
+      </button>
+<button class="py-2 font-headline-sm text-headline-sm uppercase text-outline hover:text-on-surface transition-colors whitespace-nowrap">
+        Bebidas
+      </button>
+<button class="py-2 font-headline-sm text-headline-sm uppercase text-outline hover:text-on-surface transition-colors whitespace-nowrap">
+        Dips &amp; Salsas
+      </button>
+<button class="py-2 font-headline-sm text-headline-sm uppercase text-outline hover:text-on-surface transition-colors whitespace-nowrap">
+        Postres
+      </button>
+</div>
+</div>
+<!-- Featured Carousel: Lo Más Pedido -->
+<section class="flex flex-col gap-space-sm mt-space-lg px-gutter">
+<div class="flex items-baseline justify-between">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary rounded-full"></span>
+<h3 class="font-headline-md text-headline-md uppercase tracking-tight text-on-surface">
+          LO MÁS PEDIDO
+        </h3>
+</div>
+<span class="font-label-caps text-label-caps uppercase text-tertiary">3 Destacados</span>
+</div>
+<div class="flex gap-space-md overflow-x-auto no-scrollbar pb-2 -mx-gutter px-gutter">
+<!-- Card 1 -->
+<article class="flex-shrink-0 w-[240px] flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-md">
+<div class="relative w-full h-36 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover active:scale-105 transition-transform duration-300" data-alt="Juicy double smash bacon cheeseburger with glazed brioche bun, double crispy beef patties, oozing yellow cheddar and thick cut bacon strips on wooden surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJoLl_UdZwEZrAwOr886SO4LpUyI590vr0h5560swT3isFB4LXS1cz9F5biN2PESSPMiCZwK484M8JjYlZsh5Eku5D41RNLqJS3uZoWthPq27r3rTAYHXgR0WlF8RT9ai-g8yBsSB7icxlYyv1ZtaNr-FeZF3rRYKSozW4AyxDrsJSHlsPNDN0LRpZZHZGpKOJAL7lWZWT22r7EpDWFORdUDVMB6JQimB-idXa0c3d"/>
+<span class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-md px-2 py-0.5 rounded-full font-label-caps text-label-caps text-primary">
+            Favorito
+          </span>
+</div>
+<div class="p-3 flex flex-col justify-between flex-1 gap-space-sm">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface leading-snug">Smash Bacon Doble</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+              Doble carne smash 90g, cheddar fundido, panceta ahumada crocante y salsa comanda.
+            </p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-mono-order text-mono-order text-primary">$11.800</span>
+<button class="w-9 h-9 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center active:scale-90 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="flex-shrink-0 w-[240px] flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-md">
+<div class="relative w-full h-36 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover active:scale-105 transition-transform duration-300" data-alt="Cast iron skillet filled with golden crispy hand cut fries smothered in hot cheddar cheese sauce and chopped crispy bacon bits with green chives" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWsz1AGkYAeUVC4h2Rzr0sVcjcxX9kTSwRZrgOY1vXVpbSZs0gyAbkJuzWffpZu6R49IgdOFK-CEuQhqSxSAJobzRJk9LMUaEnmCrqUje353F19Y5Lwe16AGjMx4t_AuaVxMU2OZ3K_3ybTzm-Bv5mp3XSGbwxWkiYVPmLfxYdKwTVO_vPryjlB0AR2TMjQW0vxYBpVQeS9b95L7fJ9nc0WDKZoWElR4d1Gr4acgTk"/>
+<span class="absolute top-2 left-2 bg-surface-container-lowest/90 backdrop-blur-md px-2 py-0.5 rounded-full font-label-caps text-label-caps text-secondary">
+            Para compartir
+          </span>
+</div>
+<div class="p-3 flex flex-col justify-between flex-1 gap-space-sm">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface leading-snug">Papas Cheddar &amp; Bacon</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+              Papas bastón crujientes, lluvia de panceta dorada y abundante fondue cheddar.
+            </p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-mono-order text-mono-order text-primary">$7.400</span>
+<button class="w-9 h-9 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center active:scale-90 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="flex-shrink-0 w-[240px] flex flex-col bg-surface-container rounded-xl overflow-hidden shadow-md">
+<div class="relative w-full h-36 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover active:scale-105 transition-transform duration-300" data-alt="Towering triple smashed burger on dark background with crusty edges, dripping American cheese, dill pickle slices, and mustard-mayo burger sauce" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhopRMfmZQeMz2EXRlNCveUlV-GhKvTxUUc9LikelDKipl2lgdycy8PisF5a0BwOJLbwwpeqWydTTNwVY3HFENS2az6rEY31jPGl_cMEwBjqbFNU_IGhrXflKCurRxb1Jv7zaP1cnAIx-RdCDMtpKMuzRyB7_zVmOjDHREeBbJ8J0dfZhZvpNMT-UTkZ0NYMhQCTN6TofxhGsG2qbQK66bqZDyUE8FR1r6n4etQ4Jg"/>
+</div>
+<div class="p-3 flex flex-col justify-between flex-1 gap-space-sm">
+<div>
+<h4 class="font-title-md text-title-md text-on-surface leading-snug">Doble Cheeseburger</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+              Doble medallón tostado a la plancha, cuatro fetas de cheddar y pepinillos agridulces.
+            </p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-mono-order text-mono-order text-primary">$10.200</span>
+<button class="w-9 h-9 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center active:scale-90 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Section: Hamburguesas -->
+<section class="flex flex-col gap-space-sm mt-space-xl px-gutter">
+<div class="flex items-baseline justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-tertiary-container rounded-full"></span>
+<h3 class="font-headline-md text-headline-md uppercase tracking-tight text-on-surface">
+          HAMBURGUESAS
+        </h3>
+</div>
+<span class="font-label-caps text-label-caps uppercase text-outline">Pan de papa casero</span>
+</div>
+<!-- Product Item 1 -->
+<div class="flex items-center justify-between gap-space-md p-space-md bg-surface-container rounded-xl shadow-sm">
+<div class="flex flex-col flex-1 min-w-0">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Smash Clásica Simple</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+          Carne smasheada a la plancha con costra intensa, cebolla grillada, pepinillos y salsa burger artesanal.
+        </p>
+<div class="flex items-center gap-space-md mt-space-sm">
+<span class="font-mono-order text-mono-order text-primary">$8.900</span>
+<button class="h-8 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-caps text-label-caps uppercase flex items-center gap-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Agregar</span>
+</button>
+</div>
+</div>
+<div class="w-24 h-24 rounded-lg overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Simple single patty smash burger with melting cheddar cheese, thinly sliced pickles, toasted potato bun, viewed at 45 degree angle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_t0G3FPS6r6DA5ZHutGrI5Hun9NmUI7SIgBFtnzVLHwHnaCRAXBG6W5_DcgLuWmU-lItc0tpxrlP9kB-1Lp-EsjZXATeOzabiw47Wb-F3StXojBlIfIGKy2RxhphQHEZJhydW32U_7dLLl-vlRjW2fiXAG9-wyYNNv2V9uC_NDMDW4pDMH-KOhajEZOOvo7y2UbaExDlHUsLHmAlxSm54f0mOb0eE4H4H6cdnTwfu"/>
+</div>
+</div>
+<!-- Product Item 2 -->
+<div class="flex items-center justify-between gap-space-md p-space-md bg-surface-container rounded-xl shadow-sm">
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Oklahoma Onion Smash</h4>
+<span class="bg-primary/20 text-primary px-1.5 py-0.5 rounded font-label-caps text-label-caps">TOP</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+          Doble carne aplastada con finas láminas de cebolla crocante caramelizada en la grasa del corte vacuno.
+        </p>
+<div class="flex items-center gap-space-md mt-space-sm">
+<span class="font-mono-order text-mono-order text-primary">$11.200</span>
+<button class="h-8 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-caps text-label-caps uppercase flex items-center gap-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Agregar</span>
+</button>
+</div>
+</div>
+<div class="w-24 h-24 rounded-lg overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Oklahoma fried onion smash burger with shredded sweet caramelized onions pressed directly into seasoned beef patty, oozing cheddar, warm light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWpNgvugMS1MelRk7FeMJiTXUJS3oI8IQS3XOg-Rr16L5ltdusYiUkX8evfBSEyDTB0oESn1T7w0M3w82iDOlBysso6RPamurzt6zc-D1ZjBh9LsGVrR-ahMWaZeEKUAGhRcjsaheTtCxS8GQNragzi-Evryfneh6eyM35DReAkGOt0_ENqrumSxWJHSOI7sX_YFA0KtgfIkYRzNAeA7V2gPkl76jN035N_TgYE5Bk"/>
+</div>
+</div>
+<!-- Product Item 3 -->
+<div class="flex items-center justify-between gap-space-md p-space-md bg-surface-container rounded-xl shadow-sm">
+<div class="flex flex-col flex-1 min-w-0">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Cuádruple Bestia</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+          Cuatro medallones finos de 90g con costra caramelizada, cuádruple cheddar, panceta crocante y barbacoa ahumada.
+        </p>
+<div class="flex items-center gap-space-md mt-space-sm">
+<span class="font-mono-order text-mono-order text-primary">$15.600</span>
+<button class="h-8 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-caps text-label-caps uppercase flex items-center gap-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Agregar</span>
+</button>
+</div>
+</div>
+<div class="w-24 h-24 rounded-lg overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Massive quadruple smash burger stacked high with dripping melted yellow cheese and smoked bacon between brioche buns on butcher paper" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHRv9oLtwEXoQOq-Itl3ZEjMnEbywXMVn9CMuvhER1x7FHsT627iRLmdaL-i0XWpHye6G_LpQWiMyoonTpuTOA608CKb6zLlbZzcBIDsuK-vIufkHqYW0dovfg0vndUMVCVbqpuap1ShRUiwnHmMHP3Cw_11_mosetFLdEA6NtJmWQwvvzxOkQrVf3GDb9EppVicKy_3y633kY2yP6PP2yMOtP_X2m8R9ucQc8clYy"/>
+</div>
+</div>
+<!-- Product Item 4 -->
+<div class="flex items-center justify-between gap-space-md p-space-md bg-surface-container rounded-xl shadow-sm">
+<div class="flex flex-col flex-1 min-w-0">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Smash Provoleta &amp; Chimi</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+          Doble smash con costra crocante de provoleta fundida, hojas de rúcula silvestre y chimichurri serrano tucumano.
+        </p>
+<div class="flex items-center gap-space-md mt-space-sm">
+<span class="font-mono-order text-mono-order text-primary">$12.900</span>
+<button class="h-8 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-caps text-label-caps uppercase flex items-center gap-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Agregar</span>
+</button>
+</div>
+</div>
+<div class="w-24 h-24 rounded-lg overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Argentine style smash burger topped with golden grilled provolone cheese slab and green fresh chimichurri dressing, rustic timber table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLUzRPCoykNyc0tZVi27VAR81BMXnbAT9GIbpU0vFIHtQKxrD9fdzizIdjkwsPb7gQ-ZDJO0d6cZ0AVmyHpN_WeZIxVfiCpoevzbx_oq5G2e2AD4nIfemRSLSMEYGR3cMWxpDEP8NTsDTcVdZXJ93XRu_w5tdFEex7f5DaJQnzk-n9VvRJLHz-OjKnAtL9bzZrA_wzPTNZL0_XzCQrOWnstEKbc82YshYk2lqzUXpy"/>
+</div>
+</div>
+</section>
+<!-- Section: Papas & Acompañamientos -->
+<section class="flex flex-col gap-space-sm mt-space-xl px-gutter mb-28">
+<div class="flex items-baseline justify-between mb-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-secondary rounded-full"></span>
+<h3 class="font-headline-md text-headline-md uppercase tracking-tight text-on-surface">
+          PAPAS &amp; ACOMPAÑAMIENTOS
+        </h3>
+</div>
+<span class="font-label-caps text-label-caps uppercase text-outline">Fritas al momento</span>
+</div>
+<!-- Side Item 1 -->
+<div class="flex items-center justify-between gap-space-md p-space-md bg-surface-container rounded-xl shadow-sm">
+<div class="flex flex-col flex-1 min-w-0">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Papas con Cheddar &amp; Bacon</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+          Papas rústicas doradas doble cocción, fondue de cheddar artesanal y crocante de panceta ahumada.
+        </p>
+<div class="flex items-center gap-space-md mt-space-sm">
+<span class="font-mono-order text-mono-order text-primary">$7.400</span>
+<button class="h-8 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-caps text-label-caps uppercase flex items-center gap-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Agregar</span>
+</button>
+</div>
+</div>
+<div class="w-24 h-24 rounded-lg overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Delicious golden French fries drenched in melted yellow cheddar cheese and crispy bacon bits in a dark ceramic bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0NVcfdpAdXjFEVS3ckEky99Lfw2pExZpfHp-mAbV2ssmZYWOc5_aPKAjdWuWADgfkl3RVNt_70F6AEkFNmhHNiq7H6CE_JN8acYIpmDPFoldVZD-Hrsy5IhQ8PgjE_cgGc7qFtVj_tT1zhzN49xEhpSp2fdp2XMMg2oGfUbFp1lqWHiHQXTGIekXdp6HUA_FYxmgfkpOdAsJqVJbkA7swGPcuNNdxhPJCPTMr8Ypf"/>
+</div>
+</div>
+<!-- Side Item 2 -->
+<div class="flex items-center justify-between gap-space-md p-space-md bg-surface-container rounded-xl shadow-sm">
+<div class="flex flex-col flex-1 min-w-0">
+<h4 class="font-title-md text-title-md text-on-surface truncate">Papas Bravas Tucumanas</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+          Papas rústicas cortadas en cuña con pimentón del valle Calchaquí, alioli de ajo asado y ají criollo.
+        </p>
+<div class="flex items-center gap-space-md mt-space-sm">
+<span class="font-mono-order text-mono-order text-primary">$6.200</span>
+<button class="h-8 px-3 rounded-lg bg-primary-container text-on-primary-container font-label-caps text-label-caps uppercase flex items-center gap-1 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Agregar</span>
+</button>
+</div>
+</div>
+<div class="w-24 h-24 rounded-lg overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Spicy patatas bravas style potato wedges topped with red paprika sauce and swirls of creamy garlic alioli in an artisanal dish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIhTKZEKuRkPeRnIUjKXEa-lTumUlA2Y3h2k4nCo4oSpWdhsWYKK7oJY41ikB84cPe-iq9KfTSQuRkWnnybkkCfTEr-F8-XWf2DzlCr4_gcLzRq1E2s95eQnAguHQgudghxDqWjIorIMf9Yf-VuL4TwNEjetxe-vUlnurvXvqU5AZuYOzQqVSqwHI7VImaI8jkGDD5gbStYz865NEbhyB9QTJLsh9JLSjjd4FwKBhf"/>
+</div>
+</div>
+</section>
+<!-- Floating Sticky Dispatch Cart Bar -->
+<div class="fixed bottom-4 inset-x-0 px-gutter z-50 pointer-events-none">
+<div class="pointer-events-auto w-full max-w-md mx-auto bg-surface-container-highest/95 backdrop-blur-xl rounded-2xl p-3 shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center justify-between gap-space-sm">
+<!-- Cart Summary Left -->
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative w-11 h-11 rounded-xl bg-primary-container flex items-center justify-center flex-shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-on-primary-container text-[22px]">shopping_bag</span>
+<span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-surface-container-lowest text-primary font-mono-sm text-mono-sm font-bold flex items-center justify-center shadow-md">
+            3
+          </span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-outline leading-tight">Tu pedido comanda</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold leading-tight truncate">Ver pedido</span>
+</div>
+</div>
+<!-- Action Button Right -->
+<button class="flex items-center gap-2 bg-primary hover:bg-primary-fixed text-on-primary px-4 py-2.5 rounded-xl font-mono-order text-mono-order active:scale-95 transition-all shadow-md flex-shrink-0">
+<span>$27.600</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div></main></body></html>

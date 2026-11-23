@@ -17,7 +17,7 @@ export default async function AdminImportMenuPage({ params }: { params: Promise<
   if (!business) notFound();
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 p-4">
+    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-6 sm:px-8 sm:py-9">
       <div>
         <Link href={`/admin/negocios/${business.id}`} className="text-sm text-brand underline underline-offset-2">
           ← {business.name}

@@ -11,6 +11,7 @@ export interface OrderConfirmation {
   whatsappOpenedAt: string | null;
   businessName: string;
   businessSlug: string;
+  brandColor: string;
   order: PricedOrder;
   fulfillment: FulfillmentType;
   tableLabel: string | null;
@@ -43,7 +44,7 @@ export async function loadOrderConfirmation(
 
   const { data: business } = await admin
     .from("businesses")
-    .select("id, slug, name, whatsapp_phone, currency")
+    .select("id, slug, name, whatsapp_phone, currency, brand_color")
     .eq("id", order.business_id)
     .maybeSingle();
 
@@ -137,6 +138,7 @@ export async function loadOrderConfirmation(
     createdAt: order.created_at,
     whatsappOpenedAt: order.whatsapp_opened_at,
     businessName: business.name,
+    brandColor: business.brand_color,
     businessSlug: business.slug,
     order: pricedOrder,
     fulfillment: order.fulfillment_type,

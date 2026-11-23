@@ -9,6 +9,7 @@ import { VideoUploadForm } from "@/components/panel/video-upload-form";
 import { AsyncToggle } from "@/components/panel/async-toggle";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
+import { PageFrame, PageHeader, SectionTitle } from "@/components/ui/page-header";
 import { AI_IMAGES_MONTHLY_QUOTA } from "@/lib/ai/quota";
 import { requireStaff } from "@/lib/auth/context";
 import { fetchStaffMenu, fetchStaffProduct } from "@/lib/menu/staff-queries";
@@ -55,113 +56,73 @@ export default async function ProductDetailPage({
   const aiRemaining = Math.max(0, AI_IMAGES_MONTHLY_QUOTA - (aiUsed.data ?? 0));
 
   return (
-    <main className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col gap-6 px-4 py-6 sm:px-8 sm:py-9">
-      <Link href="/panel/menu" className="flex items-center gap-1 text-sm text-ink-500 hover:text-ink-900">
-        <ArrowLeft className="size-4" aria-hidden />
-        Volver al menú
+    <PageFrame>
+      <Link href="/panel/menu" className="eyebrow inline-flex items-center gap-1 hover:text-ink-900">
+        <ArrowLeft className="size-3.5" aria-hidden />
+        Volver a la carta
       </Link>
+      <PageHeader
+        className="mt-3"
+        title={product.name}
+        description={product.is_available ? "Publicado en la carta." : "Apagado: no aparece en la carta."}
+        actions={
+          <Link
+            href={`/m/${staff.business.slug}`}
+            target="_blank"
+            className="flex min-h-touch items-center gap-2 rounded-lg border border-ink-200 px-3 text-sm font-semibold text-ink-700 hover:bg-ink-100"
+          >
+            Ver en la carta
+          </Link>
+        }
+      />
 
-      <div className="rounded-2xl border border-ink-200 bg-surface p-5">
-        <h1 className="mb-3 display text-3xl text-ink-900">
-          {product.name}
-        </h1>
-
-        <ImageUploadForm
-          currentUrl={product.image_url}
-          action={uploadProductImage.bind(null, product.id)}
-          aspect="tall"
-        />
-
-        <div className="mt-4 border-t border-ink-100 pt-4">
-          <h2 className="mb-2 text-sm font-semibold text-ink-900">Video del plato</h2>
-          <VideoUploadForm
-            currentUrl={product.video_url}
-            posterUrl={product.image_url}
-            action={uploadProductVideo.bind(null, product.id)}
-            remove={removeProductVideo.bind(null, product.id)}
-          />
-        </div>
-
-        <div className="mt-4 border-t border-ink-100 pt-4">
-          <AiImageForm
-            unavailable={Boolean(aiUsed.error)}
-            remaining={aiRemaining}
-            quota={AI_IMAGES_MONTHLY_QUOTA}
-            generate={generateProductImage.bind(null, product.id)}
-            accept={acceptGeneratedImage.bind(null, product.id)}
-            discard={discardGeneratedImage}
-          />
-        </div>
-
+      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <div className="min-w-0 space-y-10">
+          <section>
+            <SectionTitle>Datos</SectionTitle>
+            <div className="mt-4">
         <form action={updateProduct.bind(null, product.id)} className="mt-4 space-y-3">
-          <Field label="Nombre" required>
-            <Input name="name" defaultValue={product.name} required />
-          </Field>
-          <Field label="Descripción">
-            <Textarea name="description" defaultValue={product.description ?? ""} />
-          </Field>
-          <div className="grid grid-cols-2 gap-3">
-            <Field label="Precio" required>
-              <Input
-                name="price"
-                defaultValue={(product.base_price_cents / 100).toString()}
-                inputMode="decimal"
-                required
-              />
-            </Field>
-            <Field label="Categoría" required>
-              <Select name="categoryId" defaultValue={product.category_id}>
-                {categories.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </Select>
-            </Field>
-          </div>
-          <Button type="submit">Guardar cambios</Button>
-        </form>
-      </div>
+              <Field label="Nombre" required>
+                <Input name="name" defaultValue={product.name} required />
+              </Field>
+              <Field label="Descripción">
+                <Textarea name="description" defaultValue={product.description ?? ""} />
+              </Field>
+              <div className="grid grid-cols-2 gap-3">
+                <Field label="Precio" required>
+                  <Input
+                    name="price"
+                    defaultValue={(product.base_price_cents / 100).toString()}
+                    inputMode="decimal"
+                    required
+                  />
+                </Field>
+                <Field label="Categoría" required>
+                  <Select name="categoryId" defaultValue={product.category_id}>
+                    {categories.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </Select>
+                </Field>
+              </div>
+              <Button type="submit" size="lg">Guardar cambios</Button>
+            </form>
+    
+            </div>
+          </section>
 
-      {staff.modules.has("inventory") && (
-        <div className="rounded-2xl border border-ink-200 bg-surface p-5">
-          <h2 className="mb-3 font-semibold text-ink-900">Stock</h2>
-          <form action={updateProductStock.bind(null, product.id)} className="flex flex-wrap gap-3">
-            <Field label="Cantidad" hint="Vacío = sin seguimiento">
-              <Input
-                name="stockQuantity"
-                defaultValue={product.stock_quantity ?? ""}
-                inputMode="numeric"
-                className="w-28"
-              />
-            </Field>
-            <Field label="Avisar por debajo de">
-              <Input
-                name="lowStockThreshold"
-                defaultValue={product.low_stock_threshold}
-                inputMode="numeric"
-                className="w-28"
-              />
-            </Field>
-            <Button type="submit" variant="outline" className="self-end">
-              Guardar
-            </Button>
-          </form>
-        </div>
-      )}
-
-      <div className="rounded-2xl border border-ink-200 bg-surface p-5">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="display text-2xl text-ink-900">Variantes y agregados</h2>
-        </div>
-
+          <section>
+            <SectionTitle aside="tamaños, extras y lo que se puede sacar">Variantes y agregados</SectionTitle>
+            <div className="mt-4">
         {product.groups.length === 0 && (
           <p className="text-sm text-ink-500">Sin grupos de opciones todavía.</p>
         )}
 
         <div className="space-y-4">
           {product.groups.map((group) => (
-            <div key={group.id} className="rounded-lg border border-ink-200 p-3">
+            <div key={group.id} className="rounded-xl border border-ink-200 bg-surface p-4">
               <div className="mb-2 flex items-center justify-between">
                 <div>
                   <p className="font-medium text-ink-900">{group.name}</p>
@@ -250,7 +211,75 @@ export default async function ProductDetailPage({
             Crear grupo
           </Button>
         </form>
+            </div>
+          </section>
+
+      {staff.modules.has("inventory") && (
+        <section>
+          <SectionTitle>Stock</SectionTitle>
+          <div className="mt-4">
+          <form action={updateProductStock.bind(null, product.id)} className="flex flex-wrap gap-3">
+            <Field label="Cantidad" hint="Vacío = sin seguimiento">
+              <Input
+                name="stockQuantity"
+                defaultValue={product.stock_quantity ?? ""}
+                inputMode="numeric"
+                className="w-28"
+              />
+            </Field>
+            <Field label="Avisar por debajo de">
+              <Input
+                name="lowStockThreshold"
+                defaultValue={product.low_stock_threshold}
+                inputMode="numeric"
+                className="w-28"
+              />
+            </Field>
+            <Button type="submit" variant="outline" className="self-end">
+              Guardar
+            </Button>
+          </form>
+          </div>
+        </section>
+      )}
+
+        </div>
+
+        <aside className="space-y-8 lg:sticky lg:top-6 lg:self-start">
+          <section>
+            <SectionTitle>Foto</SectionTitle>
+            <div className="mt-4">
+        <ImageUploadForm
+          currentUrl={product.image_url}
+          action={uploadProductImage.bind(null, product.id)}
+          aspect="tall"
+        />
+
+            </div>
+          </section>
+          <section className="rounded-2xl border border-ink-200 bg-surface p-5">
+          <AiImageForm
+            unavailable={Boolean(aiUsed.error)}
+            remaining={aiRemaining}
+            quota={AI_IMAGES_MONTHLY_QUOTA}
+            generate={generateProductImage.bind(null, product.id)}
+            accept={acceptGeneratedImage.bind(null, product.id)}
+            discard={discardGeneratedImage}
+          />
+          </section>
+          <section>
+            <SectionTitle aside="9:16, para la vista vertical">Video corto</SectionTitle>
+            <div className="mt-4">
+          <VideoUploadForm
+            currentUrl={product.video_url}
+            posterUrl={product.image_url}
+            action={uploadProductVideo.bind(null, product.id)}
+            remove={removeProductVideo.bind(null, product.id)}
+          />
+            </div>
+          </section>
+        </aside>
       </div>
-    </main>
+    </PageFrame>
   );
 }

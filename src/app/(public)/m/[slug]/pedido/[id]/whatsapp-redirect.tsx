@@ -12,7 +12,17 @@ import { Button } from "@/components/ui/button";
  * exists on the board either way; this is only about getting the message
  * into the shop's hands.
  */
-export function WhatsAppRedirect({ orderId, waUrl }: { orderId: string; waUrl: string }) {
+export function WhatsAppRedirect({
+  orderId,
+  waUrl,
+  auto = true,
+}: {
+  orderId: string;
+  waUrl: string;
+  /** Off once the message was already opened: coming back to follow the
+   *  order must not bounce the customer to WhatsApp again. */
+  auto?: boolean;
+}) {
   const markedOpened = useRef(false);
 
   function markOpened() {
@@ -32,6 +42,7 @@ export function WhatsAppRedirect({ orderId, waUrl }: { orderId: string; waUrl: s
   }
 
   useEffect(() => {
+    if (!auto) return;
     // A short delay so the ticket actually renders before the tab redirects —
     // an instant jump reads as a broken page, not a confirmed order.
     const timer = window.setTimeout(() => {
@@ -40,7 +51,7 @@ export function WhatsAppRedirect({ orderId, waUrl }: { orderId: string; waUrl: s
     }, 900);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- fires once per mount
-  }, [waUrl]);
+  }, [waUrl, auto]);
 
   return (
     <div className="space-y-2">
@@ -54,11 +65,13 @@ export function WhatsAppRedirect({ orderId, waUrl }: { orderId: string; waUrl: s
         className="bg-[#25D366] text-white hover:brightness-95 active:brightness-90"
       >
         <MessageCircle className="size-5" aria-hidden />
-        Enviar por WhatsApp
+        {auto ? "Enviar por WhatsApp" : "Escribile al local por WhatsApp"}
       </Button>
-      <p className="text-center text-xs text-ink-500">
-        Te vamos a redirigir automáticamente. Si no pasa nada, tocá el botón.
-      </p>
+      {auto && (
+        <p className="text-center text-xs text-ink-500">
+          Te vamos a redirigir automáticamente. Si no pasa nada, tocá el botón.
+        </p>
+      )}
     </div>
   );
 }

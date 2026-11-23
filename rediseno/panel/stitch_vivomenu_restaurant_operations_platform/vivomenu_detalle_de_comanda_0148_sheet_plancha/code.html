@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VivoMenu - Tablero en Vivo (Plancha)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plancha: {
+              night: '#100E0C',
+              surface: '#1C1712',
+              raised: '#2A221B',
+              line: 'rgba(241,235,221,0.10)',
+              border: '#332920'
+            },
+            papel: {
+              cream: '#F1EBDD',
+              card: '#FAF6EE',
+              cardDarker: '#F3EDE2',
+              line: '#DED2BD'
+            },
+            ink: {
+              DEFAULT: '#241B14',
+              muted: '#6B5D4F',
+              line: '#DED2BD'
+            },
+            ember: {
+              DEFAULT: '#F0A04B',
+              glow: 'rgba(240,160,75,0.18)',
+              ink: '#8A3D0C',
+              soft: 'rgba(240,160,75,0.12)'
+            },
+            bottle: {
+              green: '#1F4A38',
+              hover: '#29634b'
+            },
+            status: {
+              nuevo: '#93650A',
+              confirmado: '#2A5C8A',
+              cocina: '#B33607',
+              listo: '#1F4A38',
+              entregado: '#6B5D4F',
+              cancelado: '#8C2F3C'
+            }
+          },
+          fontFamily: {
+            display: ['"Big Shoulders Display"', 'sans-serif'],
+            sans: ['"Schibsted Grotesk"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Subtle Film Grain overlay */
+    .film-grain {
+      background-image: radial-gradient(rgba(241, 235, 221, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Sawtooth torn paper ticket bottom edge */
+    .torn-paper-bottom {
+      --sawtooth-size: 10px;
+      clip-path: polygon(
+        0% 0%,
+        100% 0%,
+        100% calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 0.5) 100%,
+        calc(100% - var(--sawtooth-size) * 1) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 1.5) 100%,
+        calc(100% - var(--sawtooth-size) * 2) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 2.5) 100%,
+        calc(100% - var(--sawtooth-size) * 3) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 3.5) 100%,
+        calc(100% - var(--sawtooth-size) * 4) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 4.5) 100%,
+        calc(100% - var(--sawtooth-size) * 5) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 5.5) 100%,
+        calc(100% - var(--sawtooth-size) * 6) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 6.5) 100%,
+        calc(100% - var(--sawtooth-size) * 7) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 7.5) 100%,
+        calc(100% - var(--sawtooth-size) * 8) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 8.5) 100%,
+        calc(100% - var(--sawtooth-size) * 9) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 9.5) 100%,
+        calc(100% - var(--sawtooth-size) * 10) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 10.5) 100%,
+        calc(100% - var(--sawtooth-size) * 11) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 11.5) 100%,
+        calc(100% - var(--sawtooth-size) * 12) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 12.5) 100%,
+        calc(100% - var(--sawtooth-size) * 13) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 13.5) 100%,
+        calc(100% - var(--sawtooth-size) * 14) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 14.5) 100%,
+        calc(100% - var(--sawtooth-size) * 15) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 15.5) 100%,
+        calc(100% - var(--sawtooth-size) * 16) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 16.5) 100%,
+        calc(100% - var(--sawtooth-size) * 17) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 17.5) 100%,
+        calc(100% - var(--sawtooth-size) * 18) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 18.5) 100%,
+        calc(100% - var(--sawtooth-size) * 19) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 19.5) 100%,
+        calc(100% - var(--sawtooth-size) * 20) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 20.5) 100%,
+        calc(100% - var(--sawtooth-size) * 21) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 21.5) 100%,
+        calc(100% - var(--sawtooth-size) * 22) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 22.5) 100%,
+        calc(100% - var(--sawtooth-size) * 23) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 23.5) 100%,
+        calc(100% - var(--sawtooth-size) * 24) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 24.5) 100%,
+        calc(100% - var(--sawtooth-size) * 25) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 25.5) 100%,
+        calc(100% - var(--sawtooth-size) * 26) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 26.5) 100%,
+        calc(100% - var(--sawtooth-size) * 27) calc(100% - var(--sawtooth-size)),
+        calc(100% - var(--sawtooth-size) * 27.5) 100%,
+        calc(100% - var(--sawtooth-size) * 28) calc(100% - var(--sawtooth-size)),
+        0% calc(100% - var(--sawtooth-size))
+      );
+    }
+
+    /* Perforation line with side punch notches */
+    .ticket-perforation {
+      position: relative;
+      border-top: 2px dashed #DED2BD;
+      margin-left: -16px;
+      margin-right: -16px;
+    }
+    .ticket-perforation::before, .ticket-perforation::after {
+      content: '';
+      position: absolute;
+      top: -7px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #100E0C;
+    }
+    .ticket-perforation::before {
+      left: -7px;
+    }
+    .ticket-perforation::after {
+      right: -7px;
+    }
+
+    /* Breathing Ember dot animation */
+    @keyframes ember-breathe {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.85;
+        box-shadow: 0 0 0 0 rgba(240, 160, 75, 0.6);
+      }
+      50% {
+        transform: scale(1.22);
+        opacity: 1;
+        box-shadow: 0 0 14px 4px rgba(240, 160, 75, 0.45);
+      }
+    }
+    .pulse-ember-breathe {
+      animation: ember-breathe 2.2s infinite ease-in-out;
+    }
+
+    /* Delayed timer pulse (1 per second) */
+    @keyframes late-timer-pulse {
+      0%, 100% {
+        color: #F0A04B;
+        opacity: 1;
+        background-color: rgba(240, 160, 75, 0.16);
+      }
+      50% {
+        color: #FAF6EE;
+        opacity: 0.7;
+        background-color: rgba(240, 160, 75, 0.35);
+      }
+    }
+    .pulse-late-timer {
+      animation: late-timer-pulse 1s infinite ease-in-out;
+    }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #100E0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A221B;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3c3227;
+    }
+  </style>
+</head>
+<body class="bg-[#100E0C] text-[#FAF6EE] font-sans antialiased min-h-screen flex flex-col select-none film-grain overflow-x-hidden">
+<!-- ================= TOP RAIL (56px) ================= -->
+<header class="h-14 bg-plancha-surface border-b border-plancha-line flex items-center justify-between px-4 lg:px-6 shrink-0 z-40">
+<!-- Brand / Local -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-plancha-raised border border-plancha-line flex items-center justify-center font-display font-black text-ember text-base tracking-tighter">
+        BH
+      </div>
+<div class="flex items-center gap-2">
+<h1 class="font-display font-extrabold text-xl tracking-tight text-[#FAF6EE] uppercase leading-none">
+          Burger House
+        </h1>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#1F4A38]/30 border border-[#1F4A38]/50 text-[#85e3b6]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#34d399] animate-pulse"></span>
+          Abierto
+        </span>
+</div>
+</div>
+<!-- Center Navigation Tabs -->
+<nav class="hidden md:flex items-center bg-[#100E0C] p-1 rounded-xl border border-plancha-line">
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-lg bg-plancha-raised text-[#FAF6EE] font-display font-bold text-base tracking-wide border border-plancha-line shadow-sm">
+<span class="w-2 h-2 rounded-full bg-ember pulse-ember-breathe"></span>
+        COMANDAS
+        <span class="font-mono text-xs font-semibold px-1.5 py-0.2 rounded bg-ember text-ink">9</span>
+</button>
+<button class="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-ink-muted hover:text-[#FAF6EE] font-display font-semibold text-base tracking-wide transition-colors">
+        CAJA
+      </button>
+<button class="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-ink-muted hover:text-[#FAF6EE] font-display font-semibold text-base tracking-wide transition-colors">
+        SALÓN
+        <span class="font-mono text-xs text-ink-muted">8/12</span>
+</button>
+</nav>
+<!-- Right Controls & Mono Clock -->
+<div class="flex items-center gap-3">
+<!-- Adaptive indicator chip -->
+<div class="hidden lg:flex items-center gap-1.5 text-xs text-ink-muted bg-plancha-raised/80 px-2.5 py-1 rounded-lg border border-plancha-line">
+<i class="ph-bold ph-moon-stars text-ember text-sm"></i>
+<span>Viernes noche · Plancha activa</span>
+</div>
+<!-- Live Clock -->
+<div class="flex items-center gap-2 px-3 py-1 bg-[#100E0C] rounded-lg border border-plancha-line">
+<span class="font-mono text-lg font-bold text-[#FAF6EE] tracking-tight">21:34</span>
+<span class="text-[10px] font-mono text-ink-muted">TUC</span>
+</div>
+<!-- Sound notification button -->
+<button class="w-9 h-9 rounded-lg bg-plancha-raised hover:bg-[#332920] border border-plancha-line flex items-center justify-center text-ember transition-colors" title="Sonido activado">
+<i class="ph-bold ph-speaker-high text-lg"></i>
+</button>
+<!-- Push Connection status -->
+<div class="w-9 h-9 rounded-lg bg-plancha-raised border border-plancha-line flex items-center justify-center text-[#FAF6EE]" title="WhatsApp Live conectado">
+<i class="ph-bold ph-whatsapp-logo text-emerald-400 text-lg"></i>
+</div>
+</div>
+</header>
+<!-- ================= KANBAN BOARD CONTAINER ================= -->
+<main class="flex-1 p-4 lg:p-6 overflow-x-auto relative flex gap-5">
+<!-- Radial Ember Glow behind the NUEVOS column only -->
+<div class="absolute -top-10 left-4 w-96 h-96 rounded-full pointer-events-none bg-[radial-gradient(circle,_rgba(240,160,75,0.18)_0%,_rgba(240,160,75,0)_70%)] -z-0"></div>
+<!-- ================= COLUMN 1: NUEVOS (3) ================= -->
+<section class="w-80 md:w-84 xl:w-96 shrink-0 flex flex-col z-10">
+<!-- Column Header -->
+<div class="flex items-baseline justify-between mb-3 px-1">
+<div class="flex items-baseline gap-2">
+<h2 class="font-display font-black text-2xl uppercase tracking-tight text-[#FAF6EE]">
+            Nuevos
+          </h2>
+<span class="font-mono font-bold text-lg text-ember">3</span>
+</div>
+<span class="text-xs font-mono text-ink-muted">Pase rápido</span>
+</div>
+<!-- Underline with status color -->
+<div class="h-1 w-14 bg-status-nuevo rounded-full mb-3 shadow-[0_0_10px_rgba(147,101,10,0.5)]"></div>
+<!-- Orders Stack -->
+<div class="flex-1 flex flex-col gap-4 overflow-y-auto pr-1 pb-16">
+<!-- CARD 1 (FRESHLY ARRIVED: Breathing Ember dot + Slightly Lifted + Glow) -->
+<article class="bg-papel-card text-ink rounded-t-xl torn-paper-bottom p-4 shadow-[0_16px_36px_rgba(0,0,0,0.48),0_0_24px_rgba(240,160,75,0.22)] -translate-y-1 transition-transform relative border-t-2 border-ember">
+<!-- Live pulse badge -->
+<div class="absolute -top-2.5 right-3 flex items-center gap-1.5 px-2 py-0.5 bg-ember text-ink font-mono text-[10px] font-bold rounded-full uppercase tracking-wider shadow">
+<span class="w-2 h-2 rounded-full bg-ink pulse-ember-breathe"></span>
+            Recién entra
+          </div>
+<!-- Top Row: #0148 + Fulfillment + Elapsed Timer -->
+<div class="flex items-start justify-between gap-2 mb-2 pt-1">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-mono font-bold text-2xl tracking-tight text-ink leading-none">#0148</span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-status-nuevo">
+<i class="ph-bold ph-moped text-xs"></i>
+                  Delivery
+                </span>
+</div>
+<span class="text-xs text-ink-muted font-medium mt-0.5">Barrio Norte · San Miguel</span>
+</div>
+<!-- Elapsed Timer mono -->
+<div class="flex items-center gap-1 px-2 py-1 bg-amber-500/10 border border-amber-500/20 rounded font-mono font-bold text-xs text-status-nuevo">
+<i class="ph-bold ph-timer text-xs"></i>
+              01:14
+            </div>
+</div>
+<!-- Perforation Line -->
+<div class="ticket-perforation my-3"></div>
+<!-- Items list in Mono -->
+<ul class="space-y-2 text-[13px] font-sans text-ink mb-3">
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">2×</span>
+<span class="font-semibold">Doble cheddar</span>
+<p class="text-xs text-ink-muted pl-5 font-normal italic">— sin cebolla, aderezo aparte</p>
+</div>
+<span class="font-mono text-xs text-ink-muted font-medium">$15.800</span>
+</li>
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">1×</span>
+<span class="font-semibold">Papas con cheddar y bacon</span>
+</div>
+<span class="font-mono text-xs text-ink-muted font-medium">$5.400</span>
+</li>
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">1×</span>
+<span class="font-semibold">Coca 1,5 L</span>
+</div>
+<span class="font-mono text-xs text-ink-muted font-medium">$3.200</span>
+</li>
+</ul>
+<div class="ticket-perforation my-2"></div>
+<!-- Footer: Customer, Payment & Total -->
+<div class="flex items-center justify-between mt-2 mb-3">
+<div>
+<div class="text-xs font-semibold text-ink">Lucía Paz</div>
+<div class="inline-flex items-center gap-1 text-[11px] font-mono text-ink-muted mt-0.5">
+<i class="ph-bold ph-money text-xs text-emerald-800"></i>
+                Efectivo · paga con $30.000
+              </div>
+</div>
+<div class="text-right">
+<span class="block text-[10px] uppercase font-mono tracking-wider text-ink-muted">Total</span>
+<span class="font-mono font-bold text-lg text-ink">$24.400</span>
+</div>
+</div>
+<!-- Large Full-Width Action -->
+<button class="w-full h-11 bg-ember hover:bg-[#e09139] active:translate-y-0.5 text-ink font-display font-extrabold text-base uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all">
+<i class="ph-bold ph-cooking-pot text-lg"></i>
+            Pasar a cocina
+          </button>
+</article>
+<!-- CARD 2 (SIN CONFIRMAR POR WHATSAPP + LINK PEDIR CONFIRMACIÓN) -->
+<article class="bg-papel-card text-ink rounded-t-xl torn-paper-bottom p-4 shadow-[0_8px_20px_rgba(0,0,0,0.35)] relative">
+<!-- Tag: Sin confirmar por WhatsApp -->
+<div class="flex items-center justify-between mb-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-red-100 text-status-cancelado border border-status-cancelado/20">
+<i class="ph-bold ph-warning-circle"></i>
+              Sin confirmar por WhatsApp
+            </span>
+<button class="text-[11px] font-semibold text-status-confirmado hover:underline flex items-center gap-1">
+<i class="ph-bold ph-chat-circle-dots"></i>
+              Pedir confirmación
+            </button>
+</div>
+<!-- Top Row: #0149 + Retiro + Timer -->
+<div class="flex items-start justify-between gap-2 mb-2">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-mono font-bold text-2xl tracking-tight text-ink leading-none">#0149</span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded bg-stone-200 text-ink-muted">
+<i class="ph-bold ph-storefront text-xs"></i>
+                  Retiro en mostrador
+                </span>
+</div>
+<span class="text-xs text-ink-muted font-medium mt-0.5">Pasa a buscar 22:00</span>
+</div>
+<div class="font-mono font-bold text-xs px-2 py-1 bg-stone-200/60 rounded text-ink-muted">
+              03:45
+            </div>
+</div>
+<div class="ticket-perforation my-3"></div>
+<!-- Items -->
+<ul class="space-y-1.5 text-[13px] font-sans text-ink mb-3">
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">1×</span>
+<span class="font-semibold">Smash bacon triple</span>
+</div>
+<span class="font-mono text-xs text-ink-muted">$10.200</span>
+</li>
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">1×</span>
+<span class="font-semibold">Lomito completo</span>
+<p class="text-xs text-ink-muted pl-5 font-normal italic">— pan de campo tucumano</p>
+</div>
+<span class="font-mono text-xs text-ink-muted">$12.400</span>
+</li>
+</ul>
+<div class="ticket-perforation my-2"></div>
+<!-- Footer -->
+<div class="flex items-center justify-between mt-2 mb-3">
+<div>
+<div class="text-xs font-semibold text-ink">Martín Juárez</div>
+<div class="inline-flex items-center gap-1 text-[11px] font-mono text-ink-muted mt-0.5">
+<i class="ph-bold ph-qr-code text-xs text-blue-700"></i>
+                Mercado Pago · Pagado
+              </div>
+</div>
+<div class="text-right">
+<span class="block text-[10px] uppercase font-mono tracking-wider text-ink-muted">Total</span>
+<span class="font-mono font-bold text-lg text-ink">$22.600</span>
+</div>
+</div>
+<!-- Action button -->
+<button class="w-full h-11 bg-ember/90 hover:bg-ember active:translate-y-0.5 text-ink font-display font-extrabold text-base uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all">
+<i class="ph-bold ph-cooking-pot text-lg"></i>
+            Pasar a cocina
+          </button>
+</article>
+<!-- CARD 3 (Standard New Order) -->
+<article class="bg-papel-card text-ink rounded-t-xl torn-paper-bottom p-4 shadow-[0_8px_20px_rgba(0,0,0,0.35)] relative">
+<div class="flex items-start justify-between gap-2 mb-2">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-mono font-bold text-2xl tracking-tight text-ink leading-none">#0150</span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-status-listo">
+<i class="ph-bold ph-fork-knife text-xs"></i>
+                  Mesa 4
+                </span>
+</div>
+<span class="text-xs text-ink-muted font-medium mt-0.5">Salón interior</span>
+</div>
+<div class="font-mono font-bold text-xs px-2 py-1 bg-stone-200/60 rounded text-ink-muted">
+              00:40
+            </div>
+</div>
+<div class="ticket-perforation my-3"></div>
+<ul class="space-y-1.5 text-[13px] font-sans text-ink mb-3">
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">1×</span>
+<span class="font-semibold">Pizza muzza grande</span>
+</div>
+<span class="font-mono text-xs text-ink-muted">$11.500</span>
+</li>
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">2×</span>
+<span class="font-semibold">Cerveza Norte 1 L</span>
+</div>
+<span class="font-mono text-xs text-ink-muted">$7.000</span>
+</li>
+</ul>
+<div class="ticket-perforation my-2"></div>
+<div class="flex items-center justify-between mt-2 mb-3">
+<div>
+<div class="text-xs font-semibold text-ink">Mozo: Franco</div>
+<div class="inline-flex items-center gap-1 text-[11px] font-mono text-ink-muted mt-0.5">
+                A cobrar al cierre
+              </div>
+</div>
+<div class="text-right">
+<span class="block text-[10px] uppercase font-mono tracking-wider text-ink-muted">Total</span>
+<span class="font-mono font-bold text-lg text-ink">$18.500</span>
+</div>
+</div>
+<button class="w-full h-11 bg-ember/90 hover:bg-ember active:translate-y-0.5 text-ink font-display font-extrabold text-base uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all">
+<i class="ph-bold ph-cooking-pot text-lg"></i>
+            Pasar a cocina
+          </button>
+</article>
+</div>
+</section>
+<!-- ================= COLUMN 2: EN COCINA (4) ================= -->
+<section class="w-80 md:w-84 xl:w-96 shrink-0 flex flex-col z-10">
+<div class="flex items-baseline justify-between mb-3 px-1">
+<div class="flex items-baseline gap-2">
+<h2 class="font-display font-black text-2xl uppercase tracking-tight text-[#FAF6EE]">
+            En Cocina
+          </h2>
+<span class="font-mono font-bold text-lg text-status-cocina">4</span>
+</div>
+<span class="text-xs font-mono text-ink-muted">Tiempos de despacho</span>
+</div>
+<div class="h-1 w-14 bg-status-cocina rounded-full mb-3 shadow-[0_0_8px_rgba(179,54,7,0.4)]"></div>
+<div class="flex-1 flex flex-col gap-4 overflow-y-auto pr-1 pb-16">
+<!-- CARD (DEMORADO: Timer Pulsing in Ember + Tag "Demorado") -->
+<article class="bg-papel-card text-ink rounded-t-xl torn-paper-bottom p-4 shadow-[0_12px_28px_rgba(0,0,0,0.45)] relative border-l-4 border-status-cocina">
+<!-- Top Row with Tag DEMORADO -->
+<div class="flex items-start justify-between gap-2 mb-2">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-mono font-bold text-2xl tracking-tight text-ink leading-none">#0145</span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-status-nuevo">
+<i class="ph-bold ph-moped text-xs"></i>
+                  Delivery
+                </span>
+<span class="px-2 py-0.5 rounded bg-red-100 text-status-cocina text-[10px] font-mono font-bold uppercase tracking-wider">
+                  Demorado
+                </span>
+</div>
+<span class="text-xs text-ink-muted font-medium mt-0.5">Yerba Buena · Av. Aconquija</span>
+</div>
+<!-- Pulsing Ember Timer -->
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-md font-mono font-bold text-xs pulse-late-timer border border-ember">
+<i class="ph-bold ph-warning text-xs"></i>
+              24:18
+            </div>
+</div>
+<div class="ticket-perforation my-3"></div>
+<!-- Items -->
+<ul class="space-y-1.5 text-[13px] font-sans text-ink mb-3">
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">3×</span>
+<span class="font-semibold">Doble cheddar</span>
+<p class="text-xs text-ink-muted pl-5 font-normal italic">— punto medio, 1 sin mostaza</p>
+</div>
+<span class="font-mono text-xs text-ink-muted font-medium">$23.700</span>
+</li>
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">2×</span>
+<span class="font-semibold">Papas con cheddar</span>
+</div>
+<span class="font-mono text-xs text-ink-muted font-medium">$10.800</span>
+</li>
+</ul>
+<div class="ticket-perforation my-2"></div>
+<!-- Footer -->
+<div class="flex items-center justify-between mt-2 mb-3">
+<div>
+<div class="text-xs font-semibold text-ink">Sofía Medina</div>
+<div class="inline-flex items-center gap-1 text-[11px] font-mono text-ink-muted mt-0.5">
+<i class="ph-bold ph-bank text-xs text-blue-800"></i>
+                Transferencia · Comprobante OK
+              </div>
+</div>
+<div class="text-right">
+<span class="block text-[10px] uppercase font-mono tracking-wider text-ink-muted">Total</span>
+<span class="font-mono font-bold text-lg text-ink">$34.500</span>
+</div>
+</div>
+<!-- Action Button: LISTO (Green Bottle) -->
+<button class="w-full h-11 bg-bottle-green hover:bg-bottle-hover active:translate-y-0.5 text-papel-card font-display font-extrabold text-base uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all">
+<i class="ph-bold ph-check-circle text-lg"></i>
+            Listo para empaquetar
+          </button>
+</article>
+<!-- CARD 2 (En Cocina Normal) -->
+<article class="bg-papel-card text-ink rounded-t-xl torn-paper-bottom p-4 shadow-[0_8px_20px_rgba(0,0,0,0.35)] relative">
+<div class="flex items-start justify-between gap-2 mb-2">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-mono font-bold text-2xl tracking-tight text-ink leading-none">#0146</span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-status-listo">
+<i class="ph-bold ph-fork-knife text-xs"></i>
+                  Mesa 7
+                </span>
+</div>
+<span class="text-xs text-ink-muted font-medium mt-0.5">Patio de luces</span>
+</div>
+<div class="font-mono font-bold text-xs px-2 py-1 bg-amber-50 rounded text-status-cocina border border-status-cocina/20">
+              12:05
+            </div>
+</div>
+<div class="ticket-perforation my-3"></div>
+<ul class="space-y-1.5 text-[13px] font-sans text-ink mb-3">
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">2×</span>
+<span class="font-semibold">Smash clásica simple</span>
+</div>
+<span class="font-mono text-xs text-ink-muted">$13.600</span>
+</li>
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">1×</span>
+<span class="font-semibold">Papas rústicas</span>
+</div>
+<span class="font-mono text-xs text-ink-muted">$4.900</span>
+</li>
+</ul>
+<div class="ticket-perforation my-2"></div>
+<div class="flex items-center justify-between mt-2 mb-3">
+<div>
+<div class="text-xs font-semibold text-ink">Mozo: Gonzalo</div>
+<div class="inline-flex items-center gap-1 text-[11px] font-mono text-ink-muted mt-0.5">
+                Efectivo al cobro
+              </div>
+</div>
+<div class="text-right">
+<span class="block text-[10px] uppercase font-mono tracking-wider text-ink-muted">Total</span>
+<span class="font-mono font-bold text-lg text-ink">$18.500</span>
+</div>
+</div>
+<button class="w-full h-11 bg-bottle-green hover:bg-bottle-hover active:translate-y-0.5 text-papel-card font-display font-extrabold text-base uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all">
+<i class="ph-bold ph-check-circle text-lg"></i>
+            Listo para servir
+          </button>
+</article>
+<!-- CARD 3 (En Cocina Delivery) -->
+<article class="bg-papel-card text-ink rounded-t-xl torn-paper-bottom p-4 shadow-[0_8px_20px_rgba(0,0,0,0.35)] relative">
+<div class="flex items-start justify-between gap-2 mb-2">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-mono font-bold text-2xl tracking-tight text-ink leading-none">#0147</span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-status-nuevo">
+<i class="ph-bold ph-moped text-xs"></i>
+                  Delivery
+                </span>
+</div>
+<span class="text-xs text-ink-muted font-medium mt-0.5">Barrio Sur · San Lorenzo</span>
+</div>
+<div class="font-mono font-bold text-xs px-2 py-1 bg-amber-50 rounded text-status-cocina border border-status-cocina/20">
+              08:30
+            </div>
+</div>
+<div class="ticket-perforation my-3"></div>
+<ul class="space-y-1.5 text-[13px] font-sans text-ink mb-3">
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">1×</span>
+<span class="font-semibold">Pizza fugazzeta rellena</span>
+</div>
+<span class="font-mono text-xs text-ink-muted">$14.200</span>
+</li>
+</ul>
+<div class="ticket-perforation my-2"></div>
+<div class="flex items-center justify-between mt-2 mb-3">
+<div>
+<div class="text-xs font-semibold text-ink">Lucas Albarracín</div>
+<div class="inline-flex items-center gap-1 text-[11px] font-mono text-ink-muted mt-0.5">
+                Mercado Pago · Pagado
+              </div>
+</div>
+<div class="text-right">
+<span class="block text-[10px] uppercase font-mono tracking-wider text-ink-muted">Total</span>
+<span class="font-mono font-bold text-lg text-ink">$14.200</span>
+</div>
+</div>
+<button class="w-full h-11 bg-bottle-green hover:bg-bottle-hover active:translate-y-0.5 text-papel-card font-display font-extrabold text-base uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all">
+<i class="ph-bold ph-check-circle text-lg"></i>
+            Listo para empaquetar
+          </button>
+</article>
+</div>
+</section>
+<!-- ================= COLUMN 3: LISTOS (2) ================= -->
+<section class="w-80 md:w-84 xl:w-96 shrink-0 flex flex-col z-10">
+<div class="flex items-baseline justify-between mb-3 px-1">
+<div class="flex items-baseline gap-2">
+<h2 class="font-display font-black text-2xl uppercase tracking-tight text-[#FAF6EE]">
+            Listos
+          </h2>
+<span class="font-mono font-bold text-lg text-[#85e3b6]">2</span>
+</div>
+<span class="text-xs font-mono text-ink-muted">Esperando cadete</span>
+</div>
+<div class="h-1 w-14 bg-status-listo rounded-full mb-3 shadow-[0_0_8px_rgba(31,74,56,0.5)]"></div>
+<div class="flex-1 flex flex-col gap-4 overflow-y-auto pr-1 pb-16">
+<!-- CARD 1 (Listo: Avisar que salió con WhatsApp Icon) -->
+<article class="bg-papel-card text-ink rounded-t-xl torn-paper-bottom p-4 shadow-[0_8px_20px_rgba(0,0,0,0.35)] relative">
+<div class="flex items-start justify-between gap-2 mb-2">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-mono font-bold text-2xl tracking-tight text-ink leading-none">#0144</span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded bg-amber-100 text-status-nuevo">
+<i class="ph-bold ph-moped text-xs"></i>
+                  Delivery
+                </span>
+<span class="px-2 py-0.5 rounded bg-emerald-100 text-status-listo text-[10px] font-mono font-bold">
+                  Bolsa 3
+                </span>
+</div>
+<span class="text-xs text-ink-muted font-medium mt-0.5">Villa Luján · Cadete Rodrigo</span>
+</div>
+<div class="font-mono font-bold text-xs px-2 py-1 bg-emerald-50 rounded text-status-listo border border-status-listo/20">
+              04:12 en pase
+            </div>
+</div>
+<div class="ticket-perforation my-3"></div>
+<ul class="space-y-1.5 text-[13px] font-sans text-ink mb-3">
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">2×</span>
+<span class="font-semibold">Doble cheddar</span>
+</div>
+<span class="font-mono text-xs text-ink-muted">$15.800</span>
+</li>
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">1×</span>
+<span class="font-semibold">Papas con cheddar</span>
+</div>
+<span class="font-mono text-xs text-ink-muted">$5.400</span>
+</li>
+</ul>
+<div class="ticket-perforation my-2"></div>
+<div class="flex items-center justify-between mt-2 mb-3">
+<div>
+<div class="text-xs font-semibold text-ink">Esteban Roldán</div>
+<div class="inline-flex items-center gap-1 text-[11px] font-mono text-ink-muted mt-0.5">
+                Mercado Pago · Pagado
+              </div>
+</div>
+<div class="text-right">
+<span class="block text-[10px] uppercase font-mono tracking-wider text-ink-muted">Total</span>
+<span class="font-mono font-bold text-lg text-ink">$21.200</span>
+</div>
+</div>
+<!-- Large Action with WhatsApp icon -->
+<button class="w-full h-11 bg-bottle-green hover:bg-bottle-hover active:translate-y-0.5 text-papel-card font-display font-extrabold text-base uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all">
+<i class="ph-bold ph-whatsapp-logo text-xl text-emerald-300"></i>
+            Avisar que salió
+          </button>
+</article>
+<!-- CARD 2 (Listo: Retiro en puerta) -->
+<article class="bg-papel-card text-ink rounded-t-xl torn-paper-bottom p-4 shadow-[0_8px_20px_rgba(0,0,0,0.35)] relative">
+<div class="flex items-start justify-between gap-2 mb-2">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-mono font-bold text-2xl tracking-tight text-ink leading-none">#0143</span>
+<span class="inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded bg-stone-200 text-ink-muted">
+<i class="ph-bold ph-storefront text-xs"></i>
+                  Retiro
+                </span>
+<span class="px-2 py-0.5 rounded bg-emerald-100 text-status-listo text-[10px] font-mono font-bold">
+                  En mostrador
+                </span>
+</div>
+<span class="text-xs text-ink-muted font-medium mt-0.5">Cliente esperando en barra</span>
+</div>
+<div class="font-mono font-bold text-xs px-2 py-1 bg-emerald-50 rounded text-status-listo border border-status-listo/20">
+              01:50 en pase
+            </div>
+</div>
+<div class="ticket-perforation my-3"></div>
+<ul class="space-y-1.5 text-[13px] font-sans text-ink mb-3">
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">1×</span>
+<span class="font-semibold">Smash bacon simple</span>
+</div>
+<span class="font-mono text-xs text-ink-muted">$6.800</span>
+</li>
+<li class="flex items-start justify-between leading-snug">
+<div>
+<span class="font-mono font-bold text-sm text-ink mr-1">1×</span>
+<span class="font-semibold">Coca 1,5 L</span>
+</div>
+<span class="font-mono text-xs text-ink-muted">$3.200</span>
+</li>
+</ul>
+<div class="ticket-perforation my-2"></div>
+<div class="flex items-center justify-between mt-2 mb-3">
+<div>
+<div class="text-xs font-semibold text-ink">Camila Vera</div>
+<div class="inline-flex items-center gap-1 text-[11px] font-mono text-ink-muted mt-0.5">
+                Efectivo · Justo
+              </div>
+</div>
+<div class="text-right">
+<span class="block text-[10px] uppercase font-mono tracking-wider text-ink-muted">Total</span>
+<span class="font-mono font-bold text-lg text-ink">$10.000</span>
+</div>
+</div>
+<button class="w-full h-11 bg-plancha-surface hover:bg-plancha-raised border border-plancha-line text-ink font-display font-extrabold text-base uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 shadow-sm transition-all">
+<i class="ph-bold ph-handshake text-lg text-status-listo"></i>
+            Entregar en mano
+          </button>
+</article>
+</div>
+</section>
+<!-- ================= COLUMN 4: ENTREGADOS (COLLAPSED) ================= -->
+<aside class="w-20 md:w-24 shrink-0 flex flex-col bg-plancha-surface/60 rounded-xl border border-plancha-line p-3 items-center justify-between hover:bg-plancha-surface transition-colors cursor-pointer group z-10">
+<!-- Top header + Count -->
+<div class="flex flex-col items-center gap-3 w-full">
+<button class="w-9 h-9 rounded-lg bg-plancha-raised flex items-center justify-center text-ink-muted group-hover:text-[#FAF6EE] border border-plancha-line transition-colors">
+<i class="ph-bold ph-caret-right text-lg"></i>
+</button>
+<div class="h-1 w-6 bg-status-entregado rounded-full"></div>
+<!-- Vertical Label in Big Shoulders Display -->
+<span class="font-display font-black text-xl uppercase tracking-wider text-ink-muted group-hover:text-[#FAF6EE] [writing-mode:vertical-rl] rotate-180 py-4 transition-colors">
+          Entregados
+        </span>
+</div>
+<!-- Count Badge in Mono -->
+<div class="flex flex-col items-center gap-1 bg-[#100E0C] p-2 rounded-lg border border-plancha-line w-full">
+<span class="font-mono font-bold text-lg text-[#FAF6EE]">25</span>
+<span class="text-[9px] uppercase font-mono text-ink-muted text-center leading-none">Hoy</span>
+</div>
+</aside>
+</main>
+<!-- ================= BOTTOM-LEFT FLOATING MINI BAR ================= -->
+<div class="fixed bottom-4 left-6 z-50 flex items-center gap-3 bg-plancha-surface/95 backdrop-blur-md px-4 py-2.5 rounded-xl border border-plancha-line shadow-[0_12px_28px_rgba(0,0,0,0.6)]">
+<div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+<div class="font-mono text-xs sm:text-sm text-[#FAF6EE] flex items-center gap-2">
+<span class="font-semibold">Hoy 34 pedidos</span>
+<span class="text-plancha-line">·</span>
+<span class="font-bold text-ember">$612.400</span>
+<span class="text-plancha-line">·</span>
+<span class="text-ink-muted">ticket promedio <span class="font-semibold text-[#FAF6EE]">$18.000</span></span>
+</div>
+<button class="ml-2 text-ink-muted hover:text-[#FAF6EE] text-xs font-mono underline pl-2 border-l border-plancha-line hidden sm:inline">
+      Arqueo
+    </button>
+</div>
+<!-- Audio chime hint for live service -->
+<div class="fixed bottom-4 right-6 z-50 hidden md:flex items-center gap-2 bg-[#100E0C]/90 px-3 py-1.5 rounded-lg border border-plancha-line/80 text-[11px] font-mono text-ink-muted">
+<i class="ph-bold ph-broadcast text-ember"></i>
+<span>Feed en vivo conectado</span>
+</div>
+<div class="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-[2px] transition-opacity" id="ticket-detail-modal"><div class="relative w-full max-w-[440px] h-screen bg-[#FAF6EE] text-[#241B14] shadow-2xl flex flex-col justify-between overflow-y-auto z-50 select-text" style="box-shadow: -12px 0 36px rgba(0,0,0,0.6);"><div class="w-full h-3 shrink-0 bg-[#FAF6EE]" style="clip-path: polygon(0% 100%, 2% 0%, 4% 100%, 6% 0%, 8% 100%, 10% 0%, 12% 100%, 14% 0%, 16% 100%, 18% 0%, 20% 100%, 22% 0%, 24% 100%, 26% 0%, 28% 100%, 30% 0%, 32% 100%, 34% 0%, 36% 100%, 38% 0%, 40% 100%, 42% 0%, 44% 100%, 46% 0%, 48% 100%, 50% 0%, 52% 100%, 54% 0%, 56% 100%, 58% 0%, 60% 100%, 62% 0%, 64% 100%, 66% 0%, 68% 100%, 70% 0%, 72% 100%, 74% 0%, 76% 100%, 78% 0%, 80% 100%, 82% 0%, 84% 100%, 86% 0%, 88% 100%, 90% 0%, 92% 100%, 94% 0%, 96% 100%, 98% 0%, 100% 100%); margin-top: -1px;"></div><div class="px-6 py-4 flex-1 flex flex-col justify-start"><div class="flex items-start justify-between pb-3"><div class="flex flex-col gap-1"><div class="flex items-center gap-2.5"><span class="font-mono font-bold text-3xl tracking-tight text-[#241B14]">#0148</span><span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#1F4A38] text-[#FAF6EE]"><i class="ph-bold ph-moped text-xs"></i>Delivery</span></div><div class="flex items-center gap-2 text-xs font-mono text-[#6B5D4F]"><span>Ingreso: 21:26</span><span>·</span><span class="inline-flex items-center gap-1 font-bold text-[#93650A] bg-amber-100 px-1.5 py-0.5 rounded"><i class="ph-bold ph-timer text-[11px]"></i>01:14 min en espera</span></div></div><button class="w-9 h-9 rounded-full bg-[#EAE2D2] hover:bg-[#ded4c1] text-[#241B14] flex items-center justify-center transition-colors cursor-pointer" onclick="document.getElementById('ticket-detail-modal').style.display='none'" title="Cerrar"><i class="ph-bold ph-x text-lg"></i></button></div><div class="relative border-t-2 border-dashed border-[#DED2BD] my-3 -mx-6"><span class="absolute -top-[7px] -left-[7px] w-3.5 h-3.5 rounded-full bg-black/70"></span><span class="absolute -top-[7px] -right-[7px] w-3.5 h-3.5 rounded-full bg-black/70"></span></div><div class="py-2 space-y-2.5"><div class="flex items-baseline justify-between"><h3 class="text-xs font-mono font-bold uppercase tracking-wider text-[#6B5D4F]">Cliente &amp; Entrega</h3><span class="text-[11px] font-mono text-[#1F4A38] font-semibold bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">Barrio Norte · Envío propio ($1.800)</span></div><div class="bg-[#F3EDE2] p-3 rounded-lg border border-[#DED2BD] space-y-2"><div class="flex items-center justify-between"><span class="font-bold text-base text-[#241B14]">Lucía Paz</span><a class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#FAF6EE] border border-[#DED2BD] text-xs font-mono font-semibold text-[#1F4A38] hover:bg-[#FAF6EE]/80 shadow-sm" href="tel:+5493815439821"><i class="ph-bold ph-phone-call text-xs"></i>+54 9 381 543-9821</a></div><div class="flex items-start gap-1.5 text-xs text-[#241B14]"><i class="ph-bold ph-map-pin text-[#B33607] text-sm shrink-0 mt-0.5"></i><div><span class="font-semibold">Av. Mate de Luna 2140, timbre 3</span><div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#FAF6EE] text-[11px] text-[#6B5D4F] border border-[#DED2BD]"><i class="ph-bold ph-info text-xs text-[#F0A04B]"></i>Portón verde, al lado de la farmacia</div></div></div></div></div><div class="relative border-t-2 border-dashed border-[#DED2BD] my-3 -mx-6"><span class="absolute -top-[7px] -left-[7px] w-3.5 h-3.5 rounded-full bg-black/70"></span><span class="absolute -top-[7px] -right-[7px] w-3.5 h-3.5 rounded-full bg-black/70"></span></div><div class="py-2 flex-1"><div class="flex items-center justify-between mb-2"><h3 class="text-xs font-mono font-bold uppercase tracking-wider text-[#6B5D4F]">Detalle de Comanda</h3><span class="text-[11px] font-mono text-[#6B5D4F]">3 productos</span></div><div class="space-y-3 font-sans text-sm"><div class="border-b border-[#DED2BD]/60 pb-2.5"><div class="flex items-baseline justify-between"><div class="flex items-baseline gap-2"><span class="font-mono font-bold text-sm text-[#241B14]">2×</span><span class="font-bold text-[#241B14]">Doble cheddar</span></div><span class="font-mono font-semibold text-[#241B14]">$15.800</span></div><div class="pl-6 mt-1 space-y-0.5 text-xs"><p class="text-[#1F4A38] font-medium flex items-center gap-1"><i class="ph-bold ph-plus-circle text-[11px]"></i>Extra panceta crocante (+$1.200)</p><p class="text-[#8A3D0C] font-semibold italic flex items-center gap-1"><i class="ph-bold ph-minus-circle text-[11px]"></i>— Sin pepino ni cebolla</p></div></div><div class="border-b border-[#DED2BD]/60 pb-2.5"><div class="flex items-baseline justify-between"><div class="flex items-baseline gap-2"><span class="font-mono font-bold text-sm text-[#241B14]">1×</span><span class="font-bold text-[#241B14]">Papas con cheddar y bacon</span></div><span class="font-mono font-semibold text-[#241B14]">$5.400</span></div><div class="pl-6 mt-1 text-xs text-[#6B5D4F] italic"><p>— Punto bien crocantes, aderezo aparte</p></div></div><div class="pb-1"><div class="flex items-baseline justify-between"><div class="flex items-baseline gap-2"><span class="font-mono font-bold text-sm text-[#241B14]">1×</span><span class="font-bold text-[#241B14]">Coca 1,5 L</span></div><span class="font-mono font-semibold text-[#241B14]">$3.200</span></div><div class="pl-6 mt-1 text-xs text-[#6B5D4F] italic"><p>— Bien fría de heladera</p></div></div></div><div class="mt-4 pt-3 border-t border-[#241B14] space-y-1.5 font-mono text-xs"><div class="flex justify-between text-[#6B5D4F]"><span>Subtotal</span><span class="font-medium text-[#241B14]">$24.400</span></div><div class="flex justify-between text-[#6B5D4F]"><span>Costo de envío</span><span class="font-medium text-[#241B14]">$1.800</span></div><div class="flex justify-between items-baseline pt-1.5 border-t border-dashed border-[#DED2BD] text-base"><span class="font-display font-extrabold uppercase tracking-wide text-[#241B14] text-lg">Total comanda</span><span class="font-bold text-2xl text-[#241B14]">$26.200</span></div></div></div><div class="mt-2 bg-[#F3EDE2] border border-[#DED2BD] rounded-lg p-3 space-y-2"><div class="flex items-center justify-between text-xs"><span class="font-mono uppercase font-bold text-[#6B5D4F]">Pago y Vuelto</span><span class="inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded bg-emerald-100 text-[#1F4A38]"><i class="ph-bold ph-money"></i>Efectivo al recibir</span></div><div class="flex items-center justify-between text-xs font-mono text-[#6B5D4F]"><span>Paga con:</span><span class="font-bold text-[#241B14] text-sm">$30.000</span></div><div class="flex items-center justify-between bg-[#F0A04B]/20 border border-[#F0A04B]/60 p-2.5 rounded-md"><span class="font-mono text-xs font-bold text-[#8A3D0C] uppercase tracking-wider">Vuelto a entregar</span><span class="font-mono font-black text-xl text-[#8A3D0C]">$3.800</span></div></div><div class="mt-4 pt-2 space-y-2.5"><button class="w-full h-12 bg-[#F0A04B] hover:bg-[#e09139] active:translate-y-0.5 text-[#100E0C] font-display font-black text-lg uppercase tracking-wider rounded-lg flex items-center justify-center gap-2 shadow transition-all cursor-pointer"><i class="ph-bold ph-cooking-pot text-xl"></i>PASAR A COCINA</button><div class="grid grid-cols-2 gap-2"><button class="h-10 bg-[#FAF6EE] hover:bg-[#F3EDE2] border border-[#DED2BD] text-[#241B14] font-display font-bold text-sm uppercase tracking-wide rounded-lg flex items-center justify-center gap-1.5 transition-colors cursor-pointer"><i class="ph-bold ph-printer text-base text-[#6B5D4F]"></i>Imprimir comanda</button><a class="h-10 bg-[#1F4A38] hover:bg-[#29634b] text-[#FAF6EE] font-display font-bold text-sm uppercase tracking-wide rounded-lg flex items-center justify-center gap-1.5 transition-colors cursor-pointer" href="https://wa.me/5493815439821" target="_blank"><i class="ph-bold ph-whatsapp-logo text-base text-emerald-300"></i>WhatsApp</a></div><div class="pt-1"><details class="group"><summary class="flex items-center justify-center gap-1 text-xs font-mono text-[#8C2F3C] hover:underline cursor-pointer list-none py-1"><i class="ph-bold ph-warning-octagon"></i>Cancelar pedido o reportar problema</summary><div class="mt-2 p-2.5 bg-red-50 border border-red-200 rounded-lg space-y-2"><p class="text-[11px] font-mono text-[#8C2F3C] font-semibold uppercase">Seleccionar motivo de cancelación:</p><div class="grid grid-cols-2 gap-1.5"><button class="px-2 py-1 bg-white hover:bg-red-100/60 border border-red-200 rounded text-[11px] font-mono text-[#8C2F3C] font-medium text-left">Sin stock</button><button class="px-2 py-1 bg-white hover:bg-red-100/60 border border-red-200 rounded text-[11px] font-mono text-[#8C2F3C] font-medium text-left">Cliente no contesta</button><button class="px-2 py-1 bg-white hover:bg-red-100/60 border border-red-200 rounded text-[11px] font-mono text-[#8C2F3C] font-medium text-left">Fuera de zona</button><button class="px-2 py-1 bg-white hover:bg-red-100/60 border border-red-200 rounded text-[11px] font-mono text-[#8C2F3C] font-medium text-left">Otro motivo</button></div><button class="w-full py-1.5 bg-[#8C2F3C] hover:bg-[#722631] text-white font-display font-bold text-xs uppercase tracking-wider rounded mt-1">Confirmar cancelación</button></div></details></div></div></div><div class="w-full h-3 shrink-0 bg-[#FAF6EE]" style="clip-path: polygon(0% 0%, 2% 100%, 4% 0%, 6% 100%, 8% 0%, 10% 100%, 12% 0%, 14% 100%, 16% 0%, 18% 100%, 20% 0%, 22% 100%, 24% 0%, 26% 100%, 28% 0%, 30% 100%, 32% 0%, 34% 100%, 36% 0%, 38% 100%, 40% 0%, 42% 100%, 44% 0%, 46% 100%, 48% 0%, 50% 100%, 52% 0%, 54% 100%, 56% 0%, 58% 100%, 60% 0%, 62% 100%, 64% 0%, 66% 100%, 68% 0%, 70% 100%, 72% 0%, 74% 100%, 76% 0%, 78% 100%, 80% 0%, 82% 100%, 84% 0%, 86% 100%, 88% 0%, 90% 100%, 92% 0%, 94% 100%, 96% 0%, 98% 100%, 100% 0%); margin-bottom: -1px;"></div></div></div></body>
+</html>

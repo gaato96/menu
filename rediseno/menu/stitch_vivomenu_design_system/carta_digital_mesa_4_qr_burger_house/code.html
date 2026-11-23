@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="mobile_tab" name="shell-type"/>
+<title>VivoMenu · Plancha &amp; Papel - Mesa 4</title>
+<!-- Google Fonts obligatorias: Big Shoulders Display, Schibsted Grotesk, IBM Plex Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=IBM+Plex+Mono:wght@500;600;700&amp;family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            plancha: '#100E0C',
+            'plancha-surface': '#181412',
+            'plancha-card': '#211B17',
+            'plancha-border': '#332922',
+            papel: '#F1EBDD',
+            'papel-light': '#FAF6EE',
+            ink: '#241B14',
+            'ink-muted': '#726458',
+            'bottle-green': '#1F4A38',
+            'bottle-green-light': '#2C654D',
+            ember: '#F0A04B',
+            'ember-dark': '#9A5212',
+            'rojo-plancha': '#8E2A1E',
+            'rojo-plancha-dark': '#691D14'
+          },
+          fontFamily: {
+            display: ['"Big Shoulders Display"', 'sans-serif'],
+            body: ['"Schibsted Grotesk"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+        background-color: #100E0C;
+        color: #F1EBDD;
+      }
+      body {
+        overscroll-behavior: none;
+        -webkit-font-smoothing: antialiased;
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    }
+    ::-webkit-scrollbar { display: none; }
+    
+    /* Borde dentado auténtico para ticket de comanda */
+    .ticket-sawtooth-bottom {
+      background: radial-gradient(circle, transparent, transparent 4px, #FAF6EE 4px, #FAF6EE);
+      background-size: 14px 14px;
+      background-position: bottom;
+    }
+    .ticket-edge-bottom {
+      position: relative;
+    }
+    .ticket-edge-bottom::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 6px;
+      background: radial-gradient(circle at 50% 100%, transparent 4px, #FAF6EE 5px);
+      background-size: 10px 6px;
+      background-repeat: repeat-x;
+    }
+  </style>
+</head>
+<body class="bg-plancha text-papel font-body min-h-screen flex flex-col selection:bg-ember selection:text-ink">
+<!-- CABECERA SUPERIOR: Logo artesanal + Estado de Mesa -->
+<header class="fixed top-0 inset-x-0 z-50 bg-plancha/95 backdrop-blur-md pt-safe border-b border-plancha-border/60">
+<div class="h-16 px-4 flex items-center justify-between gap-3">
+<!-- Logo e Identidad -->
+<div class="flex items-center gap-2.5 min-w-0">
+<img alt="Burger House Logo" class="h-9 w-auto object-contain shrink-0 rounded bg-papel/5 p-1" src="https://lh3.googleusercontent.com/aida/ALJJyrBU3QGIQesqY_hQgw9itUZrRibYoHjimn1-ptetYECAVLEa2HAuICX6E2eEtcst1c-vI1-ai_TT4NyYTrYjSsXQX-czj3Xn4L2eAu7eZ2YO3XTCeGluPvGuMSATCnPdLf7_rMgY4gqxMihyJlIAPRYjmcKsHDXV4NpqwElGpMpqSF5RgB5VHcDvmCVY7UgK6W6dJgVTpTQy-_qIw3MDLOxYlP1wy4kXxXzlCZcbzlCn"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-display font-black text-2xl uppercase tracking-tight text-papel leading-none">BURGER HOUSE</span>
+<span class="px-2 py-0.5 rounded bg-bottle-green text-papel font-mono font-bold text-[11px] tracking-wider shrink-0">MESA 4</span>
+</div>
+<span class="font-body text-[11px] uppercase tracking-widest text-ember font-semibold truncate">CARTA DIGITAL EN VIVO</span>
+</div>
+</div>
+<!-- Acciones de cabecera -->
+<div class="flex items-center gap-1.5 shrink-0">
+<button aria-label="Llamar al mozo" class="w-10 h-10 rounded-lg bg-plancha-card border border-plancha-border flex items-center justify-center text-ember hover:bg-ember/10 active:scale-95 transition-all" onclick="document.getElementById('waiter-toast').style.display='flex'">
+<!-- Bell SVG (Phosphor style) -->
+<svg class="w-5 h-5 stroke-current fill-none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+<circle class="fill-ember stroke-none" cx="18" cy="4" r="2.5"></circle>
+</svg>
+</button>
+<button class="w-10 h-10 rounded-lg bg-plancha-card border border-plancha-border flex items-center justify-center text-papel hover:border-papel/40 active:scale-95 transition-all" onclick="document.getElementById('ticket-modal').classList.remove('hidden')">
+<!-- Receipt SVG (Phosphor style) -->
+<svg class="w-5 h-5 stroke-current fill-none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+<path d="M8 7h8"></path>
+<path d="M8 11h8"></path>
+<path d="M8 15h5"></path>
+</svg>
+</button>
+</div>
+</div>
+</header>
+<!-- CONTENIDO PRINCIPAL -->
+<main class="flex flex-col relative w-full pt-16 pb-36 bg-plancha min-h-screen">
+<!-- TOAST: CONFIRMACIÓN AL MOZO -->
+<aside class="sticky top-16 z-40 px-4 py-2.5 bg-bottle-green text-papel border-b border-bottle-green-light flex items-center justify-between shadow-lg" id="waiter-toast">
+<div class="flex items-center gap-2.5 min-w-0">
+<!-- SVG Check circle -->
+<svg class="w-5 h-5 text-papel shrink-0 fill-none stroke-current" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<path d="m9 12 2 2 4-4"></path>
+</svg>
+<div class="flex flex-col min-w-0">
+<span class="font-body font-bold text-xs uppercase tracking-wide text-papel">Aviso confirmado</span>
+<span class="font-body text-xs text-papel/90 truncate">Ya le avisamos al mozo · Enseguida se acerca a la <strong class="font-mono">Mesa 4</strong></span>
+</div>
+</div>
+<button class="p-1 rounded text-papel/80 hover:text-papel active:scale-90 transition-transform" onclick="document.getElementById('waiter-toast').style.display='none'">
+<svg class="w-4 h-4 stroke-current fill-none" stroke-width="2" viewbox="0 0 24 24">
+<line x1="18" x2="6" y1="6" y2="18"></line>
+<line x1="6" x2="18" y1="6" y2="18"></line>
+</svg>
+</button>
+</aside>
+<!-- FRANJA SUPERIOR DESTACADA: Color Borravino / Rojo Plancha (#8E2A1E) -->
+<section class="bg-rojo-plancha px-4 py-3 flex flex-col gap-1 shadow-md border-b border-rojo-plancha-dark">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<span class="w-2.5 h-2.5 rounded-full bg-ember animate-ping shrink-0"></span>
+<span class="font-display font-black text-xl tracking-tight uppercase text-papel truncate">ESTÁS EN LA MESA 4 · SALÓN PRINCIPAL</span>
+</div>
+<span class="font-mono font-bold text-xs px-2 py-0.5 rounded bg-black/40 text-ember uppercase shrink-0 border border-ember/30">EN VIVO</span>
+</div>
+<p class="font-body text-xs text-papel/90 flex items-center gap-1.5 leading-snug">
+<!-- Bolt icon -->
+<svg class="w-3.5 h-3.5 text-ember shrink-0 fill-current" viewbox="0 0 24 24">
+<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+</svg>
+<span>Los pedidos van directo a las comandas de cocina sin pasar por WhatsApp ni teléfono.</span>
+</p>
+</section>
+<!-- HERO PLACHA CRAFT -->
+<section class="relative w-full h-48 bg-plancha-surface overflow-hidden">
+<img alt="Plancha tucumana" class="w-full h-full object-cover opacity-80 brightness-95" src="https://lh3.googleusercontent.com/aida/ALJJyrBp3oDtULfpd9GABcWS0sHInHVisUUrgfmVTlixC8zqm6-TKSbQudbIFnZiEyXQ5H8P_J8EszPaoshUPjKUlahye26vbOk4j2lf2IO235k416sgZl6bBHATNLPhwzQ3rBS-RncwBjenPpboFLgbFs3SL8zOYEUMhJhDE2bMMU4Sujvx4fOYj8wW1aXdSkaG-R_o5XFaQBmUlTQrTv2IrWuHBHJ2cNCH3XYJD2eFkvy0lg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-plancha via-plancha/50 to-transparent"></div>
+<div class="absolute bottom-3 left-4 right-4 flex items-end justify-between">
+<div class="flex flex-col">
+<span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-ember">COCINA DE AUTOR</span>
+<h1 class="font-display font-black text-3xl uppercase text-papel tracking-tight leading-none drop-shadow">LA PLANCHA DE TUCUMÁN</h1>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-plancha/90 border border-plancha-border text-papel backdrop-blur-sm">
+<!-- Timer SVG -->
+<svg class="w-4 h-4 text-ember stroke-current fill-none" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="9"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+<span class="font-mono font-bold text-xs text-papel"><strong class="font-bold text-ember">18 min</strong> despacho</span>
+</div>
+</div>
+</section>
+<!-- BLOQUE "TU MESA / TU COMANDA EN MARCHA" (Resumen estilo ticket craft) -->
+<section class="px-4 py-3 bg-plancha-surface/60 border-b border-plancha-border">
+<button class="w-full p-3.5 rounded-xl bg-plancha-card border border-plancha-border hover:border-ember/40 flex items-center justify-between text-left active:scale-[0.99] transition-all shadow-sm" onclick="document.getElementById('ticket-modal').classList.toggle('hidden')">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-lg bg-bottle-green/30 border border-bottle-green flex items-center justify-center text-bottle-green shrink-0">
+<!-- Receipt icon -->
+<svg class="w-5 h-5 text-papel stroke-current fill-none" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+<line x1="8" x2="16" y1="8" y2="8"></line>
+<line x1="8" x2="16" y1="12" y2="12"></line>
+</svg>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-display font-black text-lg uppercase tracking-tight text-papel">TU COMANDA EN MARCHA</span>
+<span class="px-2 py-0.5 rounded bg-bottle-green text-papel font-mono font-bold text-[10px] tracking-wide">2 RONDAS</span>
+</div>
+<span class="font-body text-xs text-ink-muted text-[#A49689] truncate">Último: 1× Smash Bacon Doble (En plancha)</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="font-mono font-bold text-lg text-ember tracking-tight">$43.000</span>
+<span class="font-body font-semibold text-[11px] text-[#A49689] flex items-center gap-0.5 uppercase">
+            VER DETALLE
+            <svg class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2.5" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+</span>
+</div>
+</button>
+</section>
+<!-- SELECTOR DE CATEGORÍAS (Sticky) -->
+<section class="sticky top-16 z-30 bg-plancha/95 backdrop-blur-md px-4 py-2.5 border-b border-plancha-border overflow-x-auto">
+<div class="flex items-center gap-2 min-w-max">
+<a class="px-3.5 py-1.5 rounded-full bg-ember text-ink font-body font-bold text-xs uppercase tracking-wide shadow-sm" href="#cat-hamburguesas">Hamburguesas</a>
+<a class="px-3.5 py-1.5 rounded-full bg-plancha-card text-papel border border-plancha-border font-body font-semibold text-xs uppercase tracking-wide hover:border-papel/40" href="#cat-papas">Papas &amp; Entradas</a>
+<a class="px-3.5 py-1.5 rounded-full bg-plancha-card text-papel border border-plancha-border font-body font-semibold text-xs uppercase tracking-wide hover:border-papel/40" href="#cat-bebidas">Bebidas Tiradas</a>
+<a class="px-3.5 py-1.5 rounded-full bg-plancha-card text-papel border border-plancha-border font-body font-semibold text-xs uppercase tracking-wide hover:border-papel/40" href="#cat-postres">Postres</a>
+</div>
+</section>
+<!-- SECCIÓN: LO MÁS PEDIDO (Destacados) -->
+<section class="px-4 pt-4 pb-2">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-1.5">
+<!-- Flame icon -->
+<svg class="w-5 h-5 text-ember fill-ember" viewbox="0 0 24 24">
+<path d="M12 2c1.5 3 4 5.5 4 9 0 3.3-2.7 6-6 6s-6-2.7-6-6c0-3.5 2.5-6 4-9 0 0 1 2 2 3 1-1 2-3 2-3z"></path>
+</svg>
+<h2 class="font-display font-black text-2xl uppercase tracking-tight text-papel">LO MÁS PEDIDO</h2>
+</div>
+<span class="font-mono text-xs uppercase tracking-wider text-ember font-semibold">FAVORITOS DE MESA 4</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Card 1: Smash Bacon Doble -->
+<article class="bg-plancha-card border border-plancha-border rounded-xl overflow-hidden flex flex-col justify-between shadow-sm">
+<div class="relative h-28 w-full bg-plancha-surface">
+<img alt="Smash Bacon Doble" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBp3oDtULfpd9GABcWS0sHInHVisUUrgfmVTlixC8zqm6-TKSbQudbIFnZiEyXQ5H8P_J8EszPaoshUPjKUlahye26vbOk4j2lf2IO235k416sgZl6bBHATNLPhwzQ3rBS-RncwBjenPpboFLgbFs3SL8zOYEUMhJhDE2bMMU4Sujvx4fOYj8wW1aXdSkaG-R_o5XFaQBmUlTQrTv2IrWuHBHJ2cNCH3XYJD2eFkvy0lg"/>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-plancha/90 border border-plancha-border font-mono font-bold text-[10px] text-ember uppercase">CLÁSICO</span>
+</div>
+<div class="p-3 flex flex-col justify-between flex-1">
+<div>
+<h3 class="font-display font-black text-xl leading-tight uppercase text-papel">Smash Bacon Doble</h3>
+<p class="font-body text-xs text-[#A49689] line-clamp-2 mt-1">Doble medallón 110g crocante, bacon ahumado, cheddar fundido y dijonesa.</p>
+</div>
+<div class="mt-3 pt-2 border-t border-plancha-border/60 flex items-center justify-between">
+<span class="font-mono font-bold text-base text-papel">$11.800</span>
+<button class="px-2.5 py-1.5 rounded-lg bg-bottle-green text-papel hover:bg-bottle-green-light font-body font-bold text-xs uppercase flex items-center gap-1 active:scale-95 transition-transform shadow-sm" onclick="agregarItem('Smash Bacon Doble', 11800)">
+<!-- Plus icon -->
+<svg class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2.5" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+<span>A LA MESA</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2: Papas Cheddar & Bacon -->
+<article class="bg-plancha-card border border-plancha-border rounded-xl overflow-hidden flex flex-col justify-between shadow-sm">
+<div class="relative h-28 w-full bg-plancha-surface">
+<img alt="Papas Cheddar &amp; Bacon" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrBt24G-1T8LdxZxQqCyAys8gNLhGPrzk0uC8hA6_VWwNc2wor5cBrm8BsWifbvajeUu-ursMwM0ExJTmLqijqd9Kc0INpJFJdpCEycY9Cl6R2KLLa0e_Ba60PeKxr-uEi1wNwvxcga83sSonw7TPj2aGaMbo2F_j5pF18svZnH-Df9EIAhuwzDNu1dWwEtiRlfeU43ngvBnSIxHRYEZzj4EVkRIURxXf-LHuqBDnk_BTw"/>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-plancha/90 border border-plancha-border font-mono font-bold text-[10px] text-papel uppercase">COMPARTIR</span>
+</div>
+<div class="p-3 flex flex-col justify-between flex-1">
+<div>
+<h3 class="font-display font-black text-xl leading-tight uppercase text-papel">Papas Cheddar &amp; Bacon</h3>
+<p class="font-body text-xs text-[#A49689] line-clamp-2 mt-1">Doble cocción en grasa vacuna, salsa cheddar casera y verdeo fresco.</p>
+</div>
+<div class="mt-3 pt-2 border-t border-plancha-border/60 flex items-center justify-between">
+<span class="font-mono font-bold text-base text-papel">$7.400</span>
+<button class="px-2.5 py-1.5 rounded-lg bg-bottle-green text-papel hover:bg-bottle-green-light font-body font-bold text-xs uppercase flex items-center gap-1 active:scale-95 transition-transform shadow-sm" onclick="agregarItem('Papas Cheddar &amp; Bacon', 7400)">
+<svg class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2.5" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+<span>A LA MESA</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- CARTA COMPLETA: CATEGORÍA HAMBURGUESAS -->
+<section class="px-4 py-4 flex flex-col gap-3" id="cat-hamburguesas">
+<div class="flex items-center justify-between border-b border-plancha-border pb-1.5">
+<h2 class="font-display font-black text-2xl uppercase tracking-tight text-papel">HAMBURGUESAS A LA CHAPA</h2>
+<span class="font-body text-xs text-ink-muted text-[#A49689] font-medium">Carne 100% novillo</span>
+</div>
+<!-- Item 1: Smash Clásica Simple -->
+<article class="p-3 rounded-xl bg-plancha-card border border-plancha-border flex gap-3 items-center shadow-sm">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-plancha-surface">
+<img alt="Smash Clásica Simple" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBann2QUIreQrJ2eg64Pdjx119iso5TRsLEhwK7XXvbmkqo3N9d8ap5JzeMrQUfWM-Wst763O4qsIpP--Bl_wIiTscpAqnckxFRCS-600brwkXxsi1PtRla8TsxW9sz_GXzAAxJhKeOEjxnnQD4MRCALNVB5XKke9e918FA4A_Oq_FTZCc_QY3jgBXk6Z_LfPobIRA0t3HOfQ6OCaObpQetXCNq27EtYrALcVQJYS6k"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-display font-black text-lg uppercase tracking-tight text-papel leading-none">Smash Clásica Simple</h3>
+<span class="font-mono font-bold text-base text-ember shrink-0">$8.900</span>
+</div>
+<p class="font-body text-xs text-[#A49689] line-clamp-2 mt-1">Medallón 120g costra crocante, doble cheddar, cebolla brunoise y pepinillos caseros.</p>
+<div class="flex items-center justify-between mt-2 pt-1">
+<span class="font-mono text-[11px] text-bottle-green font-bold uppercase">Sale con papas</span>
+<button class="px-2.5 py-1 rounded bg-plancha-surface border border-plancha-border hover:bg-bottle-green hover:text-papel text-papel font-body font-bold text-xs uppercase flex items-center gap-1 active:scale-95 transition-all" onclick="agregarItem('Smash Clásica Simple', 8900)">
+<svg class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2.5" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+<span>+ A LA MESA</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Item 2: Smash Criolla Ahumada -->
+<article class="p-3 rounded-xl bg-plancha-card border border-plancha-border flex gap-3 items-center shadow-sm">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-plancha-surface">
+<img alt="Smash Criolla Ahumada" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChhGgAF4_l6WuUL8jjxVlnKjh--he1WOfH8CHPye_JI7GWgvs-aWwGK89Qa7OLPKG42XVB3GAz8G_86pdHHkCJqsTFRuLNJG5XY-oxUIadAS1JqC7PF76mNJ8peQIo8W_JfPH5IOF2knR1PeOOYpM1D5W-m0I2W3t0OqIKG21dkWpXG0hBEZlZmfLyxHcSWA8dm0hLXGMySg1jnOVpz--eWFhfFItdJu_P9QpgNrQt"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-display font-black text-lg uppercase tracking-tight text-papel leading-none">Smash Criolla Ahumada</h3>
+<span class="font-mono font-bold text-base text-ember shrink-0">$12.400</span>
+</div>
+<p class="font-body text-xs text-[#A49689] line-clamp-2 mt-1">Doble carne smasheada, provolone fundido, chimichurri tucumano fresco y morrón asado.</p>
+<div class="flex items-center justify-between mt-2 pt-1">
+<span class="font-mono text-[11px] text-ember font-bold uppercase">Especial del Chef</span>
+<button class="px-2.5 py-1 rounded bg-plancha-surface border border-plancha-border hover:bg-bottle-green hover:text-papel text-papel font-body font-bold text-xs uppercase flex items-center gap-1 active:scale-95 transition-all" onclick="agregarItem('Smash Criolla Ahumada', 12400)">
+<svg class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2.5" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+<span>+ A LA MESA</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Item 3: Triple Smash Griddle King -->
+<article class="p-3 rounded-xl bg-plancha-card border border-plancha-border flex gap-3 items-center shadow-sm">
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-plancha-surface">
+<img alt="Triple Smash Griddle King" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRzojQqRcyTLx2vH7aVxaMVdkAHqCaIgiX9nEgG1x1VL8bytIvHLD0ewfKpJys1oWBmwJSUc3YFTX2NZv54Gipze7xCJqrkgsZSvGIGfwhLyL7gDGYsBB4IYVGttmYPgomxFsc6-xgxgcr7FHxne3zV43ZydkvG4691_6M54jEAVFmLzNKx1KbMxMN1xr2DYin0SpmIX_HyaiSPXy5HjmswfE9gBObHu_M24oocYR5"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-display font-black text-lg uppercase tracking-tight text-papel leading-none">Triple Smash King</h3>
+<span class="font-mono font-bold text-base text-ember shrink-0">$14.900</span>
+</div>
+<p class="font-body text-xs text-[#A49689] line-clamp-2 mt-1">Triple medallón 90g con costra de hierro, cheddar x3, panceta crocante y dijonesa rústica.</p>
+<div class="flex items-center justify-between mt-2 pt-1">
+<span class="font-mono text-[11px] text-[#A49689] font-bold uppercase">Triple Carne</span>
+<button class="px-2.5 py-1 rounded bg-plancha-surface border border-plancha-border hover:bg-bottle-green hover:text-papel text-papel font-body font-bold text-xs uppercase flex items-center gap-1 active:scale-95 transition-all" onclick="agregarItem('Triple Smash King', 14900)">
+<svg class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2.5" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+<span>+ A LA MESA</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- CARTA: PAPAS & ENTRADAS -->
+<section class="px-4 py-2 flex flex-col gap-3" id="cat-papas">
+<div class="flex items-center justify-between border-b border-plancha-border pb-1.5">
+<h2 class="font-display font-black text-2xl uppercase tracking-tight text-papel">PAPAS &amp; ENTRADAS</h2>
+<span class="font-body text-xs text-[#A49689]">Corte rústico con piel</span>
+</div>
+<div class="p-3 rounded-xl bg-plancha-card border border-plancha-border flex justify-between items-center">
+<div>
+<h3 class="font-display font-black text-lg uppercase tracking-tight text-papel">Papas Rústicas Simples</h3>
+<p class="font-body text-xs text-[#A49689]">Con dip de alioli de ajo asado y romero.</p>
+<span class="font-mono font-bold text-base text-ember mt-1 block">$5.200</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-plancha-surface border border-plancha-border hover:bg-bottle-green text-papel font-body font-bold text-xs uppercase flex items-center gap-1 active:scale-95" onclick="agregarItem('Papas Rústicas Simples', 5200)">
+<svg class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2.5" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+<span>+ A LA MESA</span>
+</button>
+</div>
+</section>
+<!-- CARTA: BEBIDAS TIRADAS -->
+<section class="px-4 py-3 flex flex-col gap-3" id="cat-bebidas">
+<div class="flex items-center justify-between border-b border-plancha-border pb-1.5">
+<h2 class="font-display font-black text-2xl uppercase tracking-tight text-papel">BEBIDAS TIRADAS</h2>
+<span class="font-mono text-xs text-ember font-semibold">CANILLAS ACTIVAS</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 rounded-xl bg-plancha-card border border-plancha-border flex flex-col justify-between">
+<div>
+<span class="font-mono font-bold text-[10px] text-bottle-green-light uppercase tracking-wide">IPA SAN JAVIER</span>
+<h4 class="font-display font-black text-lg uppercase text-papel leading-tight mt-0.5">Pinta 500ml</h4>
+<span class="font-mono font-bold text-base text-papel mt-1 block">$3.000</span>
+</div>
+<button class="mt-2.5 w-full py-1.5 rounded-lg bg-plancha-surface border border-plancha-border hover:bg-bottle-green text-papel font-body font-bold text-xs uppercase flex items-center justify-center gap-1 active:scale-95 transition-all" onclick="agregarItem('Pinta IPA 500ml', 3000)">
+<svg class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+<span>SUMAR PINTA</span>
+</button>
+</div>
+<div class="p-3 rounded-xl bg-plancha-card border border-plancha-border flex flex-col justify-between">
+<div>
+<span class="font-mono font-bold text-[10px] text-[#A49689] uppercase tracking-wide">LÍNEA COCA-COLA</span>
+<h4 class="font-display font-black text-lg uppercase text-papel leading-tight mt-0.5">Vidrio 350ml</h4>
+<span class="font-mono font-bold text-base text-papel mt-1 block">$2.100</span>
+</div>
+<button class="mt-2.5 w-full py-1.5 rounded-lg bg-plancha-surface border border-plancha-border hover:bg-bottle-green text-papel font-body font-bold text-xs uppercase flex items-center justify-center gap-1 active:scale-95 transition-all" onclick="agregarItem('Coca-Cola 350ml', 2100)">
+<svg class="w-3.5 h-3.5 stroke-current fill-none" stroke-width="2" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+<span>SUMAR BOTELLA</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- PÍLDORA FLOTANTE: LLAMAR AL MOZO / PEDIR LA CUENTA (SIEMPRE VISIBLE) -->
+<div class="fixed bottom-28 inset-x-0 z-40 flex justify-center px-4 pointer-events-none">
+<div class="pointer-events-auto bg-papel text-ink rounded-full shadow-2xl px-2 py-1.5 flex items-center gap-1 border-2 border-plancha border-opacity-40">
+<!-- Acción 1: Llamar al mozo -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-black/10 active:scale-95 transition-all text-ink" onclick="document.getElementById('waiter-toast').style.display='flex'">
+<!-- Bell Icon SVG -->
+<svg class="w-4 h-4 text-rojo-plancha stroke-current fill-none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+<path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+</svg>
+<span class="font-body font-bold text-xs uppercase tracking-wide">Llamar al mozo</span>
+</button>
+<!-- Separador vertical -->
+<div class="w-px h-5 bg-ink/20"></div>
+<!-- Acción 2: Pedir la cuenta -->
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded-full hover:bg-black/10 active:scale-95 transition-all text-ink" onclick="document.getElementById('ticket-modal').classList.remove('hidden')">
+<!-- Receipt Icon SVG -->
+<svg class="w-4 h-4 text-bottle-green stroke-current fill-none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+<line x1="8" x2="16" y1="8" y2="8"></line>
+<line x1="8" x2="16" y1="12" y2="12"></line>
+</svg>
+<span class="font-body font-bold text-xs uppercase tracking-wide">Pedir la cuenta</span>
+</button>
+</div>
+</div>
+<!-- STICKY BOTTOM BAR: MANDO DIRECTO A COCINA -->
+<aside class="fixed bottom-16 inset-x-0 z-40 bg-plancha-surface/95 backdrop-blur-lg px-4 py-2.5 border-t border-plancha-border shadow-2xl flex items-center justify-between gap-3">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-ember animate-pulse"></span>
+<span class="font-display font-black text-lg uppercase text-papel tracking-tight truncate leading-none">COMANDA MESA 4</span>
+</div>
+<span class="font-mono text-xs text-ember font-semibold tracking-tight"><strong class="font-bold">1 ítem nuevo</strong> · $11.800</span>
+</div>
+<!-- Botón Principal "MANDAR A LA COCINA" -->
+<button class="px-5 py-2.5 rounded-xl bg-ember hover:bg-ember-dark text-ink font-display font-black text-xl uppercase tracking-tight flex items-center gap-1.5 active:scale-95 transition-all shadow-lg shrink-0" onclick="document.getElementById('ticket-modal').classList.remove('hidden')">
+<span>MANDAR A LA COCINA</span>
+<!-- Arrow Right SVG -->
+<svg class="w-5 h-5 stroke-current fill-none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+</button>
+</aside>
+<!-- MODAL FICHA TICKET COMANDA (Estilo Papel Kraft #FAF6EE con borde dentado real) -->
+<div class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex flex-col justify-end p-safe" id="ticket-modal">
+<div class="w-full max-h-[85vh] bg-papel-light text-ink rounded-t-2xl flex flex-col overflow-hidden shadow-2xl relative">
+<!-- Cabecera del ticket -->
+<div class="p-4 bg-papel border-b border-ink/15 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<!-- Stamp Icon -->
+<svg class="w-5 h-5 text-rojo-plancha stroke-current fill-none" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+</svg>
+<span class="font-display font-black text-2xl uppercase tracking-tight text-ink">COMANDA DE MESA 4</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-ink/10 flex items-center justify-center text-ink hover:bg-ink/20" onclick="document.getElementById('ticket-modal').classList.add('hidden')">
+<svg class="w-4 h-4 stroke-current fill-none" stroke-width="2" viewbox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+</button>
+</div>
+<!-- Cuerpo del Ticket (Papel impreso) -->
+<div class="overflow-y-auto p-4 flex flex-col gap-4 font-body">
+<!-- Encabezado de control -->
+<div class="flex items-center justify-between pb-2 border-b border-dashed border-ink/30">
+<span class="font-mono text-xs uppercase tracking-wider text-ink/70">HISTORIAL DE RONDAS (<strong class="font-bold text-ink">2 PEDIDAS</strong>)</span>
+<span class="font-mono font-bold text-xs px-2 py-0.5 rounded bg-bottle-green text-papel">MESA ACTIVA</span>
+</div>
+<!-- Ronda 1: Entregada -->
+<div class="p-3 rounded-lg bg-papel border border-ink/10 flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-mono text-xs text-ink/70">
+<span>RONDA 1 · 21:15 HS</span>
+<span class="text-bottle-green font-bold uppercase">ENTREGADO EN MESA</span>
+</div>
+<div class="flex flex-col gap-1 text-sm pt-1">
+<div class="flex justify-between">
+<span class="font-semibold text-ink">2× Smash Clásica Simple</span>
+<span class="font-mono font-semibold text-ink/80">$17.800</span>
+</div>
+<div class="flex justify-between">
+<span class="font-semibold text-ink">1× Papas Cheddar &amp; Bacon</span>
+<span class="font-mono font-semibold text-ink/80">$7.400</span>
+</div>
+<div class="flex justify-between">
+<span class="font-semibold text-ink">2× Pinta Artesanal IPA</span>
+<span class="font-mono font-semibold text-ink/80">$6.000</span>
+</div>
+</div>
+</div>
+<!-- Ronda 2: En plancha -->
+<div class="p-3 rounded-lg bg-papel border-2 border-ember/60 flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-mono text-xs">
+<span class="text-ink/80 font-bold">RONDA 2 · 21:40 HS</span>
+<span class="text-ember-dark font-bold uppercase flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-ember animate-ping"></span>
+              EN PLANCHA
+            </span>
+</div>
+<div class="flex justify-between items-start pt-1">
+<div>
+<span class="font-semibold text-ink text-sm block">1× Smash Bacon Doble</span>
+<span class="font-mono text-[11px] text-rojo-plancha font-bold uppercase tracking-tight">NOTA: SIN PEPINILLOS</span>
+</div>
+<span class="font-mono font-bold text-sm text-ink">$11.800</span>
+</div>
+</div>
+<!-- Ítem pendiente / nueva ronda por mandar -->
+<div class="p-3 rounded-lg bg-ember/15 border border-dashed border-ember flex flex-col gap-1">
+<span class="font-mono font-bold text-[11px] text-ember-dark uppercase">ÍTEM NUEVO POR MANDAR A LA PLANCHA</span>
+<div class="flex justify-between items-center pt-0.5">
+<span class="font-display font-black text-lg uppercase text-ink">1× Smash Criolla Ahumada</span>
+<span class="font-mono font-bold text-base text-ink">$12.400</span>
+</div>
+</div>
+<!-- Totales acumulados -->
+<div class="p-3.5 bg-ink text-papel rounded-xl flex flex-col gap-2 mt-1">
+<div class="flex justify-between items-center text-xs text-papel/70">
+<span>Total consumido en mesa:</span>
+<span class="font-mono font-semibold text-sm text-papel">$43.000</span>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-papel/20">
+<span class="font-display font-black text-xl uppercase tracking-tight text-ember">TOTAL CON NUEVA RONDA:</span>
+<span class="font-mono font-bold text-2xl text-ember tracking-tight">$55.400</span>
+</div>
+</div>
+<!-- Botones de Acción del Ticket -->
+<div class="flex flex-col gap-2 pt-1 pb-4">
+<button class="w-full py-3.5 rounded-xl bg-bottle-green text-papel font-display font-black text-2xl uppercase tracking-tight flex items-center justify-center gap-2 active:scale-98 shadow-md" onclick="alert('¡Marchando ronda directo a la plancha sin demora!'); document.getElementById('ticket-modal').classList.add('hidden')">
+<span>MANDAR NUEVA RONDA A LA COCINA</span>
+<svg class="w-6 h-6 stroke-current fill-none" stroke-width="2.5" viewbox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+</button>
+<button class="w-full py-2.5 rounded-xl bg-papel border border-ink/20 text-ink font-body font-bold text-xs uppercase flex items-center justify-center gap-2 hover:bg-ink/5 active:scale-98" onclick="alert('El mozo de tu sector ya tiene el ticket de comanda para cobrar en Mesa 4.'); document.getElementById('ticket-modal').classList.add('hidden')">
+<svg class="w-4 h-4 stroke-current fill-none" stroke-width="2" viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="5"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
+<span>PEDIR LA CUENTA Y CERRAR MESA</span>
+</button>
+</div>
+</div>
+<!-- Borde dentado auténtico al final de la tarjeta de ticket real -->
+<div class="ticket-edge-bottom w-full h-2 bg-papel-light"></div>
+</div>
+</div>
+<!-- NAVEGACIÓN INFERIOR TAB BAR -->
+<nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-plancha-surface/98 backdrop-blur-xl border-t border-plancha-border shadow-2xl">
+<div class="flex justify-around items-center h-16 px-2">
+<!-- Carta -->
+<a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-ember" href="#">
+<!-- Fork & Knife SVG -->
+<svg class="w-5 h-5 stroke-current fill-none" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 2v8a3 3 0 0 1-6 0V2"></path>
+<line x1="15" x2="15" y1="10" y2="22"></line>
+<line x1="6" x2="6" y1="2" y2="22"></line>
+<line x1="2" x2="10" y1="6" y2="6"></line>
+</svg>
+<span class="font-body font-bold text-[11px] uppercase tracking-wide">Carta</span>
+</a>
+<!-- Combos -->
+<a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-ink-muted hover:text-papel text-[#A49689]" href="#">
+<svg class="w-5 h-5 stroke-current fill-none" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+</svg>
+<span class="font-body font-bold text-[11px] uppercase tracking-wide">Combos</span>
+</a>
+<!-- Comanda (con indicador) -->
+<button class="relative flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-ink-muted hover:text-papel text-[#A49689]" onclick="document.getElementById('ticket-modal').classList.remove('hidden')">
+<svg class="w-5 h-5 stroke-current fill-none" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+</svg>
+<span class="font-body font-bold text-[11px] uppercase tracking-wide">Comanda</span>
+<span class="absolute top-1 right-3.5 w-2.5 h-2.5 rounded-full bg-ember border-2 border-plancha"></span>
+</button>
+<!-- Cuenta -->
+<button class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-ink-muted hover:text-papel text-[#A49689]" onclick="document.getElementById('ticket-modal').classList.remove('hidden')">
+<svg class="w-5 h-5 stroke-current fill-none" stroke-width="2" viewbox="0 0 24 24">
+<rect height="14" rx="2" width="20" x="2" y="5"></rect>
+<line x1="2" x2="22" y1="10" y2="10"></line>
+</svg>
+<span class="font-body font-bold text-[11px] uppercase tracking-wide">Cuenta</span>
+</button>
+</div>
+</nav>
+<script>
+    function agregarItem(nombre, precio) {
+      alert('¡Sumado a la comanda de Mesa 4: ' + nombre + ' ($' + precio.toLocaleString('es-AR') + ')!');
+    }
+  </script>
+</body></html>

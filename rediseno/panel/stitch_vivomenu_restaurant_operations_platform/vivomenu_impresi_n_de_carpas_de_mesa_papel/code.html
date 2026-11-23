@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-background": "#e8e1dd", "on-primary": "#093827", "primary-container": "#1f4a38", "surface-container": "#221f1d", "on-tertiary-fixed": "#341100", "secondary-fixed": "#ffdcbe", "error": "#ffb4ab", "outline": "#8b938d", "tertiary-fixed-dim": "#ffb692", "surface-dim": "#151311", "on-error": "#690005", "secondary": "#ffb871", "on-tertiary": "#552000", "surface-variant": "#373432", "surface-container-low": "#1d1b19", "surface-bright": "#3c3936", "on-primary-container": "#8cb9a2", "primary": "#a3d1b9", "primary-fixed-dim": "#a3d1b9", "on-tertiary-container": "#fb945e", "outline-variant": "#414944", "on-primary-fixed": "#002114", "tertiary-fixed": "#ffdbcb", "error-container": "#93000a", "surface-container-highest": "#373432", "secondary-fixed-dim": "#ffb871", "on-tertiary-fixed-variant": "#793100", "secondary-container": "#995900", "tertiary-container": "#722d00", "on-secondary-fixed-variant": "#6a3c00", "on-secondary": "#4a2800", "surface-container-high": "#2c2927", "tertiary": "#ffb692", "surface": "#151311", "on-primary-fixed-variant": "#244f3c", "inverse-on-surface": "#33302d", "on-secondary-container": "#ffe3cc", "primary-fixed": "#beedd4", "on-secondary-fixed": "#2d1600", "on-surface-variant": "#c0c8c2", "on-error-container": "#ffdad6", "surface-tint": "#a3d1b9", "on-surface": "#e8e1dd", "background": "#151311", "surface-container-lowest": "#100e0c", "inverse-surface": "#e8e1dd", "inverse-primary": "#3c6753" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-kds": "1.5rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "space-md": "1rem", "space-xl": "2.5rem", "margin": "1.25rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-xs": "0.25rem" }, "fontFamily": { "label-lg": [ "Geist" ], "body-lg": [ "Geist" ], "headline-lg": [ "Anton" ], "headline-sm": [ "Anton" ], "body-md": [ "Geist" ], "data-mono-md": [ "JetBrains Mono" ], "label-md": [ "Geist" ], "headline-md": [ "Anton" ], "headline-lg-mobile": [ "Anton" ], "headline-xl-mobile": [ "Anton" ], "data-mono-lg": [ "JetBrains Mono" ], "body-sm": [ "Geist" ], "headline-xl": [ "Anton" ], "data-mono-sm": [ "JetBrains Mono" ] }, "fontSize": { "label-lg": [ "14px", { "lineHeight": "20px", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "headline-lg": [ "40px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-sm": [ "20px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "400" } ], "body-md": [ "15px", { "lineHeight": "22px", "fontWeight": "400" } ], "data-mono-md": [ "14px", { "lineHeight": "18px", "fontWeight": "500" } ], "label-md": [ "12px", { "lineHeight": "16px", "fontWeight": "600" } ], "headline-md": [ "28px", { "lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-lg-mobile": [ "28px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-xl-mobile": [ "36px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "data-mono-lg": [ "18px", { "lineHeight": "22px", "fontWeight": "600" } ], "body-sm": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-xl": [ "56px", { "lineHeight": "60px", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "data-mono-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ] } } } };</script></head><body class="bg-surface-container-lowest font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/95 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.6)]"><div class="h-16 w-full px-gutter-kds flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-on-surface">BURGER HOUSE</span><span class="font-label-md text-label-md uppercase px-space-sm py-0.5 rounded-full bg-primary-container text-on-primary-container tracking-wider flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>ABIERTO</span></div><div class="h-6 w-px bg-surface-variant hidden sm:block"></div><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant uppercase hidden md:inline-block tracking-tight">TURNO NOCHE #42</span></div><nav class="flex items-center gap-space-xs p-1 bg-surface-container-low rounded-lg" data-active-classes="bg-primary-container text-on-primary-container font-label-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="comandas" href="#">COMANDAS</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="caja" href="#">CAJA</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="salon" href="#">SALÓN</a><a class="px-space-md py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg tracking-wider uppercase" data-path="arqueo" href="#">ARQUEO</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-1.5 rounded-lg"><span class="font-data-mono-lg text-data-mono-lg text-secondary font-semibold">21:34</span><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">TUC</span></div><div class="flex items-center gap-space-xs"><button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" title="Sonido activado" type="button"><span class="material-symbols-outlined text-[20px] text-on-surface">volume_up</span></button><button class="w-10 h-10 rounded-lg flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-primary transition-colors" title="Conexión Push en vivo" type="button"><span class="material-symbols-outlined text-[20px] text-primary">sync_saved_locally</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<!-- Sub-header Bar: Print Studio Environment -->
+<div class="w-full bg-surface-container-low px-margin-desktop py-space-md shadow-sm">
+<div class="max-w-[1720px] mx-auto flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-sm mb-1">
+<span class="font-data-mono-sm text-data-mono-sm uppercase text-secondary tracking-wider font-semibold">HERRAMIENTAS DE SALÓN</span>
+<span class="text-outline-variant font-data-mono-sm">•</span>
+<span class="font-data-mono-sm text-data-mono-sm uppercase text-on-surface-variant tracking-wider">CÓDIGOS QR &amp; IMPRESIÓN FÍSICA</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg uppercase tracking-tight text-on-surface leading-none m-0">
+          IMPRESIÓN DE CARPAS DE MESA (QR SALÓN)
+        </h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 max-w-2xl">
+          Generación de pliegos de corte A4 para soporte carpa acrílica o plegado triangular · Burger House Sucursal Centro (Tucumán).
+        </p>
+</div>
+<!-- Right Utility Bar / Specs Badges -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-2 bg-surface-container px-space-md py-2 rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-primary">description</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md uppercase text-on-surface-variant">SOPORTE</span>
+<span class="font-data-mono-md text-data-mono-md text-on-surface font-semibold">Hoja A4 (210 × 297 mm)</span>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-surface-container px-space-md py-2 rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-secondary">straighten</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md uppercase text-on-surface-variant">CALIBRACIÓN</span>
+<span class="font-data-mono-md text-data-mono-md text-on-surface font-semibold">Escala 100% (Sin ajuste)</span>
+</div>
+</div>
+<!-- Zoom Pill -->
+<div class="flex items-center bg-surface-container-high rounded-lg p-1">
+<button class="px-2.5 py-1 text-on-surface-variant hover:text-on-surface text-label-md font-label-md uppercase rounded transition-colors" onclick="adjustZoom(-10)" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-data-mono-md text-data-mono-md text-on-surface px-2 min-w-[54px] text-center" id="zoom-indicator">100%</span>
+<button class="px-2.5 py-1 text-on-surface-variant hover:text-on-surface text-label-md font-label-md uppercase rounded transition-colors" onclick="adjustZoom(10)" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content Layout (Sidebar Controls + Realistic A4 Canvas Workspace) -->
+<div class="w-full px-margin-desktop py-space-lg">
+<div class="max-w-[1720px] mx-auto grid grid-cols-1 xl:grid-cols-12 gap-space-xl items-start">
+<!-- LEFT SIDEBAR: Printing Controls & Table Picker -->
+<aside class="xl:col-span-4 2xl:col-span-3 flex flex-col gap-space-lg bg-surface-container-low p-space-lg rounded-xl shadow-md">
+<!-- SECTION 1: Mesa Selection -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-headline-sm text-headline-sm uppercase tracking-wide text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+              1. SELECCIÓN DE MESAS
+            </span>
+<span class="font-data-mono-sm text-data-mono-sm text-primary font-semibold uppercase bg-primary-container/40 px-2 py-0.5 rounded-full">
+              4 ACTIVAS EN PLIEGO
+            </span>
+</div>
+<!-- Quick Selector Filters -->
+<div class="flex flex-wrap gap-1.5">
+<button class="px-3 py-1.5 rounded-md bg-surface-container-high text-on-surface font-label-md text-label-md uppercase hover:bg-surface-variant transition-colors" onclick="selectTableGroup('all')" type="button">
+              Todas (12)
+            </button>
+<button class="px-3 py-1.5 rounded-md bg-surface-container-highest text-secondary font-label-md text-label-md uppercase hover:bg-surface-variant transition-colors" onclick="selectTableGroup('pb')" type="button">
+              Planta Baja (1-8)
+            </button>
+<button class="px-3 py-1.5 rounded-md bg-surface-container-high text-on-surface font-label-md text-label-md uppercase hover:bg-surface-variant transition-colors" onclick="selectTableGroup('galeria')" type="button">
+              Galería (9-12)
+            </button>
+<button class="px-3 py-1.5 rounded-md bg-surface-container text-on-surface-variant font-label-md text-label-md uppercase hover:text-on-surface transition-colors" onclick="selectTableGroup('clear')" type="button">
+              Desmarcar
+            </button>
+</div>
+<!-- Visual Table Grid Checkboxes -->
+<div class="grid grid-cols-4 gap-2 pt-1" id="mesa-grid">
+<!-- Mesa 1 -->
+<button class="mesa-btn flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all" data-mesa="1" type="button">
+<span class="font-data-mono-sm text-data-mono-sm">MESA</span>
+<span class="font-headline-md text-headline-md leading-none mt-1">01</span>
+</button>
+<!-- Mesa 2 -->
+<button class="mesa-btn flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all" data-mesa="2" type="button">
+<span class="font-data-mono-sm text-data-mono-sm">MESA</span>
+<span class="font-headline-md text-headline-md leading-none mt-1">02</span>
+</button>
+<!-- Mesa 3 -->
+<button class="mesa-btn flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all" data-mesa="3" type="button">
+<span class="font-data-mono-sm text-data-mono-sm">MESA</span>
+<span class="font-headline-md text-headline-md leading-none mt-1">03</span>
+</button>
+<!-- Mesa 4 -->
+<button class="mesa-btn flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all" data-mesa="4" type="button">
+<span class="font-data-mono-sm text-data-mono-sm">MESA</span>
+<span class="font-headline-md text-headline-md leading-none mt-1">04</span>
+</button>
+<!-- Mesa 5 (Active in current sheet) -->
+<button class="mesa-btn flex flex-col items-center justify-center p-2 rounded-lg bg-primary-container text-on-primary-container shadow-[inset_0_0_0_1px_rgba(163,209,185,0.4)] transition-all font-semibold" data-mesa="5" type="button">
+<span class="font-data-mono-sm text-data-mono-sm text-on-primary-container">PLIEGO</span>
+<span class="font-headline-md text-headline-md leading-none mt-1 text-primary">05</span>
+</button>
+<!-- Mesa 6 (Active in current sheet) -->
+<button class="mesa-btn flex flex-col items-center justify-center p-2 rounded-lg bg-primary-container text-on-primary-container shadow-[inset_0_0_0_1px_rgba(163,209,185,0.4)] transition-all font-semibold" data-mesa="6" type="button">
+<span class="font-data-mono-sm text-data-mono-sm text-on-primary-container">PLIEGO</span>
+<span class="font-headline-md text-headline-md leading-none mt-1 text-primary">06</span>
+</button>
+<!-- Mesa 7 (Prominently Active in current sheet) -->
+<button class="mesa-btn flex flex-col items-center justify-center p-2 rounded-lg bg-secondary-container text-on-secondary-container shadow-[inset_0_0_0_2px_#ffb871] transition-all font-semibold scale-[1.03]" data-mesa="7" type="button">
+<span class="font-data-mono-sm text-data-mono-sm text-secondary-fixed">EN FOCO</span>
+<span class="font-headline-md text-headline-md leading-none mt-1 text-secondary">07</span>
+</button>
+<!-- Mesa 8 (Active in current sheet) -->
+<button class="mesa-btn flex flex-col items-center justify-center p-2 rounded-lg bg-primary-container text-on-primary-container shadow-[inset_0_0_0_1px_rgba(163,209,185,0.4)] transition-all font-semibold" data-mesa="8" type="button">
+<span class="font-data-mono-sm text-data-mono-sm text-on-primary-container">PLIEGO</span>
+<span class="font-headline-md text-headline-md leading-none mt-1 text-primary">08</span>
+</button>
+<!-- Mesa 9 -->
+<button class="mesa-btn flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all" data-mesa="9" type="button">
+<span class="font-data-mono-sm text-data-mono-sm">MESA</span>
+<span class="font-headline-md text-headline-md leading-none mt-1">09</span>
+</button>
+<!-- Mesa 10 -->
+<button class="mesa-btn flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all" data-mesa="10" type="button">
+<span class="font-data-mono-sm text-data-mono-sm">MESA</span>
+<span class="font-headline-md text-headline-md leading-none mt-1">10</span>
+</button>
+<!-- Mesa 11 -->
+<button class="mesa-btn flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all" data-mesa="11" type="button">
+<span class="font-data-mono-sm text-data-mono-sm">MESA</span>
+<span class="font-headline-md text-headline-md leading-none mt-1">11</span>
+</button>
+<!-- Mesa 12 -->
+<button class="mesa-btn flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all" data-mesa="12" type="button">
+<span class="font-data-mono-sm text-data-mono-sm">MESA</span>
+<span class="font-headline-md text-headline-md leading-none mt-1">12</span>
+</button>
+</div>
+<!-- Dorsal WiFi Checkbox Toggle -->
+<label class="flex items-center gap-space-sm bg-surface-container p-space-md rounded-lg cursor-pointer hover:bg-surface-container-high transition-colors mt-1">
+<input checked="" class="w-5 h-5 rounded accent-primary-container cursor-pointer" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Incluir WiFi de salón en el dorso</span>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">SSID: BurgerHouse_Clientes · Clave: smash2024</span>
+</div>
+</label>
+</div>
+<div class="h-px bg-surface-container-highest"></div>
+<!-- SECTION 2: Card Style & Imposition Specs -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<span class="font-headline-sm text-headline-sm uppercase tracking-wide text-on-surface flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+              2. ESTILO Y FORMATO
+            </span>
+</div>
+<!-- Color Mode Radio Stack -->
+<div class="grid grid-cols-1 gap-2">
+<!-- Claro Papel Crema (Selected) -->
+<label class="relative flex items-start gap-space-sm p-space-md rounded-xl bg-surface-container-high shadow-[0_2px_8px_rgba(0,0,0,0.3)] cursor-pointer">
+<input checked="" class="mt-1 accent-primary cursor-pointer" name="carpa_style" type="radio" value="papel"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Papel Crema Artesanal</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md uppercase">RECOMENDADO</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                  Fondo crema térmico (#FAF6EE), tipografía de carbonilla densa. Ahorro de tóner y legibilidad óptica en penumbra.
+                </p>
+</div>
+</label>
+<!-- Oscuro Plancha -->
+<label class="relative flex items-start gap-space-sm p-space-md rounded-xl bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer">
+<input class="mt-1 accent-primary cursor-pointer" name="carpa_style" type="radio" value="plancha"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Plancha / Carbón Nocturno</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-data-mono-sm text-data-mono-sm">CONTRASTE ALTO</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                  Fondo carbón (#1D1B19) con detalles en verde botella y QR invertido de alta reflexión.
+                </p>
+</div>
+</label>
+</div>
+<!-- Additional Checkbox Controls -->
+<div class="space-y-2 pt-1">
+<label class="flex items-center gap-space-sm p-2 rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<input checked="" class="w-4 h-4 rounded accent-primary cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Logotipo de Burger House en el núcleo del QR</span>
+</label>
+<label class="flex items-center gap-space-sm p-2 rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<input checked="" class="w-4 h-4 rounded accent-primary cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">URL corta de respaldo visible (con mesa directa)</span>
+</label>
+<label class="flex items-center gap-space-sm p-2 rounded-lg hover:bg-surface-container transition-colors cursor-pointer">
+<input checked="" class="w-4 h-4 rounded accent-primary cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Cruces de registro y guías de plegado central</span>
+</label>
+</div>
+<!-- Format indicator card -->
+<div class="bg-surface-container p-space-md rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">grid_view</span>
+<div>
+<div class="font-label-md text-label-md uppercase text-on-surface-variant">IMPOSICIÓN DE PLIEGO</div>
+<div class="font-data-mono-md text-data-mono-md text-on-surface font-semibold">4 por hoja (1/4 A4 · 105 × 148 mm)</div>
+</div>
+</div>
+<span class="font-data-mono-sm text-data-mono-sm text-secondary bg-secondary-container/40 px-2 py-1 rounded">2 Carpas × Hoja</span>
+</div>
+</div>
+<div class="h-px bg-surface-container-highest"></div>
+<!-- Print Actions CTA -->
+<div class="flex flex-col gap-space-sm">
+<button class="w-full min-h-[52px] bg-primary-container hover:bg-[#265c46] active:translate-y-0.5 text-on-primary-container px-space-lg py-3 rounded-xl font-label-lg text-label-lg uppercase tracking-wider flex items-center justify-center gap-space-sm transition-all shadow-[0_4px_16px_rgba(31,74,56,0.4)]" onclick="window.print()" type="button">
+<span class="material-symbols-outlined text-[22px]">print</span>
+<span>IMPRIMIR PLIEGO (Ctrl + P)</span>
+</button>
+<button class="w-full min-h-[46px] bg-surface-container-high hover:bg-surface-variant active:translate-y-0.5 text-on-surface px-space-md py-2.5 rounded-xl font-label-md text-label-md uppercase tracking-wider flex items-center justify-center gap-space-sm transition-all" type="button">
+<span class="material-symbols-outlined text-[20px] text-secondary">download</span>
+<span>Descargar PDF Imprenta (300 DPI)</span>
+</button>
+<div class="p-space-sm bg-surface-container rounded-lg text-center">
+<p class="font-data-mono-sm text-data-mono-sm text-on-surface-variant m-0">
+              Sugerencia de taller: papel opalina o chambril de 240g a 300g mate.
+            </p>
+</div>
+</div>
+</aside>
+<!-- RIGHT AREA: Large Realistic A4 Sheet Canvas Preview -->
+<section class="xl:col-span-8 2xl:col-span-9 flex flex-col items-center">
+<!-- Canvas Status & Navigation Overline -->
+<div class="w-full flex items-center justify-between pb-space-sm px-2">
+<div class="flex items-center gap-space-sm">
+<span class="font-data-mono-sm text-data-mono-sm text-primary uppercase font-semibold">VISTA PREVIA REAL</span>
+<span class="text-outline-variant">•</span>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">PLIEGO 1 DE 2 (MESAS 5, 6, 7 Y 8)</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface text-label-md font-label-md uppercase transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span> Anterior
+            </button>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface px-2">1 / 2</span>
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface text-label-md font-label-md uppercase transition-colors flex items-center gap-1" type="button">
+              Siguiente <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- A4 Mockup Desk Staging -->
+<div class="w-full flex justify-center items-center py-6 px-4 bg-surface-container-lowest/80 rounded-2xl shadow-inner overflow-x-auto transition-transform" id="canvas-container">
+<!-- Realistic A4 Paper (Standard 210mm x 297mm proportion ~ 1:1.414). Paper background: #FAF6EE, Carbon Ink: #241B14 -->
+<div class="relative w-full max-w-[820px] aspect-[1/1.414] bg-[#FAF6EE] text-[#241B14] shadow-[0_20px_50px_rgba(0,0,0,0.8),0_2px_4px_rgba(0,0,0,0.6)] rounded-sm p-8 flex flex-col justify-between selection:bg-[#ffb871]/30" id="a4-sheet">
+<!-- Registration Marks & Technical Printing Metadata in Bleed Area -->
+<!-- Top Crop & Register Marks -->
+<div class="absolute -top-3 left-8 text-[10px] font-data-mono-sm text-[#8C7E72] flex items-center gap-4">
+<span>+ CROP L</span>
+<span>BURGER HOUSE · CARPAS DE MESA A4 · TUCUMÁN SALÓN</span>
+</div>
+<div class="absolute -top-3 right-8 text-[10px] font-data-mono-sm text-[#8C7E72]">
+<span>PLIEGO #01 · 300 DPI CMYK +</span>
+</div>
+<!-- Precision Registration Crosshair Top Center -->
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none opacity-60">
+<div class="w-px h-3 bg-[#241B14]"></div>
+<div class="w-3 h-px bg-[#241B14] -mt-1.5"></div>
+</div>
+<!-- Precision Registration Crosshair Bottom Center -->
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none opacity-60">
+<div class="w-px h-3 bg-[#241B14]"></div>
+<div class="w-3 h-px bg-[#241B14] -mt-1.5"></div>
+</div>
+<!-- Precision Registration Crosshair Left Center -->
+<div class="absolute top-1/2 -left-4 -translate-y-1/2 flex items-center pointer-events-none opacity-60">
+<div class="w-3 h-px bg-[#241B14]"></div>
+<div class="w-px h-3 bg-[#241B14] -ml-1.5"></div>
+</div>
+<!-- Precision Registration Crosshair Right Center -->
+<div class="absolute top-1/2 -right-4 -translate-y-1/2 flex items-center pointer-events-none opacity-60">
+<div class="w-3 h-px bg-[#241B14]"></div>
+<div class="w-px h-3 bg-[#241B14] -ml-1.5"></div>
+</div>
+<!-- 2x2 Grid representing 4 Tent Cards (1/4 A4 each) -->
+<div class="w-full h-full grid grid-cols-2 grid-rows-2 relative">
+<!-- Dotted Central Cutting & Folding Overlay Lines -->
+<div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px border-t border-dashed border-[#B8AFA2] pointer-events-none flex items-center justify-between px-3">
+<span class="text-[9px] font-data-mono-sm uppercase text-[#8C7E72] bg-[#FAF6EE] px-1">LÍNEA DE CORTE HORIZONTAL</span>
+<span class="text-[9px] font-data-mono-sm uppercase text-[#8C7E72] bg-[#FAF6EE] px-1">CORTE GUÍAS</span>
+</div>
+<div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-px border-l border-dashed border-[#B8AFA2] pointer-events-none flex flex-col items-center justify-between py-3">
+<span class="text-[9px] font-data-mono-sm uppercase text-[#8C7E72] bg-[#FAF6EE] py-1 [writing-mode:vertical-rl]">CORTE VERTICAL</span>
+<span class="text-[9px] font-data-mono-sm uppercase text-[#8C7E72] bg-[#FAF6EE] py-1 [writing-mode:vertical-rl]">PLEGADO</span>
+</div>
+<!-- CARD 1 (Top Left): MESA 5 -->
+<div class="relative p-6 flex flex-col justify-between items-center text-center">
+<!-- Inner folding guide line -->
+<div class="w-full flex items-center justify-between pb-2 border-b border-[#E3DAC9]">
+<div class="flex items-center gap-1.5 text-left">
+<span class="material-symbols-outlined text-[16px] text-[#1F4A38]">local_fire_department</span>
+<span class="font-headline-sm text-[16px] uppercase tracking-wider text-[#241B14]">BURGER HOUSE</span>
+</div>
+<span class="font-data-mono-sm text-[10px] text-[#6B5D4F]">SALÓN PB</span>
+</div>
+<div class="my-auto py-2 flex flex-col items-center">
+<span class="font-headline-lg text-[32px] leading-none uppercase text-[#241B14] font-normal tracking-tight">MESA 05</span>
+<!-- Vector QR Code with center badge -->
+<div class="my-2 p-2 bg-white rounded-lg shadow-sm border border-[#E3DAC9]">
+<svg class="w-24 h-24 text-[#241B14]" fill="currentColor" viewbox="0 0 100 100">
+<!-- Standard QR pattern representation -->
+<rect fill="#241B14" height="25" rx="3" width="25" x="5" y="5"></rect>
+<rect fill="#FAF6EE" height="17" width="17" x="9" y="9"></rect>
+<rect fill="#241B14" height="9" width="9" x="13" y="13"></rect>
+<rect fill="#241B14" height="25" rx="3" width="25" x="70" y="5"></rect>
+<rect fill="#FAF6EE" height="17" width="17" x="74" y="9"></rect>
+<rect fill="#241B14" height="9" width="9" x="78" y="13"></rect>
+<rect fill="#241B14" height="25" rx="3" width="25" x="5" y="70"></rect>
+<rect fill="#FAF6EE" height="17" width="17" x="9" y="74"></rect>
+<rect fill="#241B14" height="9" width="9" x="13" y="78"></rect>
+<!-- QR Data Matrix Dots -->
+<rect fill="#241B14" height="6" width="6" x="36" y="8"></rect>
+<rect fill="#241B14" height="6" width="8" x="46" y="8"></rect>
+<rect fill="#241B14" height="8" width="6" x="58" y="18"></rect>
+<rect fill="#241B14" height="8" width="8" x="36" y="20"></rect>
+<rect fill="#241B14" height="8" width="6" x="8" y="36"></rect>
+<rect fill="#241B14" height="6" width="8" x="18" y="48"></rect>
+<rect fill="#1F4A38" height="32" rx="4" width="32" x="34" y="34"></rect>
+<circle cx="50" cy="50" fill="#FAF6EE" r="10"></circle>
+<path d="M46 53h8v-2h-8v2zm0-4h8v-2h-8v2zm0-4h8v-2h-8v2z" fill="#1F4A38"></path>
+<rect fill="#241B14" height="6" width="8" x="72" y="38"></rect>
+<rect fill="#241B14" height="8" width="8" x="84" y="48"></rect>
+<rect fill="#241B14" height="6" width="6" x="74" y="72"></rect>
+<rect fill="#241B14" height="8" width="8" x="84" y="78"></rect>
+<rect fill="#241B14" height="6" width="6" x="36" y="74"></rect>
+<rect fill="#241B14" height="8" width="8" x="46" y="84"></rect>
+</svg>
+</div>
+<p class="font-body-md text-[13px] font-semibold text-[#1F4A38] leading-tight m-0">
+                    Escaneá, pedí y pagá desde la mesa
+                  </p>
+<p class="font-body-sm text-[11px] text-[#6B5D4F] leading-tight mt-0.5">
+                    Sin esperar al mozo · Dividí la cuenta
+                  </p>
+</div>
+<div class="w-full pt-1.5 border-t border-dashed border-[#DED2BD] flex items-center justify-between">
+<span class="font-data-mono-sm text-[10px] text-[#8C7E72]">vivomenu.com.ar/bh/m5</span>
+<span class="font-data-mono-sm text-[9px] uppercase text-[#1F4A38] font-semibold">TICKET AUTO</span>
+</div>
+</div>
+<!-- CARD 2 (Top Right): MESA 6 -->
+<div class="relative p-6 flex flex-col justify-between items-center text-center">
+<div class="w-full flex items-center justify-between pb-2 border-b border-[#E3DAC9]">
+<div class="flex items-center gap-1.5 text-left">
+<span class="material-symbols-outlined text-[16px] text-[#1F4A38]">local_fire_department</span>
+<span class="font-headline-sm text-[16px] uppercase tracking-wider text-[#241B14]">BURGER HOUSE</span>
+</div>
+<span class="font-data-mono-sm text-[10px] text-[#6B5D4F]">SALÓN PB</span>
+</div>
+<div class="my-auto py-2 flex flex-col items-center">
+<span class="font-headline-lg text-[32px] leading-none uppercase text-[#241B14] font-normal tracking-tight">MESA 06</span>
+<div class="my-2 p-2 bg-white rounded-lg shadow-sm border border-[#E3DAC9]">
+<svg class="w-24 h-24 text-[#241B14]" fill="currentColor" viewbox="0 0 100 100">
+<rect fill="#241B14" height="25" rx="3" width="25" x="5" y="5"></rect>
+<rect fill="#FAF6EE" height="17" width="17" x="9" y="9"></rect>
+<rect fill="#241B14" height="9" width="9" x="13" y="13"></rect>
+<rect fill="#241B14" height="25" rx="3" width="25" x="70" y="5"></rect>
+<rect fill="#FAF6EE" height="17" width="17" x="74" y="9"></rect>
+<rect fill="#241B14" height="9" width="9" x="78" y="13"></rect>
+<rect fill="#241B14" height="25" rx="3" width="25" x="5" y="70"></rect>
+<rect fill="#FAF6EE" height="17" width="17" x="9" y="74"></rect>
+<rect fill="#241B14" height="9" width="9" x="13" y="78"></rect>
+<rect fill="#241B14" height="6" width="8" x="36" y="8"></rect>
+<rect fill="#241B14" height="8" width="6" x="54" y="12"></rect>
+<rect fill="#241B14" height="8" width="8" x="8" y="44"></rect>
+<rect fill="#1F4A38" height="32" rx="4" width="32" x="34" y="34"></rect>
+<circle cx="50" cy="50" fill="#FAF6EE" r="10"></circle>
+<path d="M46 53h8v-2h-8v2zm0-4h8v-2h-8v2zm0-4h8v-2h-8v2z" fill="#1F4A38"></path>
+<rect fill="#241B14" height="8" width="6" x="74" y="44"></rect>
+<rect fill="#241B14" height="6" width="8" x="42" y="74"></rect>
+<rect fill="#241B14" height="8" width="8" x="56" y="82"></rect>
+</svg>
+</div>
+<p class="font-body-md text-[13px] font-semibold text-[#1F4A38] leading-tight m-0">
+                    Escaneá, pedí y pagá desde la mesa
+                  </p>
+<p class="font-body-sm text-[11px] text-[#6B5D4F] leading-tight mt-0.5">
+                    Sin esperar al mozo · Dividí la cuenta
+                  </p>
+</div>
+<div class="w-full pt-1.5 border-t border-dashed border-[#DED2BD] flex items-center justify-between">
+<span class="font-data-mono-sm text-[10px] text-[#8C7E72]">vivomenu.com.ar/bh/m6</span>
+<span class="font-data-mono-sm text-[9px] uppercase text-[#1F4A38] font-semibold">TICKET AUTO</span>
+</div>
+</div>
+<!-- CARD 3 (Bottom Left): MESA 7 (HIGHLIGHTED / FOCUS CARD) -->
+<div class="relative p-6 flex flex-col justify-between items-center text-center bg-[#FAF4E6] rounded-lg shadow-[inset_0_0_0_1px_rgba(240,160,75,0.4)]">
+<!-- Active Sheet Tag Pill -->
+<div class="absolute -top-3 left-6 px-2 py-0.5 rounded-full bg-[#1F4A38] text-[#FAF6EE] text-[9px] font-data-mono-sm uppercase tracking-wider font-semibold">
+                  MESA SELECCIONADA EN PANEL
+                </div>
+<div class="w-full flex items-center justify-between pb-2 border-b border-[#E3DAC9]">
+<div class="flex items-center gap-1.5 text-left">
+<span class="material-symbols-outlined text-[18px] text-[#B33607]">local_fire_department</span>
+<span class="font-headline-sm text-[17px] uppercase tracking-wider text-[#241B14] font-bold">BURGER HOUSE</span>
+</div>
+<span class="font-data-mono-sm text-[10px] text-[#1F4A38] font-semibold bg-[#E8F3ED] px-1.5 py-0.5 rounded">SALÓN CENTRAL</span>
+</div>
+<div class="my-auto py-2 flex flex-col items-center">
+<!-- Big Display Mesa Headline -->
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-[44px] leading-none uppercase text-[#241B14] font-normal tracking-tight">MESA 7</span>
+</div>
+<!-- Ultra Crisp Vector SVG QR Code with Custom Grill Stamp Core -->
+<div class="my-2.5 p-2.5 bg-white rounded-xl shadow-md border border-[#E3DAC9] relative group">
+<svg class="w-28 h-28 text-[#241B14]" fill="currentColor" viewbox="0 0 100 100">
+<!-- Corner Target 1 -->
+<rect fill="#241B14" height="28" rx="4" width="28" x="4" y="4"></rect>
+<rect fill="#FFFFFF" height="20" width="20" x="8" y="8"></rect>
+<rect fill="#1F4A38" height="12" rx="2" width="12" x="12" y="12"></rect>
+<!-- Corner Target 2 -->
+<rect fill="#241B14" height="28" rx="4" width="28" x="68" y="4"></rect>
+<rect fill="#FFFFFF" height="20" width="20" x="72" y="8"></rect>
+<rect fill="#1F4A38" height="12" rx="2" width="12" x="76" y="12"></rect>
+<!-- Corner Target 3 -->
+<rect fill="#241B14" height="28" rx="4" width="28" x="4" y="68"></rect>
+<rect fill="#FFFFFF" height="20" width="20" x="8" y="72"></rect>
+<rect fill="#1F4A38" height="12" rx="2" width="12" x="12" y="76"></rect>
+<!-- Matrix Blocks -->
+<rect fill="#241B14" height="6" width="6" x="36" y="8"></rect>
+<rect fill="#241B14" height="6" width="8" x="46" y="4"></rect>
+<rect fill="#241B14" height="8" width="6" x="58" y="12"></rect>
+<rect fill="#241B14" height="6" width="8" x="36" y="18"></rect>
+<rect fill="#241B14" height="8" width="8" x="8" y="36"></rect>
+<rect fill="#241B14" height="6" width="8" x="20" y="40"></rect>
+<rect fill="#241B14" height="8" width="6" x="8" y="52"></rect>
+<!-- Center Brand Badge Shield -->
+<rect fill="#1F4A38" height="36" rx="6" width="36" x="32" y="32"></rect>
+<rect fill="#FAF6EE" height="32" rx="4" width="32" x="34" y="34"></rect>
+<!-- Burger Icon Stamp in QR center -->
+<path d="M42 45c0-4.4 3.6-8 8-8s8 3.6 8 8v1h-16v-1zm0 4h16v2H42v-2zm0 5h16c0 3.3-2.7 6-6 6h-4c-3.3 0-6-2.7-6-6v0z" fill="#B33607"></path>
+<path d="M44 49h12v1H44v-1z" fill="#F0A04B"></path>
+<!-- Matrix Blocks Bottom-Right -->
+<rect fill="#241B14" height="6" width="8" x="72" y="36"></rect>
+<rect fill="#241B14" height="8" width="6" x="84" y="44"></rect>
+<rect fill="#241B14" height="6" width="8" x="74" y="56"></rect>
+<rect fill="#241B14" height="6" width="8" x="36" y="72"></rect>
+<rect fill="#241B14" height="8" width="8" x="48" y="80"></rect>
+<rect fill="#241B14" height="8" width="6" x="60" y="70"></rect>
+<rect fill="#241B14" height="6" width="6" x="36" y="86"></rect>
+<rect fill="#241B14" height="6" width="6" x="72" y="72"></rect>
+<rect fill="#241B14" height="8" width="8" x="82" y="74"></rect>
+<rect fill="#241B14" height="6" width="8" x="74" y="86"></rect>
+</svg>
+</div>
+<!-- Explicit Argentine Kitchen Copy Mandate -->
+<p class="font-body-md text-[14px] font-bold text-[#1F4A38] leading-tight m-0 tracking-tight">
+                    Escaneá, pedí y pagá desde la mesa
+                  </p>
+<p class="font-body-sm text-[11px] text-[#55473A] leading-tight mt-1 max-w-[210px]">
+                    Sin esperar al mozo · Mirá las fotos de la carta y dividí la cuenta
+                  </p>
+</div>
+<!-- Foot URL & Cut/Fold Indicator -->
+<div class="w-full pt-2 border-t border-dashed border-[#DED2BD] flex items-center justify-between">
+<span class="font-data-mono-sm text-[11px] text-[#241B14] font-semibold">vivomenu.com.ar/bh/m7</span>
+<div class="flex items-center gap-1 text-[#1F4A38]">
+<span class="material-symbols-outlined text-[13px]">wifi</span>
+<span class="font-data-mono-sm text-[9px] uppercase font-bold tracking-tight">WIFI DORSO</span>
+</div>
+</div>
+</div>
+<!-- CARD 4 (Bottom Right): MESA 8 -->
+<div class="relative p-6 flex flex-col justify-between items-center text-center">
+<div class="w-full flex items-center justify-between pb-2 border-b border-[#E3DAC9]">
+<div class="flex items-center gap-1.5 text-left">
+<span class="material-symbols-outlined text-[16px] text-[#1F4A38]">local_fire_department</span>
+<span class="font-headline-sm text-[16px] uppercase tracking-wider text-[#241B14]">BURGER HOUSE</span>
+</div>
+<span class="font-data-mono-sm text-[10px] text-[#6B5D4F]">SALÓN PB</span>
+</div>
+<div class="my-auto py-2 flex flex-col items-center">
+<span class="font-headline-lg text-[32px] leading-none uppercase text-[#241B14] font-normal tracking-tight">MESA 08</span>
+<div class="my-2 p-2 bg-white rounded-lg shadow-sm border border-[#E3DAC9]">
+<svg class="w-24 h-24 text-[#241B14]" fill="currentColor" viewbox="0 0 100 100">
+<rect fill="#241B14" height="25" rx="3" width="25" x="5" y="5"></rect>
+<rect fill="#FAF6EE" height="17" width="17" x="9" y="9"></rect>
+<rect fill="#241B14" height="9" width="9" x="13" y="13"></rect>
+<rect fill="#241B14" height="25" rx="3" width="25" x="70" y="5"></rect>
+<rect fill="#FAF6EE" height="17" width="17" x="74" y="9"></rect>
+<rect fill="#241B14" height="9" width="9" x="78" y="13"></rect>
+<rect fill="#241B14" height="25" rx="3" width="25" x="5" y="70"></rect>
+<rect fill="#FAF6EE" height="17" width="17" x="9" y="74"></rect>
+<rect fill="#241B14" height="9" width="9" x="13" y="78"></rect>
+<rect fill="#241B14" height="8" width="6" x="38" y="10"></rect>
+<rect fill="#241B14" height="6" width="8" x="50" y="14"></rect>
+<rect fill="#241B14" height="8" width="6" x="12" y="42"></rect>
+<rect fill="#1F4A38" height="32" rx="4" width="32" x="34" y="34"></rect>
+<circle cx="50" cy="50" fill="#FAF6EE" r="10"></circle>
+<path d="M46 53h8v-2h-8v2zm0-4h8v-2h-8v2zm0-4h8v-2h-8v2z" fill="#1F4A38"></path>
+<rect fill="#241B14" height="8" width="8" x="74" y="40"></rect>
+<rect fill="#241B14" height="8" width="6" x="40" y="80"></rect>
+<rect fill="#241B14" height="6" width="8" x="54" y="74"></rect>
+</svg>
+</div>
+<p class="font-body-md text-[13px] font-semibold text-[#1F4A38] leading-tight m-0">
+                    Escaneá, pedí y pagá desde la mesa
+                  </p>
+<p class="font-body-sm text-[11px] text-[#6B5D4F] leading-tight mt-0.5">
+                    Sin esperar al mozo · Dividí la cuenta
+                  </p>
+</div>
+<div class="w-full pt-1.5 border-t border-dashed border-[#DED2BD] flex items-center justify-between">
+<span class="font-data-mono-sm text-[10px] text-[#8C7E72]">vivomenu.com.ar/bh/m8</span>
+<span class="font-data-mono-sm text-[9px] uppercase text-[#1F4A38] font-semibold">TICKET AUTO</span>
+</div>
+</div>
+</div>
+<!-- Bottom Registration & Color Calibration Strips for Print Readiness -->
+<div class="pt-4 border-t border-[#DED2BD] flex items-center justify-between text-[10px] font-data-mono-sm text-[#8C7E72]">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 bg-[#000000] rounded-sm"></span>
+<span class="w-2.5 h-2.5 bg-[#1F4A38] rounded-sm"></span>
+<span class="w-2.5 h-2.5 bg-[#B33607] rounded-sm"></span>
+<span class="w-2.5 h-2.5 bg-[#F0A04B] rounded-sm"></span>
+<span class="w-2.5 h-2.5 bg-[#DED2BD] rounded-sm"></span>
+<span class="ml-2">TIRA DE CALIBRACIÓN CMYK 100%</span>
+</div>
+<div class="flex items-center gap-2">
+<span>GUÍAS DE DOBLADO 45mm · SANGRÍA 3mm</span>
+<span>•</span>
+<span>BURGER HOUSE POS TUC</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sheet Dimensions Floating Badge Footer -->
+<div class="mt-4 flex flex-wrap items-center justify-center gap-6 text-on-surface-variant font-data-mono-sm text-data-mono-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Área de impresión: 200 × 287 mm</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Espacio por carpa plegada: 105 × 148 mm</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">content_cut</span>
+<span>Líneas de corte con sangría de 3mm incluidas</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Interactive JavaScript for Zoom & Table Grid selection -->
+<script>
+    let currentZoom = 100;
+    function adjustZoom(delta) {
+      currentZoom = Math.min(Math.max(currentZoom + delta, 60), 140);
+      const indicator = document.getElementById('zoom-indicator');
+      const sheet = document.getElementById('a4-sheet');
+      if (indicator) indicator.textContent = currentZoom + '%';
+      if (sheet) {
+        sheet.style.transform = `scale(${currentZoom / 100})`;
+        sheet.style.transformOrigin = 'center top';
+      }
+    }
+
+    function selectTableGroup(group) {
+      const buttons = document.querySelectorAll('.mesa-btn');
+      buttons.forEach(btn => {
+        const mesaNum = parseInt(btn.getAttribute('data-mesa'), 10);
+        let shouldSelect = false;
+
+        if (group === 'all') {
+          shouldSelect = true;
+        } else if (group === 'pb') {
+          shouldSelect = (mesaNum >= 1 && mesaNum <= 8);
+        } else if (group === 'galeria') {
+          shouldSelect = (mesaNum >= 9 && mesaNum <= 12);
+        } else if (group === 'clear') {
+          shouldSelect = false;
+        }
+
+        if (mesaNum === 7) {
+          // Keep Mesa 7 prominently featured
+          return;
+        }
+
+        if (shouldSelect) {
+          btn.className = 'mesa-btn flex flex-col items-center justify-center p-2 rounded-lg bg-primary-container text-on-primary-container shadow-[inset_0_0_0_1px_rgba(163,209,185,0.4)] transition-all font-semibold';
+          btn.querySelector('.font-data-mono-sm').textContent = 'PLIEGO';
+          btn.querySelector('.font-headline-md').className = 'font-headline-md text-headline-md leading-none mt-1 text-primary';
+        } else {
+          btn.className = 'mesa-btn flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-all';
+          btn.querySelector('.font-data-mono-sm').textContent = 'MESA';
+          btn.querySelector('.font-headline-md').className = 'font-headline-md text-headline-md leading-none mt-1';
+        }
+      });
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest py-space-md"><div class="w-full px-gutter-kds flex flex-col sm:flex-row items-center justify-between gap-space-sm text-on-surface-variant font-data-mono-sm text-data-mono-sm"><div class="flex items-center gap-space-sm"><span>VIVOMENU POS v2.6.4</span><span>•</span><span class="text-primary">SISTEMA EN LÍNEA</span><span>•</span><span>SUCURSAL CENTRO</span></div><div class="flex items-center gap-space-md"><span>PUNTO DE VENTA CAJA 01</span><span>TERMINAL FISCAL ACTIVA</span></div></div></footer></body></html>

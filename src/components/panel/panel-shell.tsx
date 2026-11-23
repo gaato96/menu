@@ -19,6 +19,7 @@ import {
   Users,
   UserRound,
   UtensilsCrossed,
+  Search,
   Wallet,
   X,
   Home,
@@ -27,6 +28,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState, useTransition } from "react";
 
+import { CommandPalette } from "@/components/panel/command-palette";
 import { Switch } from "@/components/ui/switch";
 import { type BusinessHourRow, isBusinessOpenNow, shiftInfoNow } from "@/lib/business/hours";
 import { MODE_COOKIE, type ModePref, isServiceRoute, resolveTheme } from "@/lib/panel/mode";
@@ -124,7 +126,7 @@ export function PanelShell({
   banners,
   children,
 }: {
-  business: { name: string; slug: string; logoUrl: string | null; timezone: string; isOpenManual: boolean };
+  business: { id: string; name: string; slug: string; logoUrl: string | null; timezone: string; isOpenManual: boolean };
   staffName: string;
   roleLabel: string;
   role: StaffRole;
@@ -143,6 +145,19 @@ export function PanelShell({
   const moduleSet = new Set(modules);
   const open = useIsOpen(business.timezone, hours, business.isOpenManual, initialOpen);
   const [pref, setPref] = useState<ModePref>(initialPref);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  // Ctrl+K / ⌘K opens the palette from anywhere in the panel.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((o) => !o);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   // The phone drawer remembers the path it was opened on, so navigating
   // anywhere closes it without an effect.
   const [moreOpenAt, setMoreOpenAt] = useState<string | null>(null);
@@ -235,7 +250,17 @@ export function PanelShell({
             </div>
           </div>
 
-          <nav className="mt-4 flex-1 overflow-y-auto px-3 pb-4" aria-label="Panel">
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            className="mx-4 mt-3 flex min-h-10 items-center gap-2 rounded-lg border border-ink-200 bg-surface px-3 text-sm text-ink-500 hover:text-ink-900"
+          >
+            <Search className="size-4" aria-hidden />
+            <span className="flex-1 text-left">Buscar</span>
+            <kbd className="num rounded border border-ink-200 px-1.5 text-[10px]">Ctrl K</kbd>
+          </button>
+
+          <nav className="mt-2 flex-1 overflow-y-auto px-3 pb-4" aria-label="Panel">
             <NavGroup title="Servicio" items={service_} pathname={pathname} />
             {business_.length > 0 && (
               <NavGroup title="Negocio" items={business_} pathname={pathname} tour="tab-mas" />
@@ -281,7 +306,9 @@ export function PanelShell({
             {logo}
             <div className="min-w-0 sm:mr-2">
               <p className="display truncate text-lg leading-none text-ink-900">{business.name}</p>
-              <p className="num mt-0.5 hidden truncate text-[11px] text-ink-500 sm:block">{shiftLine}</p>
+              <p className="mt-0.5 truncate text-[11px] text-ink-500">
+                {roleLabel} <span className="num">· {shiftLine}</span>
+              </p>
             </div>
             <span
               className={cn(
@@ -319,6 +346,14 @@ export function PanelShell({
             )}
 
             <div className="ml-auto flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setPaletteOpen(true)}
+                aria-label="Buscar (Ctrl K)"
+                className="flex size-touch items-center justify-center rounded-lg text-ink-500 hover:bg-ink-100"
+              >
+                <Search className="size-[18px]" aria-hidden />
+              </button>
               {service && <ModeSwitch pref={pref} onChange={choosePref} open={open} />}
               {service && <Clock timezone={business.timezone} />}
               {service && (role === "owner" || role === "manager") && (
@@ -339,7 +374,7 @@ export function PanelShell({
               >
                 <ExternalLink className="size-[18px]" aria-hidden />
               </Link>
-              <form action={signOut} className="hidden sm:block">
+              <form action={signOut}>
                 <button
                   type="submit"
                   aria-label="Cerrar sesión"
@@ -404,6 +439,25 @@ export function PanelShell({
             Más
           </button>
         </nav>
+
+        <CommandPalette
+          open={paletteOpen}
+          onOpenChange={setPaletteOpen}
+          businessId={business.id}
+          canEditMenu={role === "owner" || role === "manager"}
+          links={[
+            ...service_.map((i) => ({ href: i.href, label: i.label, group: "Servicio" })),
+            ...business_.map((i) => ({ href: i.href, label: i.label, group: "Negocio" })),
+            ...settings_.map((i) => ({ href: i.href, label: i.label, group: "Ajustes" })),
+            ...(role === "owner" || role === "manager"
+              ? [
+                  { href: "/panel/menu/importar", label: "Importar la carta", group: "Menú" },
+                  { href: "/panel?agotar=1", label: "Agotar un producto", group: "Servicio" },
+                  { href: "/panel/caja/reportes", label: "Turnos y arqueos", group: "Caja" },
+                ]
+              : []),
+          ]}
+        />
 
         <Dialog.Root open={moreOpen} onOpenChange={setMoreOpen}>
           <Dialog.Portal>

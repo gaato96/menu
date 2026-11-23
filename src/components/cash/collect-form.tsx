@@ -19,8 +19,8 @@ export function quickBills(totalCents: number): number[] {
   const steps = [100_000, 500_000, 1_000_000, 2_000_000];
   const out = new Set<number>();
   for (const step of steps) {
-    const up = Math.ceil(totalCents / step) * step;
-    if (up > totalCents) out.add(up);
+    // The next bill boundary strictly above the total ("justo" covers equal).
+    out.add((Math.floor(totalCents / step) + 1) * step);
     if (out.size >= 3) break;
   }
   return [...out].sort((a, b) => a - b).slice(0, 3);
