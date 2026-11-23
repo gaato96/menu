@@ -33,7 +33,7 @@ Galu CRM, sistema **VivoMenu**.
 
 **Lo que tiene que estar antes del primer mensaje:**
 1. El logo del local de demostración cambiado (hoy es el de Galu): es lo primero que ven.
-2. El §8 del plan confirmado (precio, fundadores, IVA, cobro), para la visita.
+2. ✅ El §8 del plan está confirmado (2026-11-23): $24.900 con IVA, fundadores a $19.900, cobro por transferencia o efectivo.
 
 ---
 

@@ -38,10 +38,11 @@ describe("calendario de contenido", () => {
     expect(dia("2026-11-26").produce?.id).toBe("V03");
   });
 
-  it("keeps the founders sequence on hold until §8 is confirmed", () => {
-    const lunes = dia("2026-11-23").historias.find((h) => h.clase === "fundadores");
-    expect(lunes?.detalle).toContain("§8");
-    expect(dia("2026-11-25").historias.some((h) => h.clase === "estado")).toBe(false);
+  it("rotates the founders sequences A, B, C on Mondays from 30/11, with the WhatsApp statuses", () => {
+    expect(dia("2026-11-30").historias.find((h) => h.clase === "fundadores")?.detalle).toContain("Secuencia A");
+    expect(dia("2026-12-07").historias.find((h) => h.clase === "fundadores")?.detalle).toContain("Secuencia B");
+    expect(dia("2026-12-14").historias.find((h) => h.clase === "fundadores")?.detalle).toContain("Secuencia C");
+    expect(dia("2026-11-25").historias.some((h) => h.clase === "estado")).toBe(true);
   });
 
   it("revives an old reel only on days without a new one, never a placeholder", () => {

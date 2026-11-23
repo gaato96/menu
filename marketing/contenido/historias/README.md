@@ -9,9 +9,9 @@ oferta). El método es el de @galu.web (`../../Contenido/web-galu/contenido/hist
 que se corrigió ahí: **foto realista a sangre con el texto encima**, nunca un fondo plano con una
 foto chica adentro.
 
-> **Lo que todavía no se publica:** las secuencias de fundadores dicen "30 días de prueba" y "precio
-> de fundador congelado por un año", que son la propuesta de `01-plan.md` §3. **Hasta que Gastón
-> confirme el §8 de ese plan, no salen.** El molde de los reels sí se puede usar desde el primer reel.
+> **Las secuencias de fundadores ya se pueden publicar:** Gastón confirmó el §8 del plan el
+> 2026-11-23 (30 días de prueba, $19.900 congelado 12 meses para los primeros 5, hasta el 31/1).
+> Arrancan el lunes 30/11 con la A (la de hoy, 23/11, se puede subir si hay tiempo).
 
 ---
 

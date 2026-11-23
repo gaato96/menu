@@ -64,7 +64,7 @@ se corre de su rutina; Claude no lo decide por él.** La alternativa más barata
 
 | Día | Reel (16:00) | Historias (12 a 13) | Estado de WhatsApp de Gastón |
 |---|---|---|---|
-| **Lunes** | El de alcance (A) | La secuencia de fundadores, **cuando esté confirmado el §8 del plan** | E1 (también desde el §8) |
+| **Lunes** | El de alcance (A) | La secuencia de fundadores (A → B → C, desde el 30/11) | E1 |
 | **Martes** | — | La secuencia del reel del lunes | — |
 | **Miércoles** | El que rota (C o B) | — | E2 |
 | **Jueves** | — | La secuencia del reel del miércoles | — |
@@ -190,5 +190,4 @@ compensa.
 - **Publicar después de las 23** o producir a la noche. Si no entra, se baja un reel.
 - **Subir un reel como reel de prueba antes de pasarlo al perfil** (`04-contenido.md` §7).
 - **Recuperar lo atrasado:** si un reel no salió, se sigue con el del día siguiente.
-- **Publicar las secuencias de fundadores** antes de que Gastón confirme el §8 del plan.
 - **Mostrar Mercado Pago o la impresión** antes de probarlos en real.

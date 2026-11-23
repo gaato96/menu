@@ -134,8 +134,8 @@ export const extras: Record<string, string[]> = {
   "2027-01-02": ["Claude arma el calendario de enero con la lectura"],
 };
 
-/** La secuencia de fundadores de los lunes: espera la confirmación del §8 del plan. */
-export const FUNDADORES_CONFIRMADO = false;
+/** La secuencia de fundadores de los lunes: el §8 del plan se confirmó el 2026-11-23. */
+export const FUNDADORES_CONFIRMADO = true;
 
 export const DESDE = "2026-11-16";
 export const HASTA = "2027-01-10";
@@ -210,7 +210,7 @@ export function diasCalendario(desde = DESDE, hasta = HASTA): Dia[] {
         clase: "fundadores",
         titulo: "Secuencia de fundadores",
         detalle: FUNDADORES_CONFIRMADO
-          ? "La que toca esta semana (A → B → C), en contenido/historias/README.md §5 a §7."
+          ? (iso >= "2026-11-30" ? `Secuencia ${["A", "B", "C"][Math.round((aFecha(iso).getTime() - aFecha("2026-11-30").getTime()) / 604_800_000) % 3]} (historias README §5 a §7). De 12 a 13.` : "La A, si hay tiempo (arrancan formalmente el 30/11). Historias README §5.")
           : "Todavía no: espera que confirmes el §8 del plan (precio, fundadores, IVA y cobro).",
       });
     }

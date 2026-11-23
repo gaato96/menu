@@ -1,6 +1,6 @@
 # 01 · Plan — a quién, qué y a qué precio
 
-**Versión:** v1 · **Escrito:** 2026-11-19 (fase 3) · **Estado:** borrador para que Gastón lo apruebe.
+**Versión:** v2 · **Escrito:** 2026-11-19 (fase 3) · **Estado:** aprobado. El §8 lo confirmó Gastón el 2026-11-23.
 **Manda sobre todo lo demás** en a quién se le vende, qué se ofrece y a qué precio. Si otra nota o
 copy dice otra cosa, vale esta. Lo que reemplaza está en `10-archivo.md`.
 
@@ -98,7 +98,7 @@ Todo esto existe hoy (`.agents/product-marketing.md` §2):
 - **No se baja más:** a $9.900 se compite con Comandar por precio, que es la pelea que nunca se
   gana. La diferencia de $15.000 se defiende con la instalación gratis hecha por una persona y con
   tener todo en un sistema.
-- **Precios con IVA incluido:** a confirmar con Gastón según su condición frente al IVA.
+- **Los precios incluyen IVA** (confirmado el 2026-11-23): $24.900 es lo que paga el local, sin nada encima.
 
 ### Ajuste por inflación
 
@@ -133,7 +133,7 @@ sábado. **Publicidad: $0.** Todo lo que se pueda automatizar lo hace Claude.
 | **Activación** | Instalación de Gastón (carta con IA en 10 minutos). Recorrido guiado y guía. Primer pedido el mismo día | Días hasta el primer pedido real; lista de puesta en marcha completa | Primer pedido en menos de 48 h |
 | **Retención** | Seguimiento desde el superadmin: aviso si nadie entra en 3 días y al terminar la prueba. Llamado al día 7 y al día 14 | Último uso, pedidos por semana | 2 de cada 3 pruebas pasan a pagar |
 | **Recomendación** | Pedirle a cada fundador que lo recomiende a otro dueño. El caso real en un reel | Recomendaciones que se transforman en charla | 1 local que llega por recomendación |
-| **Ingresos** | Cobro mensual a mano (transferencia o Mercado Pago) | Ingreso recurrente en `/admin` | 3 locales pagando |
+| **Ingresos** | Cobro mensual a mano, por **transferencia o en efectivo** | Ingreso recurrente en `/admin` | 3 locales pagando |
 
 **En qué orden:**
 1. **Semana 1 (23-29/11):** cerrar este plan, primeras 20 demos armadas con la carta real de cada
@@ -186,10 +186,12 @@ Van en `contenido/recursos/` (se escriben en la fase 5, uno por reel):
 | "Los 4 datos que tiene que tener cada pedido de delivery" | Pedidos mal armados | Imagen |
 | La demo con su carta | Todos (el paso final) | Link a su carta en VivoMenu |
 
-## 8. Lo que Gastón tiene que confirmar
+## 8. Lo que confirmó Gastón (2026-11-23)
 
-1. **$24.900** para el Base y los adicionales (**$9.900**, **$7.900**, **$4.900**, **$19.900** los
-   tres).
-2. **Fundadores:** 5, $19.900 congelado 12 meses, 30 días de prueba, cierre el 31/1.
-3. **IVA:** ¿los precios lo incluyen?
-4. **Cobro:** transferencia, Mercado Pago o las dos.
+1. **Precios:** Base **$24.900 por mes**. Adicionales: Salón **$9.900**, Stock **$7.900**, Mercado
+   Pago **$4.900**, o los tres juntos por **$19.900**.
+2. **Fundadores:** los primeros **5 locales**, **$19.900 por mes congelado 12 meses**, **30 días de
+   prueba** en vez de 15, y el cupo cierra el **31/1/2027** o cuando se llenen los 5.
+3. **IVA:** los precios **lo incluyen**.
+4. **Cobro:** a mano, por **transferencia o en efectivo**. (Mercado Pago es un adicional para que los
+   clientes del local paguen sus pedidos; no es cómo le cobra VivoMenu al local.)

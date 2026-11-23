@@ -12,14 +12,14 @@ El `CLAUDE.md` de la raíz del repo es del código y no se mezcla con este.
 | Cómo habla el cliente | `investigacion/voz-del-cliente.md` | ✅ fase 0 (se completa en la 1) |
 | Competencia y cuentas del nicho | `investigacion/competencia-2026-11.md` | ✅ fase 1 (falta grupo C) |
 | Qué contenido rinde | `investigacion/matriz-2026-11.md` | ✅ fase 2 |
-| A quién, qué y a qué precio | `notas/01-plan.md` | ✅ fase 3 (faltan las confirmaciones de §8) |
+| A quién, qué y a qué precio | `notas/01-plan.md` | ✅ fase 3 (§8 confirmado el 2026-11-23) |
 | Estado y fechas (cada viernes) | `notas/02-panorama.md` | ✅ se actualiza cada viernes |
 | Cómo se consiguen los clientes | `notas/02b-adquisicion.md` + `ventas/mensajes.md` y `ventas/respuestas.md` (y el Galu CRM, sistema VivoMenu) | 📝 fase 10, borrador |
 | Día por día (seis semanas) | `notas/03-dia-por-dia.md` (y el calendario en `/interno-64a0f7d0/calendario`) | ✅ fase 9 |
 | Medición y reglas de cambio | `notas/05-medicion.md` | ✅ fase 9 |
 | Contenido 90 días | `notas/04-contenido.md` | ✅ fase 4 (reemplazó a `plan-contenido.md`) |
 | Ideas de reels | `contenido/reels/backlog.md` | ✅ fase 5 (30 ideas, 12 con fecha) |
-| Historias y estados | `contenido/historias/README.md` | ✅ fase 6 (las de fundadores esperan el §8 del plan) |
+| Historias y estados | `contenido/historias/README.md` | ✅ fase 6 |
 | Cómo se arma cada reel | `../.claude/skills/paquete-reel-vivomenu/` (skill) y `../.claude/skills/radar-contenido/` (radar mensual) | ✅ fase 7 |
 | Cómo se produce cada video | `contenido/reels/PRODUCCION.md` (con las reglas de edición de Gastón) y los moldes de `contenido/reels/moldes/` | ✅ fase 8 |
 | Recursos que se mandan por DM | `contenido/recursos/` | fase 3 y 5 |
@@ -68,6 +68,6 @@ semana**. Publicidad: $0. Comparte la semana con Galu (ver `../../Contenido/web-
 - Sitio: `vivomenu.com.ar` · demo `vivomenu.com.ar/m/burger-house-tuc` · WhatsApp `wa.me/543815976357`
 - Instagram `@vivomenu.app` al 2026-11-18: 23 seguidores (21 en la captura de ese día), 154 seguidos, 7 publicaciones: 6 carruseles y 1 reel ("Por cada venta de $10.000, −$2.500 se los lleva la app"). Bio: "Menú QR en vivo para mesas y delivery · Menos caos en WhatsApp, más ventas · Tucumán · Probá el demo", link al demo
 - Zona de arranque: San Miguel de Tucumán, **delivery y mostrador primero** (allá predominan los delivery sin local al público)
-- Modelo (2026-11-18): **instalación gratis hecha por Gastón** (carga la carta con IA), 15 días de prueba, cobro a mano. Base propuesto **$24.900/mes** con todo; adicionales Stock, Mercado Pago y Salón (precios a definir en la fase 3)
+- Modelo (confirmado el 2026-11-23): **instalación gratis hecha por Gastón** (carga la carta con IA), 15 días de prueba, Base **$24.900/mes con IVA** con todo; adicionales Salón $9.900, Stock $7.900, Mercado Pago $4.900 (los tres, $19.900). **Fundadores:** 5, $19.900 congelado 12 meses, 30 días de prueba, hasta el 31/1. Cobro a mano por **transferencia o efectivo**
 - Cuentas para la matriz: **las elige Gastón** (la búsqueda de la fase 1 le pareció insuficiente)
 - **Apify: nunca pasar el plan gratis** (USD 5/mes). Estimar, topar y, si no entra, partir en tandas

@@ -5,6 +5,12 @@ acá con fecha. Lo más nuevo, arriba.
 
 ---
 
+## 2026-11-23 — El §8 del plan, confirmado
+
+| Lo que se creía | Lo que quedó |
+|---|---|
+| Base $24.900 y fundadores a $19.900, **propuestos**; IVA y cobro sin definir | **Confirmados** por Gastón: los precios incluyen IVA y se cobra por transferencia o en efectivo (no por Mercado Pago) |
+
 ## 2026-11-20 — Lo de julio y agosto, al archivo
 
 A pedido de Gastón, el panel interno muestra solo lo vigente. `plan-marketing.md`, `prospeccion.md`,
