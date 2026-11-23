@@ -42,9 +42,18 @@ export function CategoryNav({
     return () => observer.disconnect();
   }, [categories]);
 
+  // Center the active tab by scrolling the bar ITSELF, never with
+  // scrollIntoView: on a sticky element that also scrolls the page towards the
+  // bar's original spot, which yanked a fast-scrolling customer back to the
+  // first category.
   useEffect(() => {
-    const button = navRef.current?.querySelector<HTMLElement>(`[data-id="${activeId}"]`);
-    button?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    const nav = navRef.current;
+    const button = nav?.querySelector<HTMLElement>(`[data-id="${activeId}"]`);
+    if (!nav || !button) return;
+    nav.scrollTo({
+      left: button.offsetLeft - (nav.clientWidth - button.offsetWidth) / 2,
+      behavior: "smooth",
+    });
   }, [activeId]);
 
   if (categories.length <= 1) return null;

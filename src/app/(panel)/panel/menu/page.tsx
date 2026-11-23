@@ -141,7 +141,7 @@ export default async function MenuPage() {
 
                 <form
                   action={updateCategoryName.bind(null, category.id)}
-                  className="flex min-w-0 flex-1 items-center gap-2"
+                  className="flex min-w-0 flex-1 basis-[15rem] items-center gap-2"
                 >
                   <input
                     name="name"
@@ -185,7 +185,7 @@ export default async function MenuPage() {
                     product.stock_quantity !== null &&
                     product.stock_quantity <= product.low_stock_threshold;
                   return (
-                    <li key={product.id} className="flex items-center gap-3 py-3">
+                    <li key={product.id} className="flex items-center gap-2 py-3 sm:gap-3">
                       <div className="flex shrink-0 flex-col">
                         <form action={moveProduct.bind(null, product.id, category.id, "up")}>
                           <button
@@ -211,9 +211,9 @@ export default async function MenuPage() {
 
                       <Link
                         href={`/panel/menu/producto/${product.id}`}
-                        className="flex min-w-0 flex-1 items-center gap-3 rounded-lg"
+                        className="flex min-w-0 flex-1 items-center gap-3 overflow-hidden rounded-lg"
                       >
-                        <span className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-ink-100">
+                        <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-ink-100 sm:size-16">
                           {product.image_url ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={product.image_url} alt="" className="size-full object-cover" loading="lazy" />
@@ -239,10 +239,17 @@ export default async function MenuPage() {
                             )}
                           </span>
                           {product.description && (
-                            <span className="mt-0.5 line-clamp-1 block text-sm text-ink-500">{product.description}</span>
+                            <span className="mt-0.5 line-clamp-1 text-sm break-words text-ink-500">
+                              {product.description}
+                            </span>
                           )}
+                          {/* On a phone the price sits under the name: as its own
+                              column it squeezed the text to one word per line. */}
+                          <span className="num mt-1 block text-base font-semibold text-ink-900 sm:hidden">
+                            {formatMoney(product.base_price_cents, { currency: staff.business.currency })}
+                          </span>
                         </span>
-                        <span className="num shrink-0 text-base font-semibold text-ink-900">
+                        <span className="num hidden shrink-0 text-base font-semibold text-ink-900 sm:block">
                           {formatMoney(product.base_price_cents, { currency: staff.business.currency })}
                         </span>
                       </Link>
