@@ -1,4 +1,4 @@
-# 03 · Día por día — del 23/11/2026 al 3/1/2027
+# 03 · Día por día — del 26/11/2026 al 3/1/2027
 
 **Escrito:** 2026-11-20 (fase 9). **Qué es:** qué se sube, qué se produce y qué se revisa cada día
 de las primeras seis semanas, en una sola nota. **Qué manda sobre esto:** `01-plan.md` (qué se vende)
@@ -7,6 +7,11 @@ y `04-contenido.md` (qué se publica y por qué). Las ideas de cada reel, en
 
 > **La venta** (los contactos por día, los seguimientos y las visitas) está en `02b-adquisicion.md`:
 > de lunes a viernes, de 15 a 18, unos 30 a 45 minutos desde el celular (CRM → VivoMenu · Locales). Es el punto 2 del orden del día.
+
+> **Corrido el 2026-11-26.** El lunes 23 y el miércoles 25 no salió nada (no se editó ni se
+> generó ningún paquete). Se arranca el **jueves 26 con V01** y el **viernes 27 con V02**, y desde el
+> lunes 30 vuelve el ritmo de lunes, miércoles y viernes con los mismos papeles: lunes el de
+> alcance (A), miércoles el que rota (C), viernes el de producto (B). Lo de antes, en `10-archivo.md`.
 
 ---
 
@@ -19,8 +24,8 @@ y `04-contenido.md` (qué se publica y por qué). Las ideas de cada reel, en
   historias. El domingo, nada o un detrás de escena.
 - **Se programa, no se publica a mano a las 16:** con el planificador de Instagram (o Meta Business
   Suite), apenas el video está aprobado. Así la hora de publicación no depende de dónde esté Gastón.
-- **La primera lectura es el lunes 21/12**, con los 12 primeros reels. Antes, un control el
-  **viernes 4/12** con los 6 primeros.
+- **La primera lectura es el lunes 21/12**, con los 11 reels que van a estar afuera (el 12 sale el
+  23). Antes, un control el **viernes 11/12** con los 6 primeros.
 - **Cada viernes, 15 minutos:** los números de la semana y tres decisiones (§5).
 
 **El orden del día, cuando no da para todo:**
@@ -78,67 +83,63 @@ se corre de su rutina; Claude no lo decide por él.** La alternativa más barata
 
 ## 3. El calendario
 
-### Antes del lunes 23/11 (lo que tiene que estar)
+### Pendiente de la semana pasada (si todavía no está)
 
 | Qué | Quién | Para qué |
 |---|---|---|
 | El logo del local de demostración cambiado (hoy es el de Galu) | Gastón, desde `/admin` | Sale en las grabaciones de los B y en la historia A2 |
 | La bio, el nombre del perfil y los links nuevos (`04-contenido.md` §9) | Gastón | Que el que llega desde un reel entienda en 3 segundos |
 | La cuenta de TikTok @vivomenu.app | Gastón | Los reels salen el mismo día en las dos |
-| **El reel 01 rehecho** con las reglas de edición nuevas (`contenido/reels/PRODUCCION.md`) y la voz de ElevenLabs | Claude edita, Gastón genera la voz | Es el primero que se publica |
 
-### Semana 1 · 23 al 29/11 · arranque
+### Semana 1 · 26 al 29/11 · arranque
 
-| Día | Produce (día anterior) | Publica | Historias | Nota |
+| Día | Produce | Publica | Historias | Nota |
 |---|---|---|---|---|
-| Dom 22 | **V01** (rehecho) | — | — | |
-| Lun 23 | | **V01** · Dos deliverys | Compartir el reel | Si el molde no llega, sale V02 y V01 pasa al miércoles |
-| Mar 24 | **V02** | — | Secuencia de V01 | |
-| Mié 25 | | **V02** · El chat del viernes | Compartir el reel | |
-| Jue 26 | **V03** + grabar el tablero con 10 pedidos de prueba | — | Secuencia de V02 | La grabación del tablero queda para V12 y otros B |
-| Vie 27 | | **V03** · Viernes 21:30 | Compartir el reel | **Primer informe del viernes** |
-| Sáb 28 | | — | Secuencia de V03 | |
+| **Jue 26** | **V01** (el paquete ya está) y **V02** (el corto, 10 min) | **V01** · Dos deliverys | Compartir el reel | Hoy se produce y se publica el mismo día: es el arranque |
+| **Vie 27** | | **V02** · El chat del viernes | Secuencia de V01 · compartir V02 | **Primer informe del viernes** (con dos reels, solo se anota) |
+| Sáb 28 | | — | Secuencia de V02 | |
+| Dom 29 | **V04** (confirmar Domino's en dos fuentes antes) | — | — | Si no se confirma, V04 se descarta y sale V07 |
 
 ### Semana 2 · 30/11 al 6/12 · ritmo
 
 | Día | Produce | Publica | Nota |
 |---|---|---|---|
-| Dom 29 | **V04** (confirmar Domino's en dos fuentes antes) | | Si no se confirma, V04 se descarta y sale V07 |
-| Lun 30 | | **V04** · El dato | |
+| Lun 30 | | **V04** · El dato | Arranca la secuencia de fundadores (A) |
 | Mar 1 | **V05** | | |
 | Mié 2 | | **V05** · El chat del viernes | |
-| Jue 3 | **V06** + la prueba del pedido sin WhatsApp | | |
-| Vie 4 | | **V06** · ¿Y si…? Probé | **Control de los 6 reels** (§4) |
+| Jue 3 | **V03** + grabar el tablero con 10 pedidos de prueba | | La grabación del tablero queda también para V12 |
+| Vie 4 | | **V03** · Viernes 21:30 | Informe del viernes |
+| Dom 6 | **V07** | | |
 
 ### Semana 3 · 7 al 13/12
 
 | Día | Produce | Publica | Nota |
 |---|---|---|---|
-| Dom 6 | **V07** | | |
 | Lun 7 | | **V07** · Dos deliverys | |
 | Mar 8 | **V08** | | Feriado (8 de diciembre): se produce igual, son 10 min |
 | Mié 9 | | **V08** · El chat del viernes | |
-| Jue 10 | **V09** + la carta armada para el reel | | |
-| Vie 11 | | **V09** · Tu carta de Instagram | |
+| Jue 10 | **V06** + la prueba del pedido sin WhatsApp | | |
+| Vie 11 | | **V06** · ¿Y si…? Probé | **Control de los 6 reels** (§4) |
+| Dom 13 | **V10** (confirmar el estudio de Cornell en dos fuentes) | | |
 
 ### Semana 4 · 14 al 20/12
 
 | Día | Produce | Publica | Nota |
 |---|---|---|---|
-| Dom 13 | **V10** (confirmar el estudio de Cornell en dos fuentes) | | |
 | Lun 14 | | **V10** · El dato | |
 | Mar 15 | **V11** | | |
 | Mié 16 | | **V11** · El chat del viernes | |
-| Jue 17 | **V12** | | |
-| Vie 18 | | **V12** · Viernes 21:30 | Los 12 reels están afuera |
+| Jue 17 | **V09** + la carta armada para el reel | | |
+| Vie 18 | | **V09** · Tu carta de Instagram | 11 reels afuera |
 | Sáb 19 – Dom 20 | Claude corre `matriz-analiticas` sobre @vivomenu.app (§4) | | Dentro del plan gratis de Apify |
 
 ### Semana 5 · 21 al 27/12 · la lectura y Navidad
 
 | Día | Qué |
 |---|---|
-| **Lun 21** | **La primera lectura** (§4). Ese día se publica la idea que rinda más según la lectura (de "Las siguientes" del backlog, o una resubida) |
-| Mié 23 | Reel (el que rota, según la lectura) |
+| **Lun 21** | **La primera lectura** (§4), con 11 reels. Ese día se publica la idea que rinda más según la lectura (de "Las siguientes" del backlog, o una resubida) |
+| Mar 22 | Producir **V12** (grabar en la demo cómo se agota la doble desde el tablero) |
+| Mié 23 | **V12** · Viernes 21:30, el reel número 12 |
 | Jue 24 y Vie 25 | **No se publica** (Nochebuena y Navidad). Historias solo si hay algo que contar |
 
 ### Semana 6 · 28/12 al 3/1 · cierre de año

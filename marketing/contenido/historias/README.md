@@ -11,7 +11,7 @@ foto chica adentro.
 
 > **Las secuencias de fundadores ya se pueden publicar:** Gastón confirmó el §8 del plan el
 > 2026-11-23 (30 días de prueba, $19.900 congelado 12 meses para los primeros 5, hasta el 31/1).
-> Arrancan el lunes 30/11 con la A (la de hoy, 23/11, se puede subir si hay tiempo).
+> Arrancan el lunes 30/11 con la A.
 
 ---
 

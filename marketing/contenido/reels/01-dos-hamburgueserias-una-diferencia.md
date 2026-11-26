@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Idea** | V01 · "Dos hamburgueserías, misma burger. Cambia una sola cosa." |
-| **Publica** | Lunes 23/11, a las 16 · historias: martes 24/11, de 12 a 13 |
+| **Publica** | Jueves 26/11, a las 16 · historias: viernes 27/11, de 12 a 13 |
 | **Serie · rubro** | Dos deliverys · Hamburguesería |
 | **Formato** | A · historia animada: motion graphics 2D con tres fondos (noche, crema, verde), efectos de sonido y voz en off |
 | **Duración** | 58 a 64 segundos (la voz y 2,5 s del logo al final) |
@@ -24,11 +24,11 @@
 3. **Edición:** abrí una sesión de Claude en `menu-digital` y pegá el prompt de §3. Copia el molde, pone
    tu `voz.mp3`, arma los tiempos y edita. Vos solo mirás y pedís cambios.
 4. **Portada:** el prompt de §5 en Nano Banana, o el cuadro del render.
-5. **Publicar hoy, lunes 23/11, a las 16:** la descripción de §4, el mismo video en Instagram y en
+5. **Publicar hoy, jueves 26/11, a las 16:** la descripción de §4, el mismo video en Instagram y en
    TikTok, y compartirlo en historias. **Música:** sumala desde la app al publicar, bajita (el video
    ya trae los efectos).
 6. **Comentarios:** los mensajes de §6 a cada uno que comente CARTA, el mismo día.
-7. **Martes 24/11, de 12 a 13:** la secuencia de §7.
+7. **Viernes 27/11, de 12 a 13:** la secuencia de §7.
 
 ## El gancho
 

@@ -320,7 +320,7 @@ semana del 28/12 puede ir con dos reels.
 
 | Semanas | Qué se hace | Cómo se decide |
 |---|---|---|
-| **1 a 4** (23/11 al 20/12) · probar | Las 12 primeras ideas del banco (fase 5): cada formato cuatro veces. El primer reel, el lunes 23/11 si el molde está listo; si no, el miércoles 25 | Cada reel se anota en la tabla de §10 |
+| **1 a 4** (23/11 al 20/12) · probar | Las 12 primeras ideas del banco (fase 5): cada formato cuatro veces. El primer reel salió el jueves 26/11 (el 23 y el 25 no salió nada); si no, el miércoles 25 | Cada reel se anota en la tabla de §10 |
 | **5 a 8** (21/12 al 17/1) · duplicar | `matriz-analiticas` sobre @vivomenu.app el lunes 21/12. Lo que rompa la mediana propia ocupa dos de los tres lugares de la semana | Mejor = más envíos y seguidores por cada mil vistas, no más likes |
 | **9 a 12** (18/1 al 21/2) · casos | Los fundadores en "Tu carta de Instagram" y en "Viernes 21:30" con su tablero real, con permiso. El primer caso con números, si existe | Se revisa la meta del 21/2 |
 

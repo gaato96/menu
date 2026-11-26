@@ -53,7 +53,7 @@ export const reels: Record<string, Reel> = {
     formato: "A",
     rubro: "Hamburguesería",
     palabra: "CARTA",
-    antes: "Rehacerlo con las reglas de edición nuevas (PRODUCCION.md) y la voz de ElevenLabs.",
+    antes: "El paquete ya está (rehecho el 23/11): falta la voz en ElevenLabs y la sesión de edición del §3.",
     historia1: "Viernes, 21:30. ¿Cuántos chats tenés abiertos?",
     sticker: "Encuesta «¿Cómo te entran los pedidos?»: «Por WhatsApp, a mano» / «Desde un link»",
   }),
@@ -72,61 +72,70 @@ export const reels: Record<string, Reel> = {
   RESUBIDA: r({ id: "RESUBIDA", gancho: "El reel con más envíos y seguidores, con otro gancho", serie: "Resubida", formato: "A", rubro: "—", palabra: "CARTA", antes: "Elegido en la lectura del 21/12. Un gancho nuevo; el video, el mismo." }),
 };
 
-/** Qué reel sale cada día (a las 16). Los días que no están, no sale reel. */
+/**
+ * Qué reel sale cada día (a las 16). Los días que no están, no sale reel.
+ *
+ * Corrido el 2026-11-26: el 23 y el 25 no salió nada, así que se arranca el
+ * jueves 26 con V01 y el viernes 27 con V02 (el corto, 10 minutos). Desde el
+ * lunes 30 vuelve el ritmo de siempre: lunes el de alcance (A), miércoles el que
+ * rota (C), viernes el de producto (B). Por eso V03, V06, V09 y V12 (los B) pasan
+ * a los viernes y miércoles siguientes, y la lectura sigue el lunes 21/12.
+ */
 export const publica: Record<string, string> = {
-  "2026-11-23": "V01",
-  "2026-11-25": "V02",
-  "2026-11-27": "V03",
+  "2026-11-26": "V01",
+  "2026-11-27": "V02",
   "2026-11-30": "V04",
   "2026-12-02": "V05",
-  "2026-12-04": "V06",
+  "2026-12-04": "V03",
   "2026-12-07": "V07",
   "2026-12-09": "V08",
-  "2026-12-11": "V09",
+  "2026-12-11": "V06",
   "2026-12-14": "V10",
   "2026-12-16": "V11",
-  "2026-12-18": "V12",
+  "2026-12-18": "V09",
   "2026-12-21": "LECTURA",
-  "2026-12-23": "LECTURA",
+  "2026-12-23": "V12",
   "2026-12-28": "LECTURA",
   "2026-12-30": "RESUBIDA",
 };
 
-/** Qué se produce cada día: el reel del día siguiente. */
+/** Qué se produce cada día: el reel del día siguiente (hoy, los dos primeros). */
 export const produce: Record<string, string> = {
-  "2026-11-22": "V01",
-  "2026-11-24": "V02",
-  "2026-11-26": "V03",
+  "2026-11-26": "V01",
   "2026-11-29": "V04",
   "2026-12-01": "V05",
-  "2026-12-03": "V06",
+  "2026-12-03": "V03",
   "2026-12-06": "V07",
   "2026-12-08": "V08",
-  "2026-12-10": "V09",
+  "2026-12-10": "V06",
   "2026-12-13": "V10",
   "2026-12-15": "V11",
-  "2026-12-17": "V12",
+  "2026-12-17": "V09",
   "2026-12-20": "LECTURA",
-  "2026-12-22": "LECTURA",
+  "2026-12-22": "V12",
   "2026-12-27": "LECTURA",
   "2026-12-29": "RESUBIDA",
 };
 
+/** Además de V01, hoy se produce V02 para mañana (es el corto de texto). */
+export const produceTambien: Record<string, string> = {
+  "2026-11-26": "V02",
+};
+
 /** Lo que pasa ese día además del contenido. */
 export const extras: Record<string, string[]> = {
-  "2026-11-21": [
-    "Cambiar el logo del local de demostración (hoy es el de Galu)",
-    "Bio, nombre del perfil y links nuevos (04-contenido §9)",
-    "Abrir la cuenta de TikTok @vivomenu.app",
+  "2026-11-26": [
+    "Arranque: editar y publicar V01 a las 16, y dejar listo V02 para mañana",
+    "Si todavía no lo hiciste: el logo del local de demostración, la bio y los links (04-contenido §9) y la cuenta de TikTok",
   ],
-  "2026-11-26": ["Grabar el tablero de la demo con 10 pedidos de prueba (sirve para V03 y V12); cancelarlos después"],
-  "2026-11-27": ["Informe del viernes: capturas de Estadísticas a Claude (05-medicion §4)"],
-  "2026-12-04": ["Control de los 6 reels (03-dia-por-dia §4)", "Informe del viernes"],
+  "2026-11-27": ["Informe del viernes: capturas de Estadísticas a Claude (05-medicion §4). Con dos reels, solo se anota"],
+  "2026-12-03": ["Grabar el tablero de la demo con 10 pedidos de prueba (sirve para V03 y V12); cancelarlos después"],
+  "2026-12-04": ["Informe del viernes"],
   "2026-12-08": ["Feriado: se produce igual (el corto, 10 min)"],
-  "2026-12-11": ["Informe del viernes"],
-  "2026-12-18": ["Informe del viernes · los 12 reels están afuera"],
+  "2026-12-11": ["Control de los 6 reels (03-dia-por-dia §4)", "Informe del viernes"],
+  "2026-12-18": ["Informe del viernes · 11 reels afuera (el 12 sale el 23)"],
   "2026-12-19": ["Claude corre matriz-analiticas sobre @vivomenu.app (dentro del plan gratis de Apify)"],
-  "2026-12-21": ["PRIMERA LECTURA de los 12 reels: tres decisiones y el calendario de enero"],
+  "2026-12-21": ["PRIMERA LECTURA de los 11 reels: tres decisiones y el calendario de enero"],
   "2026-12-24": ["Nochebuena: no se publica"],
   "2026-12-25": ["Navidad: no se publica"],
   "2026-12-31": ["No se publica"],
@@ -137,7 +146,7 @@ export const extras: Record<string, string[]> = {
 /** La secuencia de fundadores de los lunes: el §8 del plan se confirmó el 2026-11-23. */
 export const FUNDADORES_CONFIRMADO = true;
 
-export const DESDE = "2026-11-16";
+export const DESDE = "2026-11-23";
 export const HASTA = "2027-01-10";
 
 // ─────────────────────────────────────────────────────────────
@@ -174,6 +183,8 @@ export type Dia = {
   reel?: Reel;
   historias: Historia[];
   produce?: Reel;
+  /** Un segundo reel para producir el mismo día (el arranque). */
+  produceTambien?: Reel;
   extras: string[];
 };
 
@@ -205,12 +216,12 @@ export function diasCalendario(desde = DESDE, hasta = HASTA): Dia[] {
     const ayer = ayerId ? reels[ayerId] : undefined;
     const historias: Historia[] = [];
 
-    if (dow === 1) {
+    if (dow === 1 && iso >= "2026-11-30") {
       historias.push({
         clase: "fundadores",
         titulo: "Secuencia de fundadores",
         detalle: FUNDADORES_CONFIRMADO
-          ? (iso >= "2026-11-30" ? `Secuencia ${["A", "B", "C"][Math.round((aFecha(iso).getTime() - aFecha("2026-11-30").getTime()) / 604_800_000) % 3]} (historias README §5 a §7). De 12 a 13.` : "La A, si hay tiempo (arrancan formalmente el 30/11). Historias README §5.")
+          ? `Secuencia ${["A", "B", "C"][Math.round((aFecha(iso).getTime() - aFecha("2026-11-30").getTime()) / 604_800_000) % 3]} (historias README §5 a §7). De 12 a 13.`
           : "Todavía no: espera que confirmes el §8 del plan (precio, fundadores, IVA y cobro).",
       });
     }
@@ -255,6 +266,7 @@ export function diasCalendario(desde = DESDE, hasta = HASTA): Dia[] {
       reel,
       historias,
       produce: produce[iso] ? reels[produce[iso]] : undefined,
+      produceTambien: produceTambien[iso] ? reels[produceTambien[iso]] : undefined,
       extras: extras[iso] ?? [],
     });
   }

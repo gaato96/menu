@@ -5,6 +5,16 @@ acá con fecha. Lo más nuevo, arriba.
 
 ---
 
+## 2026-11-26 · El calendario del 23/11 se corrió al 26/11
+
+**Lo que decía:** V01 el lunes 23/11, V02 el miércoles 25, V03 el viernes 27, y así de corrido hasta
+V12 el viernes 18/12; el control de los 6 reels el viernes 4/12 y la primera lectura con 12 reels.
+
+**Por qué cambió:** el 23 y el 25 no se publicó nada (no se editó ni se generó ningún paquete). Se
+arrancó el jueves 26 con V01 y el viernes 27 con V02, y se mantuvieron los papeles de cada día (lunes
+A, miércoles C, viernes B): los B pasaron una semana (V03 al 4/12, V06 al 11/12, V09 al 18/12) y V12
+quedó para el miércoles 23/12. El control pasó al 11/12 y la lectura del 21/12 se hace con 11 reels.
+
 ## 2026-11-23 — El §8 del plan, confirmado
 
 | Lo que se creía | Lo que quedó |

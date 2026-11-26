@@ -53,5 +53,6 @@ y qué toca. **Última actualización:** jueves 2026-11-19.
 
 ## Próxima revisión
 
-**Viernes 27/11:** el primer informe del viernes (`05-medicion.md` §4). **Viernes 4/12:** el control de
-los 6 reels. **Lunes 21/12:** la primera lectura.
+**Jueves 26/11:** arranca el contenido (V01; el 23 y el 25 no salió nada). **Viernes 27/11:** el
+primer informe del viernes (`05-medicion.md` §4). **Viernes 11/12:** el control de los 6 reels.
+**Lunes 21/12:** la primera lectura.

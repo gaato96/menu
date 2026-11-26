@@ -17,12 +17,12 @@ A las 48 horas (`48h`) y a los 7 días (`7d`). Una fila por reel; Instagram y Ti
 
 | Reel | Idea | Formato | Publicado | Red | Vistas 48h | Vistas 7d | No seguidores % | Se quedan 3 s % | Tiempo medio | Envíos | Guardados | CARTA (dueños) | Seguidores nuevos | × mediana propia |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 01 | V01 · Dos deliverys | A | Lun 23/11 | IG | | | | | | | | | | |
-| 01 | V01 · Dos deliverys | A | Lun 23/11 | TT | | | | | | | | | | |
-| 02 | V02 · Hasta qué hora toman | C | Mié 25/11 | IG | | | | | | | | | | |
-| 02 | V02 · Hasta qué hora toman | C | Mié 25/11 | TT | | | | | | | | | | |
-| 03 | V03 · Viernes 21:34, A-07 | B | Vie 27/11 | IG | | | | | | | | | | |
-| 03 | V03 · Viernes 21:34, A-07 | B | Vie 27/11 | TT | | | | | | | | | | |
+| 01 | V01 · Dos deliverys | A | Jue 26/11 | IG | | | | | | | | | | |
+| 01 | V01 · Dos deliverys | A | Jue 26/11 | TT | | | | | | | | | | |
+| 02 | V02 · Hasta qué hora toman | C | Vie 27/11 | IG | | | | | | | | | | |
+| 02 | V02 · Hasta qué hora toman | C | Vie 27/11 | TT | | | | | | | | | | |
+| 03 | V03 · Viernes 21:34, A-07 | B | Vie 4/12 | IG | | | | | | | | | | |
+| 03 | V03 · Viernes 21:34, A-07 | B | Vie 4/12 | TT | | | | | | | | | | |
 
 Se suman filas a medida que salen. **"CARTA (dueños)"** es, de los que comentaron la palabra, cuántos
 tienen un local de comida (se ve en su perfil): los demás no cuentan para la meta. **"× mediana

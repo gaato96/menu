@@ -195,8 +195,16 @@ function DetalleDia({ dia, esHoy }: { dia: Dia; esHoy: boolean }) {
       </Bloque>
 
       {dia.produce && (
-        <Bloque titulo="Producir hoy (sale mañana)">
+        <Bloque
+          titulo={dia.reel?.id === dia.produce.id ? "Producir hoy (sale hoy a las 16)" : "Producir hoy (sale mañana)"}
+        >
           <TarjetaReel reel={dia.produce} />
+        </Bloque>
+      )}
+
+      {dia.produceTambien && (
+        <Bloque titulo="Producir también (sale mañana)">
+          <TarjetaReel reel={dia.produceTambien} />
         </Bloque>
       )}
 
