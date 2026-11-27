@@ -60,15 +60,19 @@ del reel ⟨NN⟩ ya está en marketing/contenido/reels/. Produzcamos el video: 
 | `moldes/corto-texto/` | C · corto de texto (El chat del viernes) | Gancho fijo arriba, la burbuja del cliente, la respuesta con su hora, la vuelta en ember y el puente a la descripción. 9 s en bucle | Los siete textos (son variables) |
 | `moldes/pantalla-real/` | B · pantalla real (Viernes 21:30, ¿Y si…? Probé, Tu carta) | La grabación a pantalla completa, la hora y un contador arriba, "local de demostración", y los pasos numerados abajo | La grabación, desde qué segundo y a qué velocidad, la hora y los pasos |
 
-**Para empezar un reel se copia el molde entero** a `produccion/reel-NN/` (fuera del repo, o adentro:
-`produccion/` está en el `.gitignore`) y se trabaja en la copia. El molde no se toca salvo para
-mejorarlo a propósito.
+**La carpeta de cada reel la arma la skill al generar el paquete** (desde el 2026-11-27, pedido de
+Gastón): `marketing/contenido/reels/produccion/reel-NN/`, con el molde del formato, los efectos, el
+logo, el guion, las palabras clave y el paquete como `paquete.md`. Gastón solo baja ahí la voz como
+`voz.mp3` (y, en los B, las grabaciones en `pantallas/`), abre una sesión de Claude en esa carpeta y
+pega el prompt de §3 tal cual. El prompt nunca pide una ruta. `produccion/` está en el `.gitignore`:
+la carpeta vive en esta computadora. El molde no se toca salvo para mejorarlo a propósito.
 
 ---
 
 ## A · historia animada (45 a 75 s) — unos 60 minutos
 
-1. **La voz** (Gastón, 5 min): el bloque de §1 del paquete en ElevenLabs → `voz.mp3`. Si se acabó la
+1. **La voz** (Gastón, 5 min): el bloque de §1 del paquete en ElevenLabs, bajada dentro de la
+   carpeta del reel como `voz.mp3`. Si se acabó la
    cuota, la voz de Windows en español ("Helena") sirve para un borrador, nunca para publicar.
 2. **El guion:** `guion.txt` es el mismo texto de la voz, un párrafo por tramo (un párrafo = una
    escena `tNN`). `claves.txt`, las palabras clave de la lista del prompt de edición.

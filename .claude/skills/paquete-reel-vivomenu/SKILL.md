@@ -182,10 +182,16 @@ puede saber, en MAYÚSCULAS entre `⟨ ⟩` y explicado arriba del bloque.
 
 ## Antes de producir
 
-1. ⟨A y B: **Voz:** el bloque de §1 en ElevenLabs → `voz.mp3`. · C: no hay voz.⟩
-2. ⟨A: no hay clips: todo es motion graphics. · B: **Grabar:** lo que dice §2 → `pantallas/…mp4`. · C: nada.⟩
-3. **Carpeta:** `reel-NN/` con `voz.mp3`, `pantallas/` si hay, y `musica.mp3` si querés.
-4. **Edición:** el prompt de §3, en una sesión de Claude abierta en esa carpeta.
+**La carpeta del reel ya está armada:** `marketing/contenido/reels/produccion/reel-NN/`, con el
+molde, los efectos, el logo⟨A: , el guion y las palabras clave⟩ y este paquete (`paquete.md`).
+⟨A y B: Solo le falta tu voz. · C: No le falta nada.⟩
+
+1. ⟨A y B: **Voz:** el bloque de §1 en ElevenLabs. Bajala **dentro de esa carpeta** con el nombre
+   `voz.mp3`. · C: no hay voz.⟩
+2. ⟨A: no hay clips: todo es motion graphics. · B: **Grabar:** lo que dice §2, y guardalo en
+   `pantallas/` dentro de esa carpeta con el nombre que dice §2. · C: nada.⟩
+3. **Edición:** abrí una sesión de Claude **en la carpeta `reel-NN`** y pegá el prompt de §3 tal cual,
+   sin cambiarle nada.
 5. **Portada:** el prompt de §5 en Nano Banana.
 6. **Publicar** ⟨día⟩ a las 16: la descripción de §4, el mismo video en Instagram y en TikTok, y
    compartirlo en historias.
@@ -357,15 +363,20 @@ paquete las repite, porque se pega solo.
 En el formato A, además, el guion de la voz va en `guion.txt` (un párrafo por escena) y las palabras
 clave en `claves.txt`, para que `armar.py` arme los tiempos y los subtítulos.
 
-Lo pega Gastón en una sesión de Claude abierta en la carpeta del reel. **Funciona solo, sin este
-archivo al lado.** Lleva, en este orden:
+Lo pega Gastón **tal cual** en una sesión de Claude abierta en la carpeta del reel
+(`produccion/reel-NN/`, que armó el Paso 4b). **Nunca le pide una ruta ni que copie nada**: todo lo
+que nombra ya está en esa carpeta, con rutas relativas a ella (`voz.mp3`, `guion.txt`, `claves.txt`,
+`assets/sfx/`, `assets/logo-vivomenu.png`, `pantallas/`, `paquete.md`). Si falta la voz o una
+grabación, la sesión frena y avisa; no la reemplaza. Lleva, en este orden:
 
 1. **Apertura.** "Usá la skill de hyperframes para editar un reel vertical 1080×1920 a 30 fps para
    Instagram y TikTok de @vivomenu.app." El objetivo: cortar el scroll en el primer segundo y
    sostener hasta el final.
 2. **Contexto.** Qué es VivoMenu en una línea (pedidos de delivery ordenados para locales de comida,
    sin comisión), qué cuenta el reel, a quién le habla, voz rioplatense.
-3. **Material.** Cada archivo con su nombre. Si falta algo, no se reemplaza con stock: se resuelve
+3. **Material.** "Estás en la carpeta del reel (reel-NN). Ya tiene todo: …" y cada archivo con su
+   nombre, relativo a la carpeta. La tabla que manda se cita como "§2 de paquete.md". Si falta la
+   voz o una grabación, frena y avisa. Si falta otra cosa, no se reemplaza con stock: se resuelve
    con motion graphics de la marca y se avisa al final.
 4. **Preparar.** Transcribir `voz.mp3` con los tiempos de cada palabra (esa transcripción manda);
    cortar silencios de más de 0,25 s; voz a −14 LUFS con pico de −1 dBTP; silenciar el audio de las
@@ -461,6 +472,23 @@ el gancho del reel**: es la pregunta que el reel contesta, dicha de otra forma. 
 encuesta, las dos ciertas, sin una correcta que haga quedar mal a nadie. **Sin fundadores en esta
 secuencia.** Abajo, el primer mensaje para el que respondió, que lleva al circuito de §6.
 
+## Paso 4b — armar la carpeta del reel (siempre)
+
+Con el paquete escrito, se arma la carpeta donde va a pasar toda la edición, para que Gastón solo
+baje la voz ahí y pegue el prompt:
+
+1. Copiá el molde del formato (`marketing/contenido/reels/moldes/historia-animada`, `pantalla-real` o
+   `corto-texto`) a `marketing/contenido/reels/produccion/reel-NN/`. Si la carpeta ya existe, no la
+   pises: avisá.
+2. Copiá `moldes/sfx/*.mp3` (y `CREDITS.md`) a `assets/sfx/` y `moldes/marca/logo-vivomenu.png` a
+   `assets/`.
+3. A: escribí `guion.txt` con el texto de §1, un párrafo por tramo, y `claves.txt` con las palabras
+   clave; borrá `voz-borrador.wav`. B: creá `pantallas/` vacía.
+4. Copiá el paquete como `paquete.md` y escribí `LEEME.txt` con tres líneas: qué bajar ahí y con qué
+   nombre, que la sesión se abre en esa carpeta, y qué queda listo al final.
+5. `produccion/` no va al repo (`marketing/contenido/reels/.gitignore`): la carpeta vive en esta
+   computadora. Si el paquete se corrige después, volvé a copiarlo como `paquete.md`.
+
 ## Paso 5 — dejarlo registrado
 
 1. **Guardá** el paquete en `marketing/contenido/reels/NN-slug.md` (y el recurso, si hubo uno nuevo).
@@ -486,6 +514,7 @@ secuencia.** Abajo, el primer mensaje para el que respondió, que lleva al circu
    git pull --rebase && git push
    ```
    Si el push falla, queda commiteado y se avisa.
-6. **El mensaje final a Gastón, corto:** qué reel, con el link al archivo; el gancho elegido, su
+6. **El mensaje final a Gastón, corto:** qué reel, con el link al archivo y la ruta de su carpeta
+   (`produccion/reel-NN/`, donde baja la voz); el gancho elegido, su
    patrón y su objetivo, y la mejor opción descartada; la palabra y el recurso; qué hay que grabar o
    generar; qué día salen las historias y con qué pregunta; la próxima idea de la cola.

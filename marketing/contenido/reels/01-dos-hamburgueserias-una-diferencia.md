@@ -19,10 +19,15 @@
 > 1,5 s, cada cosa entra en la palabra que la nombra, dibujos variados y el logo con "Seguí a
 > @vivomenu.app" al final. La voz y la descripción no cambian.
 
-1. **Voz** (5 min): el bloque de §1 en ElevenLabs → `voz.mp3`.
+**La carpeta del reel ya está armada:** `marketing/contenido/reels/produccion/reel-01/`, con el
+molde, los efectos de sonido, el logo, el guion, las palabras clave y este paquete (`paquete.md`).
+Solo le falta tu voz.
+
+1. **Voz** (5 min): el bloque de §1 en ElevenLabs. Bajala **dentro de esa carpeta** con el nombre
+   `voz.mp3`.
 2. **No hay clips ni grabaciones:** todo es motion graphics.
-3. **Edición:** abrí una sesión de Claude en `menu-digital` y pegá el prompt de §3. Copia el molde, pone
-   tu `voz.mp3`, arma los tiempos y edita. Vos solo mirás y pedís cambios.
+3. **Edición:** abrí una sesión de Claude **en la carpeta `reel-01`** y pegá el prompt de §3 tal cual,
+   sin cambiarle nada. Vos solo mirás y pedís cambios.
 4. **Portada:** el prompt de §5 en Nano Banana, o el cuadro del render.
 5. **Publicar hoy, jueves 26/11, a las 16:** la descripción de §4, el mismo video en Instagram y en
    TikTok, y compartirlo en historias. **Música:** sumala desde la app al publicar, bajita (el video
@@ -131,16 +136,13 @@ Usá la skill de hyperframes para editar el reel 01 de VivoMenu: un video vertic
 CONTEXTO
 VivoMenu es un sistema para locales de comida de Tucumán: el cliente arma el pedido desde un link y al local le llega ordenado al WhatsApp y a un tablero, sin comisión por pedido. El reel compara dos hamburgueserías inventadas que son iguales en todo menos en cómo les entra el pedido: a una por chat, a la otra armado desde un link. Le habla primero a cualquiera que pidió delivery, y después al dueño. La voz es rioplatense.
 
-PASO 1 — ARMAR LA CARPETA
-1. Copiá la carpeta marketing/contenido/reels/moldes/historia-animada a marketing/contenido/reels/produccion/reel-01 (produccion/ no se sube al repo).
-2. Copiá ahí mi voz.mp3 (te paso la ruta) y borrá voz-borrador.wav.
-3. Copiá marketing/contenido/reels/moldes/sfx/*.mp3 a assets/sfx/ y marketing/contenido/reels/moldes/marca/logo-vivomenu.png a assets/.
-4. guion.txt ya tiene el texto de la voz, un párrafo por tramo. claves.txt: UNA INVENTADAS VEINTIUNA DOCE CHATS OCHO COMANDAS SIETE CEBOLLA CADETE CUARENTA CUÁL PEDIDO CARTA
-5. Corré: npx hyperframes transcribe voz.mp3 --model small --language es y después python armar.py voz.mp3. Eso escribe los tiempos de cada tramo en index.html, los subtítulos y tiempos.json con el segundo exacto de cada palabra.
-6. Sumá un tramo 11 (compositions/t11.html, host "t11") que empieza cuando termina el 10 y dura 2,6 s, y subí el data-duration del root y de "subtitulos" en 2,6 s.
+PASO 1 — PREPARAR
+Estás en la carpeta del reel (reel-01). Ya tiene todo: el molde, assets/sfx/ con los efectos, assets/logo-vivomenu.png, guion.txt (el texto de la voz, un párrafo por tramo), claves.txt (las palabras clave), paquete.md (el paquete completo) y mi voz como voz.mp3. Si voz.mp3 no está, frená y avisame: no sigas con otra voz.
+1. Corré: npx hyperframes transcribe voz.mp3 --model small --language es y después python armar.py voz.mp3. Eso escribe los tiempos de cada tramo en index.html, los subtítulos y tiempos.json con el segundo exacto de cada palabra.
+2. Sumá un tramo 11 (compositions/t11.html, host "t11") que empieza cuando termina el 10 y dura 2,6 s, y subí el data-duration del root y de "subtitulos" en 2,6 s.
 
 PASO 2 — LAS ESCENAS
-Reescribí compositions/t01.html a t11.html con la tabla de §2 del paquete marketing/contenido/reels/01-dos-hamburgueserias-una-diferencia.md, que es la que manda. Reglas:
+Reescribí compositions/t01.html a t11.html con la tabla de §2 de paquete.md, que es la que manda. Reglas:
 - Cada elemento entra en el segundo de su palabra, que sacás de tiempos.json (restale el comienzo del tramo, porque cada escena cuenta desde 0). Nada entra antes de que la voz lo nombre.
 - Tres fondos que se alternan, uno por tramo según la tabla: noche #100E0C (con trazo crema #F1EBDD), crema #F1EBDD (con trazo y texto en tinta #241B14 y acento #8A3D0C) y verde #1F4A38 (con trazo crema). El fondo de cada escena va en un div a sangre dentro de la escena, y el cambio entre tramos se ve: barrido, máscara o corte con flash, de 6 a 8 cuadros.
 - Nunca más de 1,5 s sin movimiento: lo que ya entró respira (zoom lento, latido, contador que corre, partículas, brillo que pasa).
