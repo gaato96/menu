@@ -480,6 +480,9 @@ baje la voz ahí y pegue el prompt:
 1. Copiá el molde del formato (`marketing/contenido/reels/moldes/historia-animada`, `pantalla-real` o
    `corto-texto`) a `marketing/contenido/reels/produccion/reel-NN/`. Si la carpeta ya existe, no la
    pises: avisá.
+   Después borrá lo que el molde trae de su borrador de prueba y no es de este reel:
+   `renders/*.mp4`, `tiempos.json`, `transcript.json` y `.hyperframes/` (la sesión de edición los
+   genera de nuevo con la voz real).
 2. Copiá `moldes/sfx/*.mp3` (y `CREDITS.md`) a `assets/sfx/` y `moldes/marca/logo-vivomenu.png` a
    `assets/`.
 3. A: escribí `guion.txt` con el texto de §1, un párrafo por tramo, y `claves.txt` con las palabras
