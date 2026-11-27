@@ -35,7 +35,26 @@ Mandan sobre cualquier otra indicación de esta guía, de los moldes o del promp
 6. **El logo de VivoMenu al final**, con una animación de "Seguí a @vivomenu.app": el isotipo
    (`moldes/marca/logo-vivomenu.png`, el círculo verde con el ticket) entra con un golpe de bajo, se
    escribe el usuario y aparece un botón "Seguir". Va después del pedido de comentar, en los
-   últimos 2 o 3 segundos, y sigue sin ir al principio del video.
+   últimos 2,6 segundos (`compositions/cierre.html` del molde).
+
+### Las correcciones del 2026-11-27 (después de la primera edición del reel 01)
+
+Mandan sobre todo lo anterior. El detalle, con ejemplos, está en
+`.claude/skills/paquete-reel-vivomenu/referencias/edicion-motion.md`:
+
+7. **El logo de VivoMenu chico arriba a la izquierda, en todo el reel** hasta el cierre
+   (`compositions/marca.html`).
+8. **El subtítulo nunca repite lo que ya está escrito en pantalla:** si aparece 21:30, no dice
+   "veintiuna treinta"; si una burbuja dice "¿precio?", el subtítulo se lo saltea. **Cuando la voz
+   dice VivoMenu, va el logo**, no la palabra.
+9. **Subtítulos en bloques de 3 a 5 palabras, en 1 o 2 renglones parejos**, que se completan con la
+   voz y quedan hasta el bloque siguiente. Nunca de una o dos palabras, nunca un renglón con una
+   palabra sola. Se marcan en `subtitulos.txt` y los arma `armar.py`.
+10. **Cada escena se acumula:** lo que entra se queda hasta el corte, la pantalla termina llena, y
+    desde el primer segundo del tramo hay algo además del fondo. Nada encimado, ningún texto fuera
+    de su caja, ningún dibujo que no se entienda solo.
+11. **Primero una muestra de 7 segundos** (`renders/muestra-7s.mp4`) para que Gastón apruebe el
+    estilo; recién después, el reel entero.
 
 ---
 
@@ -56,7 +75,7 @@ del reel ⟨NN⟩ ya está en marketing/contenido/reels/. Produzcamos el video: 
 
 | Molde | Formato | Qué trae | Lo que se cambia en cada reel |
 |---|---|---|---|
-| `moldes/historia-animada/` | A · historia animada (Dos deliverys, El dato) | Fondo noche, tipografías de la marca, diez escenas de línea (`compositions/t01…t10.html`), subtítulos palabra por palabra que se arman solos desde la voz, y `armar.py` | La voz, el guion, las escenas y las palabras clave |
+| `moldes/historia-animada/` | A · historia animada (Dos deliverys, El dato) | Las tipografías de la marca, el logo chico de arriba (`marca.html`), el cierre fijo (`cierre.html`), los subtítulos en bloques que se arman solos desde `subtitulos.txt`, y `armar.py`. Las escenas `t01…t10.html` son las del borrador del reel 01: **no son plantilla**, se borran al armar cada carpeta | La voz, el guion, `subtitulos.txt`, `crema.txt`, las palabras clave y todas las escenas, escritas desde cero con las fichas del paquete |
 | `moldes/corto-texto/` | C · corto de texto (El chat del viernes) | Gancho fijo arriba, la burbuja del cliente, la respuesta con su hora, la vuelta en ember y el puente a la descripción. 9 s en bucle | Los siete textos (son variables) |
 | `moldes/pantalla-real/` | B · pantalla real (Viernes 21:30, ¿Y si…? Probé, Tu carta) | La grabación a pantalla completa, la hora y un contador arriba, "local de demostración", y los pasos numerados abajo | La grabación, desde qué segundo y a qué velocidad, la hora y los pasos |
 
@@ -83,11 +102,11 @@ la carpeta vive en esta computadora. El molde no se toca salvo para mejorarlo a 
    ```
    `armar.py` alinea el guion con la transcripción y escribe el comienzo y el largo de cada escena,
    el largo total y los subtítulos (con el texto del guion bien escrito, no el de Whisper).
-4. **Las escenas** (Claude, 30 a 40 min): se reescriben `compositions/t01…tNN.html` con lo que dice
-   "Las escenas" del paquete. Las piezas que ya están dibujadas se reusan: la fachada, la
-   hamburguesa, el celular con burbujas, la comanda con borde dentado, el reloj, el contador, el
-   cadete en moto, la persona esperando, la caja de comentario. Si el reel tiene más o menos tramos
-   que diez, se suman o se sacan hosts en `index.html`.
+4. **Las escenas** (Claude, 30 a 40 min): se escriben desde cero `compositions/t01…tNN.html` con las
+   fichas de "Las escenas" del paquete. **Primero solo las de los primeros 7 segundos**, render de
+   `renders/muestra-7s.mp4` y se frena hasta que Gastón la aprueba. Los dibujos del borrador del
+   reel 01 (la fachada, la hamburguesa, el celular, la comanda, el reloj, la moto) se pueden copiar
+   como dibujo, nunca como escena entera. `armar.py` escribe un host por tramo en `index.html`.
 5. **Revisión** (10 min): `npx hyperframes check` sin errores, y `npx hyperframes snapshot --at …`
    en un momento de cada escena, mirado en tamaño de celular.
 6. **Render** (4 min en esta PC): `npx hyperframes render -o renders/reel-NN.mp4`.

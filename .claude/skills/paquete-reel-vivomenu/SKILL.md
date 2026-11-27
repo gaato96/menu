@@ -37,6 +37,7 @@ pantalla cuando hace falta, edita con hyperframes, publica y contesta a los que 
 | Los hashtags | `referencias/ganchos.md` §7 · `instagram-skills/hashtag-strategy.md` |
 | La semana | `referencias/ganchos.md` §8 · `instagram-skills/content-planner.md` |
 | Las historias | `marketing/contenido/historias/README.md` §1 (el molde y el bloque de marca) |
+| **Las escenas, los subtítulos y el prompt de edición** | **`referencias/edicion-motion.md` entero**: las correcciones de Gastón al reel 01 (escena que se acumula, subtítulos de 3 a 5 palabras que no repiten el gráfico, logo chico arriba, muestra de 7 s antes del reel entero) |
 
 Los originales están en inglés y hablan de cuentas en general: **vale lo de `ganchos.md`**, y las
 reglas de esta skill mandan sobre cualquier consejo de esas skills. **Nunca se publica nada
@@ -191,7 +192,8 @@ molde, los efectos, el logo⟨A: , el guion y las palabras clave⟩ y este paque
 2. ⟨A: no hay clips: todo es motion graphics. · B: **Grabar:** lo que dice §2, y guardalo en
    `pantallas/` dentro de esa carpeta con el nombre que dice §2. · C: nada.⟩
 3. **Edición:** abrí una sesión de Claude **en la carpeta `reel-NN`** y pegá el prompt de §3 tal cual,
-   sin cambiarle nada.
+   sin cambiarle nada. **Primero te muestra una muestra de 7 segundos** (`renders/muestra-7s.mp4`) y
+   frena: decile si te gusta o qué cambiar, y recién ahí sigue con el reel entero.
 5. **Portada:** el prompt de §5 en Nano Banana.
 6. **Publicar** ⟨día⟩ a las 16: la descripción de §4, el mismo video en Instagram y en TikTok, y
    compartirlo en historias.
@@ -319,12 +321,27 @@ Voseo, rioplatense, segunda persona. Primera persona solo cuando Gastón ofrece 
 
 ### §2 — la imagen
 
-**A · historia animada: "Las escenas".** No hay clips de Flow. Una tabla, un renglón por frase:
-qué se ve (íconos de línea, texto, números), cómo se mueve y en qué momento. El estilo:
-- fondo noche `#100E0C` con grano suave; íconos de línea en crema `#F1EBDD`, trazo de 4 px, que
-  se dibujan;
-- **un solo color de acento, ember `#F0A04B`**, para el número o la palabra que importa; el verde
-  `#1F4A38` solo para "salió bien";
+**A · historia animada: "Las escenas".** No hay clips de Flow. **Una ficha por tramo**, con el
+formato de `referencias/edicion-motion.md` §7: fondo y transición, metáfora, qué hay en pantalla
+desde el segundo 0, construir / transformar / resolver con su palabra gatillo, qué queda escrito en
+pantalla, qué viaja al tramo siguiente y el sonido de cada acción. **Nada de tablas de un renglón
+por tramo:** dejan al editor adivinar cómo se llena la pantalla, y así se vació el reel 01.
+
+Las fichas cumplen `edicion-motion.md` §2 y §5: la pantalla se llena y nunca se vacía; los dos locales
+se reconocen por su fachada chica con flecha (← izquierda, → derecha), nunca por un rótulo; nada
+encimado; cada dibujo se entiende solo; nunca el mismo dibujo en dos tramos seguidos; **ningún
+gráfico escribe lo que dice el subtítulo**. Contenido entre y = 320 e y = 1100 (arriba va el logo
+chico; abajo, los subtítulos).
+
+Abajo de las fichas, **"Los subtítulos"**: el guion entero, un párrafo por tramo, con `|` donde corta
+cada bloque (de 3 a 5 palabras), `[ … ]` en lo que no va porque ya está escrito en pantalla (las horas
+y números en cifras, lo que dice un sello, una burbuja o una caja) y `{logo}` en cada "VivoMenu". Es
+el texto de `subtitulos.txt` (Paso 4b). Ningún bloque de una o dos palabras, salvo el gancho.
+
+El estilo:
+- tres fondos que se alternan: noche `#100E0C`, crema `#F1EBDD` (texto y trazo en tinta `#241B14`,
+  acento `#8A3D0C`) y verde `#1F4A38`; íconos de línea de 4 px que se dibujan;
+- **ember `#F0A04B`** para el número o la palabra que importa;
 - los dos locales, en pantalla partida o uno arriba del otro, con el mismo dibujo y una sola
   diferencia;
 - números y horas en IBM Plex Mono (la letra del ticket), con contador animado;
@@ -352,71 +369,65 @@ que muestren una interfaz.
 
 ### §3 — el prompt de edición
 
-**Las reglas de edición de Gastón mandan** (`marketing/contenido/reels/PRODUCCION.md`, "Las reglas de
-edición"): tres fondos que se alternan (noche, crema, verde), efectos de sonido en todo el reel
-(`moldes/sfx/`), nunca más de 1,5 s sin movimiento, cada elemento entra en el segundo en que la voz lo
-nombra, íconos variados y el logo con "Seguí a @vivomenu.app" al final. El prompt de edición de cada
-paquete las repite, porque se pega solo.
+**Leé `referencias/edicion-motion.md` entero antes de escribirlo**: manda sobre todo lo demás,
+también sobre `marketing/contenido/reels/PRODUCCION.md`. El prompt se pega solo, así que repite sus
+reglas con sus palabras.
 
-**Parte de un molde:** el prompt dice qué molde copiar de `marketing/contenido/reels/moldes/`
-(`historia-animada`, `corto-texto` o `pantalla-real`) y sigue `marketing/contenido/reels/PRODUCCION.md`.
-En el formato A, además, el guion de la voz va en `guion.txt` (un párrafo por escena) y las palabras
-clave en `claves.txt`, para que `armar.py` arme los tiempos y los subtítulos.
+**La carpeta ya tiene la base, no una plantilla de escenas:** `index.html`, las fuentes, los efectos,
+el logo, `armar.py`, el logo chico (`compositions/marca.html`), el cierre fijo
+(`compositions/cierre.html`) y los subtítulos que se arman solos desde `subtitulos.txt`. **Las
+escenas `tNN.html` se escriben desde cero** con las fichas de §2 (el Paso 4b borra las del molde).
 
 Lo pega Gastón **tal cual** en una sesión de Claude abierta en la carpeta del reel
 (`produccion/reel-NN/`, que armó el Paso 4b). **Nunca le pide una ruta ni que copie nada**: todo lo
-que nombra ya está en esa carpeta, con rutas relativas a ella (`voz.mp3`, `guion.txt`, `claves.txt`,
-`assets/sfx/`, `assets/logo-vivomenu.png`, `pantallas/`, `paquete.md`). Si falta la voz o una
-grabación, la sesión frena y avisa; no la reemplaza. Lleva, en este orden:
+que nombra ya está en esa carpeta, con rutas relativas a ella (`voz.mp3`, `guion.txt`,
+`subtitulos.txt`, `claves.txt`, `crema.txt`, `assets/sfx/`, `assets/logo-vivomenu.png`,
+`pantallas/`, `paquete.md`). Si falta la voz o una grabación, la sesión frena y avisa; no la
+reemplaza. Lleva, en este orden:
 
-1. **Apertura.** "Usá la skill de hyperframes para editar un reel vertical 1080×1920 a 30 fps para
-   Instagram y TikTok de @vivomenu.app." El objetivo: cortar el scroll en el primer segundo y
-   sostener hasta el final.
+1. **Apertura.** "Usá las skills /hyperframes y /hyperframes-animation para editar un reel vertical
+   1080×1920 a 30 fps para Instagram y TikTok de @vivomenu.app." El objetivo: cortar el scroll en el
+   primer segundo y sostener hasta el final. **La idea en una frase** de `edicion-motion.md` §1,
+   textual.
 2. **Contexto.** Qué es VivoMenu en una línea (pedidos de delivery ordenados para locales de comida,
    sin comisión), qué cuenta el reel, a quién le habla, voz rioplatense.
 3. **Material.** "Estás en la carpeta del reel (reel-NN). Ya tiene todo: …" y cada archivo con su
-   nombre, relativo a la carpeta. La tabla que manda se cita como "§2 de paquete.md". Si falta la
-   voz o una grabación, frena y avisa. Si falta otra cosa, no se reemplaza con stock: se resuelve
-   con motion graphics de la marca y se avisa al final.
-4. **Preparar.** Transcribir `voz.mp3` con los tiempos de cada palabra (esa transcripción manda);
-   cortar silencios de más de 0,25 s; voz a −14 LUFS con pico de −1 dBTP; silenciar el audio de las
-   grabaciones.
-5. **La línea de tiempo**, un tramo por frase: voz, imagen, texto en pantalla y sonido. **El primer
-   cuadro ya se mueve y tiene el texto del gancho**, enorme, de 7 palabras o menos, sin fundido ni
-   negro. **El último tramo es el pedido:** la palabra escribiéndose sola en una caja de comentario
-   genérica (sin logo de ninguna red) y un botón ember.
-6. **Marca.**
-   - Tres fondos que se alternan según el tramo: noche `#100E0C` (la presión), crema `#F1EBDD` con
-     texto en tinta `#241B14` (lo ordenado, la comanda) y verde `#1F4A38` (lo que salió bien, el
-     cierre). Por lo menos tres cambios de fondo en el reel, con transición.
-   - Ember `#F0A04B` solo para el número, la palabra clave y los recuadros de foco. Verde `#1F4A38`
-     solo para "salió bien". Texto en crema `#F1EBDD`.
-   - Tipografías de Google Fonts: **Big Shoulders Display** 800 para los titulares, **Schibsted
-     Grotesk** 600-700 para las etiquetas, **IBM Plex Mono** 600 para horas, precios y números de
-     pedido. Ninguna otra.
-   - Íconos de línea en crema, trazo de 4 px.
-   - Prohibido: azul o violeta, neón, emojis, letras serif o script, logos de WhatsApp, Meta,
-     Instagram, TikTok, PedidosYa o Rappi.
-7. **Subtítulos** (A y B con voz): palabra por palabra, bloques de 1 a 3 palabras, Schibsted Grotesk
-   800 en MAYÚSCULAS de 72 a 80 px, crema con contorno `#100E0C` de 6 px; pop en cada palabra
-   (0,85 → 1,08 → 1,0 en 6 cuadros); una palabra clave por bloque en ember y un 20 % más grande
-   (**listá cuáles**); posición entre y = 1300 e y = 1460; zonas seguras: 220 px arriba, 440 abajo,
-   130 a la derecha.
-8. **Ritmo.** **Nunca más de 1,5 s sin que algo se mueva**; cada elemento entra en el segundo en que la voz lo nombra (`tiempos.json`); íconos variados, sin repetir el mismo dibujo en dos tramos seguidos; contadores animados en los números; íconos
-   que se dibujan; recuadros ember que señalan lo que nombra la voz; transiciones de barrido de 6 a
-   8 cuadros. **El final engancha con el principio.**
-9. **Sonido.** Efectos en todo el reel, de `moldes/sfx/` (pop al aparecer, whoosh en cada transición,
-   notificación en cada mensaje, click o ding en cada comanda, golpe de bajo en la revelación y en el
-   logo, tipeo en la caja de comentario), entre −14 y −20 dB. Música, si hay, a −20 dB con ducking.
-10. **Reglas.** No inventar textos, números ni funciones fuera del guion. Los números de una historia
-    inventada llevan "ejemplo" chico al lado. Las grabaciones del sistema llevan "local de
-    demostración" en un costado. Sin intro ni logo al principio. **Al final, después del pedido, el logo de VivoMenu
-    (`moldes/marca/logo-vivomenu.png`) con "Seguí a @vivomenu.app" y un botón "Seguir"**, 2 o 3 s.
-11. **Entregables.** Primero un render de los primeros 5 s para aprobarlo. Después
-    `reel-NN-⟨slug⟩.mp4` (H.264, 1080×1920, 30 fps, ~15 Mbps, AAC 48 kHz), `portada.jpg` si no hay
-    de Nano Banana, `reel-NN.srt` y la lista de lo que faltó.
-12. **Control.** El primer cuadro se mueve; ningún tramo de más de 2,5 s sin cambio; lo que nombra la
-    voz está en pantalla; nada tapado por la interfaz de Instagram; ¿en qué segundo se iría alguien?
+   nombre. Las fichas que mandan se citan como "§2 de paquete.md".
+4. **Preparar.** `npx hyperframes transcribe voz.mp3 --model small --language es` y
+   `python armar.py voz.mp3`: escribe los hosts de cada tramo, el cierre, el logo chico, los
+   subtítulos (desde `subtitulos.txt`) y `tiempos.json` con el segundo de cada palabra. Si
+   `armar.py` avisa "ojo: bloque de 2 palabras", se corrige `subtitulos.txt` y se corre de nuevo.
+5. **Las escenas**, tramo por tramo, con la ficha de §2: cada acción en el segundo de su palabra
+   (restando el comienzo del tramo). El fondo de cada escena en un div a sangre adentro de la
+   escena; la transición de 6 a 8 cuadros. **El primer cuadro ya se mueve y tiene el gancho**,
+   enorme, de 7 palabras o menos. **El último tramo con voz es el pedido:** la palabra
+   escribiéndose sola en una caja de comentario genérica y un botón ember.
+6. **Marca.** Los tres fondos, ember solo para el número o la palabra clave, Big Shoulders Display
+   800 para titulares, Schibsted Grotesk para el resto, IBM Plex Mono para horas, precios y
+   contadores; íconos de línea de 4 px. **El logo chico arriba en todo el reel y el cierre fijo**
+   (`edicion-motion.md` §6). Prohibido: azul o violeta, neón, emojis, serif o script, logos de
+   WhatsApp, Meta, Instagram, TikTok, PedidosYa o Rappi, y cualquier interfaz real que no sea la
+   del local de demostración.
+7. **Subtítulos** (`edicion-motion.md` §4), textuales: bloques de 3 a 5 palabras en 1 o 2 renglones
+   parejos, que se completan con la voz y quedan hasta el bloque siguiente; nunca lo que ya está
+   escrito en pantalla; el logo en vez de "VivoMenu". Los arma `armar.py`: no se escriben a mano.
+8. **Ritmo** (`edicion-motion.md` §2 y §3): escena que se acumula, nada sale antes del corte, la
+   pantalla llena al final de cada tramo, nunca más de 1,5 s sin movimiento.
+9. **Sonido** (`edicion-motion.md` §8): un efecto por acción visible, en el segundo de su palabra,
+   cada uno con su `id`, a volumen 0,2 a 0,35. Sin música. La mezcla final a −14 LUFS, medida en el
+   MP4.
+10. **Reglas.** No inventar textos, números ni funciones fuera del guion. Los números de una
+    historia inventada llevan "ejemplo" chico al lado. Las grabaciones del sistema llevan "local de
+    demostración" en un costado. Sin intro.
+11. **Entregables, en este orden:**
+    1. **La muestra:** los tramos de los primeros 7 segundos, terminados con todas las reglas,
+       `renders/muestra-7s.mp4`. **Frenar y preguntarle a Gastón** si le gusta. No seguir sin su
+       respuesta.
+    2. Con su visto bueno (y lo que haya corregido aplicado a todo el reel): `renders/reel-NN.mp4`
+       (H.264, 1080×1920, 30 fps, AAC 48 kHz), `portada.jpg` (un cuadro del gancho sin subtítulos
+       ni logo chico, con el texto dentro del recorte central de 1080×1440) y la lista de lo que
+       faltó o se cambió de las fichas, con el porqué.
+12. **Control antes de cada render** (`edicion-motion.md` §10), copiado en el prompt.
 
 **En el formato C el prompt es corto:** la burbuja y la hora sobre fondo noche (o el clip de Flow
 desenfocado), el texto que aparece al segundo 2 o 3, música suave a −18 dB, sin subtítulos, de 7 a
@@ -482,11 +493,16 @@ baje la voz ahí y pegue el prompt:
    pises: avisá.
    Después borrá lo que el molde trae de su borrador de prueba y no es de este reel:
    `renders/*.mp4`, `tiempos.json`, `transcript.json` y `.hyperframes/` (la sesión de edición los
-   genera de nuevo con la voz real).
+   genera de nuevo con la voz real). En A, **borrá también `compositions/t*.html` y
+   `compositions/subtitulos.html`**: las escenas del molde son las del reel 01 y no son plantilla de
+   nada; la sesión las escribe desde cero con las fichas. Quedan `marca.html`, `cierre.html` y
+   `subtitulos.plantilla.html`.
 2. Copiá `moldes/sfx/*.mp3` (y `CREDITS.md`) a `assets/sfx/` y `moldes/marca/logo-vivomenu.png` a
    `assets/`.
-3. A: escribí `guion.txt` con el texto de §1, un párrafo por tramo, y `claves.txt` con las palabras
-   clave; borrá `voz-borrador.wav`. B: creá `pantallas/` vacía.
+3. A: escribí `guion.txt` con el texto de §1, un párrafo por tramo; `subtitulos.txt` con "Los
+   subtítulos" de §2 (los mismos párrafos, con `|`, `[ … ]` y `{logo}`); `claves.txt` con las
+   palabras clave; y `crema.txt` con los números de los tramos de fondo crema separados por espacios.
+   Borrá `voz-borrador.wav`. B: creá `pantallas/` vacía.
 4. Copiá el paquete como `paquete.md` y escribí `LEEME.txt` con tres líneas: qué bajar ahí y con qué
    nombre, que la sesión se abre en esa carpeta, y qué queda listo al final.
 5. `produccion/` no va al repo (`marketing/contenido/reels/.gitignore`): la carpeta vive en esta

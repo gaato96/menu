@@ -1,0 +1,17 @@
+<!-- El logo de VivoMenu, chico, arriba a la izquierda, en todo el reel hasta la placa del cierre. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #root #mk { position: absolute; left: 52px; top: 178px; width: 118px; height: 118px; }
+    #root #mk-disco { position: absolute; left: 12px; top: 9px; width: 94px; height: 94px; border-radius: 50%; background: #F1EBDD; box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+    #root #mk img { position: absolute; left: 0; top: 0; width: 118px; height: 118px; }
+  </style>
+  <div id="root" data-composition-id="marca" data-width="1080" data-height="1920">
+    <div id="mk"><div id="mk-disco"></div><img src="assets/logo-vivomenu.png" alt="VivoMenu" /></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#mk", { scale: 1 }, { scale: 1.04, duration: 1.2, yoyo: true, repeat: 45, ease: "sine.inOut" }, 0);
+    window.__timelines["marca"] = tl;
+  </script>
+</template>

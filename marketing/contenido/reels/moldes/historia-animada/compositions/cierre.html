@@ -1,0 +1,120 @@
+<template>
+  <style>
+    @font-face { font-family: "Big Shoulders Display"; src: url("assets/fonts/BigShouldersDisplay-800.woff2") format("woff2"); font-weight: 800; }
+    @font-face { font-family: "Schibsted Grotesk"; src: url("assets/fonts/SchibstedGrotesk-var.woff2") format("woff2"); font-weight: 400 900; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .esc { position: absolute; inset: 0; overflow: hidden; font-family: "Schibsted Grotesk", sans-serif; color: var(--t); }
+    .noche { --t: #F1EBDD; --a: #F0A04B; }
+    .crema { --t: #241B14; --a: #8A3D0C; }
+    .verde { --t: #F1EBDD; --a: #F0A04B; }
+    .bg { position: absolute; inset: 0; }
+    .bg-noche { background: radial-gradient(ellipse 85% 60% at 50% 40%, #261D16 0%, #17130F 55%, #100E0C 100%); }
+    .bg-crema { background: radial-gradient(ellipse 85% 60% at 50% 40%, #F7F2E8 0%, #F1EBDD 55%, #E8DFCB 100%); }
+    .bg-verde { background: radial-gradient(ellipse 85% 60% at 50% 40%, #28604A 0%, #1F4A38 55%, #173A2C 100%); }
+    .cam { position: absolute; inset: 0; transform-origin: 50% 700px; }
+    .abs { position: absolute; }
+    svg { position: absolute; overflow: visible; }
+    .d { fill: none; stroke: var(--t); stroke-width: var(--sw, 4); stroke-linecap: round; stroke-linejoin: round; }
+    .da { fill: none; stroke: var(--a); stroke-width: var(--sw, 4); stroke-linecap: round; stroke-linejoin: round; }
+    .tit { position: absolute; left: 0; right: 0; text-align: center; font-family: "Big Shoulders Display", sans-serif; font-weight: 800; line-height: 0.92; text-transform: uppercase; letter-spacing: 0.01em; }
+    .ac { color: var(--a); }
+    .ib { display: inline-block; }
+    .mono { font-family: "IBM Plex Mono", monospace; font-weight: 700; }
+    .eyebrow { position: absolute; left: 0; right: 0; text-align: center; font-size: 36px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.75; }
+    .ej { font-size: 28px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.65; }
+    .flash { position: absolute; inset: 0; background: #F1EBDD; opacity: 0; pointer-events: none; }
+    .burb { position: absolute; padding: 10px 24px; border-radius: 24px 24px 24px 6px; background: #F1EBDD; color: #100E0C; font-size: 38px; font-weight: 700; white-space: nowrap; }
+    .cartel { position: absolute; background: #1A1511; border: 4px solid #F1EBDD; border-radius: 26px; display: flex; align-items: center; justify-content: center; perspective: 700px; }
+    .cartel::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: rgba(16,14,12,0.45); }
+    .cartel .mono { color: #F0A04B; line-height: 1; }
+    .part { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--t); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <div id="cierre-c" class="esc verde">
+      <div id="cierre-prev" class="bg bg-verde"></div>
+      <div id="cierre-bg" class="bg bg-verde"></div>
+      <div id="cierre-cam" class="cam">
+        <div id="cierre-p0" class="part" style="left:60px;top:300px;width:6px;height:6px"></div>
+        <div id="cierre-p1" class="part" style="left:457px;top:533px;width:11px;height:11px"></div>
+        <div id="cierre-p2" class="part" style="left:854px;top:766px;width:8px;height:8px"></div>
+        <div id="cierre-p3" class="part" style="left:291px;top:999px;width:13px;height:13px"></div>
+        <div id="cierre-p4" class="part" style="left:688px;top:432px;width:10px;height:10px"></div>
+        <div id="cierre-p5" class="part" style="left:125px;top:665px;width:7px;height:7px"></div>
+        <div id="cierre-p6" class="part" style="left:522px;top:898px;width:12px;height:12px"></div>
+        <div id="cierre-p7" class="part" style="left:919px;top:331px;width:9px;height:9px"></div>
+        <div id="cierre-p8" class="part" style="left:356px;top:564px;width:6px;height:6px"></div>
+        <div id="cierre-p9" class="part" style="left:753px;top:797px;width:11px;height:11px"></div>
+        <div id="cierre-p10" class="part" style="left:190px;top:1030px;width:8px;height:8px"></div>
+        <div id="cierre-p11" class="part" style="left:587px;top:463px;width:13px;height:13px"></div>
+        <div id="cierre-logo" class="abs" style="left:250px;top:330px;width:580px;height:580px">
+          <div class="abs" style="left:59px;top:46px;width:462px;height:462px;border-radius:50%;background:#F1EBDD"></div>
+          <img src="assets/logo-vivomenu.png" alt="VivoMenu" class="abs" style="left:0;top:0;width:580px;height:580px" />
+        </div>
+        <div class="abs" style="left:0;right:0;top:940px;text-align:center;font-size:84px;font-weight:800;color:#F1EBDD;line-height:1"><span id="cierre-u0" class="ib">@</span><span id="cierre-u1" class="ib">v</span><span id="cierre-u2" class="ib">i</span><span id="cierre-u3" class="ib">v</span><span id="cierre-u4" class="ib">o</span><span id="cierre-u5" class="ib">m</span><span id="cierre-u6" class="ib">e</span><span id="cierre-u7" class="ib">n</span><span id="cierre-u8" class="ib">u</span><span id="cierre-u9" class="ib">.</span><span id="cierre-u10" class="ib">a</span><span id="cierre-u11" class="ib">p</span><span id="cierre-u12" class="ib">p</span></div>
+        <div id="cierre-btn" class="abs" style="left:370px;top:1080px;width:340px;height:116px;border-radius:60px;background:#F0A04B;color:#100E0C;font-size:56px;font-weight:800;display:flex;align-items:center;justify-content:center">Seguir</div>
+      </div>
+      <div id="cierre-flash" class="flash"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const W = "#cierre-c ";
+    const $ = (s) => document.querySelector(W + s);
+    const $$ = (s) => Array.from(document.querySelectorAll(W + s));
+    // Dibuja los trazos de lo que coincide con sel.
+    function draw(sel, t, d, st) {
+      $$(sel).forEach((p, i) => {
+        const L = Math.ceil(p.getTotalLength()) + 2;
+        p.style.strokeDasharray = L + " " + L;
+        tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d || 0.5, ease: "power2.out" }, t + i * (st || 0));
+      });
+    }
+    function cuenta(sel, a, b, t, d, fmt, ease) {
+      const el = $(sel); const o = { v: a };
+      tl.fromTo(o, { v: a }, { v: b, duration: d, ease: ease || "power1.inOut", onUpdate: () => { el.textContent = fmt(o.v); } }, t);
+    }
+    // Cartel de dígitos: cambia de a a b con un giro.
+    function flip(sel, a, b, t) {
+      const el = $(sel); const o = { v: 0 };
+      tl.fromTo(o, { v: 0 }, { v: 1, duration: 0.16, ease: "none", onUpdate: () => { el.textContent = o.v < 0.5 ? a : b; } }, t);
+      tl.to(el, { keyframes: [{ rotationX: 88, duration: 0.08, ease: "power2.in" }, { rotationX: 0, duration: 0.08, ease: "power2.out" }] }, t);
+    }
+    const pop = (sel, t, s0, d) => tl.fromTo(W + sel, { scale: s0 == null ? 0.5 : s0, opacity: 0 }, { scale: 1, opacity: 1, duration: d || 0.3, ease: "back.out(2.2)" }, t);
+    const aparece = (sel, t, dy, d) => tl.fromTo(W + sel, { opacity: 0, y: dy == null ? 30 : dy }, { opacity: 1, y: 0, duration: d || 0.35, ease: "power3.out" }, t);
+    function latido(sel, t0, t1, s, per) {
+      const n = Math.max(1, Math.floor((t1 - t0) / per));
+      tl.to(W + sel, { scale: s, duration: per / 2, yoyo: true, repeat: n * 2 - 1, ease: "sine.inOut" }, t0);
+    }
+    function titila(sel, t0, t1, per, lo) {
+      const n = Math.max(1, Math.floor((t1 - t0) / per));
+      tl.to(W + sel, { opacity: lo == null ? 0.15 : lo, duration: per / 2, yoyo: true, repeat: n * 2 - 1, ease: "steps(1)" }, t0);
+    }
+    function vaiven(sel, t0, t1, deg, per) {
+      const n = Math.max(1, Math.floor((t1 - t0) / per));
+      tl.fromTo(W + sel, { rotation: -deg }, { rotation: deg, duration: per / 2, yoyo: true, repeat: n * 2 - 1, ease: "sine.inOut" }, t0);
+    }
+    const sacude = (sel, t, a) => tl.to(W + sel, { keyframes: [{ x: -(a || 14), duration: 0.04 }, { x: (a || 14) * 0.8, duration: 0.04 }, { x: -(a || 14) * 0.5, duration: 0.04 }, { x: (a || 14) * 0.3, duration: 0.04 }, { x: 0, duration: 0.04 }] }, t);
+    const zoom = (D, s) => tl.fromTo(W + ".cam", { scale: 1 }, { scale: s, duration: D, ease: "none" }, 0);
+    const flash = (t, o) => tl.fromTo(W + ".flash", { opacity: o || 0.85 }, { opacity: 0, duration: 0.2, ease: "power2.out" }, t || 0);
+    const barre = (a, b, d) => tl.fromTo(W + "#cierre-bg", { clipPath: a }, { clipPath: b, duration: d || 0.23, ease: "power2.inOut" }, 0);
+    // Partículas que suben despacio, todo el tramo.
+    function particulas(D) {
+      $$(".part").forEach((p, i) => {
+        const t0 = (i * 0.37) % 1.2;
+        tl.fromTo(p, { y: 0, opacity: 0 }, { keyframes: [{ opacity: 0.35, y: -60, duration: 0.6 }, { opacity: 0.35, y: -260, duration: D - t0 - 1.2 }, { opacity: 0, y: -320, duration: 0.6 }], ease: "none" }, t0);
+      });
+    }
+
+    flash(0, 0.7);
+    particulas(2.6);
+    tl.fromTo(W + "#cierre-logo", { scale: 0.6, opacity: 0 }, { keyframes: [{ scale: 1.05, opacity: 1, duration: 0.18, ease: "power3.out" }, { scale: 1, duration: 0.14, ease: "power2.inOut" }] }, 0.05);
+    sacude("#cierre-logo", 0.23, 10);
+    latido("#cierre-logo", 0.5, 2.6, 1.03, 0.7);
+    for (let i = 0; i < 13; i++) tl.fromTo(W + "#cierre-u" + i, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.05, ease: "power2.out" }, 0.45 + i * 0.05);
+    pop("#cierre-btn", 1.25, 0.4, 0.28);
+    tl.to(W + "#cierre-btn", { scale: 1.12, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, 1.6);
+    tl.to(W + "#cierre-btn", { scale: 1.12, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }, 2.0);
+
+    window.__timelines["cierre"] = tl;
+  </script>
+</template>

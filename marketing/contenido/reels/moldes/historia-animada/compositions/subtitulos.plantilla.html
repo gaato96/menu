@@ -2,17 +2,24 @@
   <style>
     @font-face { font-family: "Schibsted Grotesk"; src: url("assets/fonts/SchibstedGrotesk-var.woff2") format("woff2"); font-weight: 400 900; }
     #root { position: absolute; inset: 0; }
-    .grupo { position: absolute; left: 0; right: 0; top: 1120px; padding: 0 100px; text-align: center; opacity: 0; visibility: hidden;
-      font-family: "Schibsted Grotesk", sans-serif; font-weight: 800; font-size: 72px; line-height: 1.05; color: #F1EBDD;
-      -webkit-text-stroke: 12px #100E0C; paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,0.5); }
+    /* Bloques de 3 a 5 palabras en 1 o 2 renglones parejos (text-wrap: balance), entre y = 1150 e y = 1330. */
+    .grupo { position: absolute; left: 110px; right: 110px; top: 1150px; text-align: center; opacity: 0; visibility: hidden; text-wrap: balance;
+      font-family: "Schibsted Grotesk", sans-serif; font-weight: 800; font-size: 70px; line-height: 1.08; color: var(--sc, #F1EBDD);
+      -webkit-text-stroke: 12px var(--ss, #100E0C); paint-order: stroke fill; text-shadow: 0 6px 18px var(--sh, rgba(0,0,0,0.5)); }
     .w { display: inline-block; }
-    .clave { color: #F0A04B; font-size: 1.2em; }
+    .clave { color: var(--sk, #F0A04B); }
+    /* "VivoMenu" en la voz: el logo en vez de la palabra. */
+    .logo { width: 104px; height: 104px; vertical-align: -26px; border-radius: 50%; background: #F1EBDD; }
+    .logo img { width: 120px; height: 120px; margin: -10px 0 0 -8px; display: block; }
   </style>
   <div id="root" data-composition-id="subtitulos" data-width="1080" data-height="1920">
 <!-- GRUPOS -->
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
+    // En los tramos de fondo crema (crema.txt): tinta con contorno crema.
+    const CREMA = { "--sc": "#241B14", "--ss": "#F1EBDD", "--sk": "#8A3D0C", "--sh": "rgba(36,27,20,0.12)" };
+    const NOCHE = { "--sc": "#F1EBDD", "--ss": "#100E0C", "--sk": "#F0A04B", "--sh": "rgba(0,0,0,0.5)" };
 // TIEMPOS
     window.__timelines["subtitulos"] = tl;
   </script>
