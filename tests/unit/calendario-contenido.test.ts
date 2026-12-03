@@ -18,41 +18,41 @@ describe("calendario de contenido", () => {
     }
   });
 
-  it("starts on Thursday 26/11 and then keeps Monday, Wednesday and Friday", () => {
+  it("records what went out and then keeps Monday, Wednesday and Friday", () => {
     for (const iso of Object.keys(publica)) {
-      if (iso === "2026-11-26") continue; // the late start
+      if (iso === "2026-12-03") continue; // V05 went out a day late
       expect(["lunes", "miércoles", "viernes"]).toContain(dia(iso).diaSemana);
     }
-    expect(dia("2026-11-23").reel).toBeUndefined();
-    expect(dia("2026-11-25").reel).toBeUndefined();
-    expect(dia("2026-11-26").reel?.id).toBe("V01");
-    expect(dia("2026-11-27").reel?.id).toBe("V02");
-    expect(dia("2026-11-30").reel?.id).toBe("V04");
+    expect(dia("2026-11-26").reel).toBeUndefined();
+    expect(dia("2026-11-27").reel?.id).toBe("V01");
+    expect(dia("2026-11-30").reel?.id).toBe("V02");
+    expect(dia("2026-12-03").reel?.id).toBe("V05");
     expect(dia("2026-12-04").reel?.id).toBe("V03");
+    expect(dia("2026-12-07").reel?.id).toBe("V04");
   });
 
   it("keeps the weekly roles: A on Monday, B on Friday", () => {
     for (const [iso, id] of Object.entries(publica)) {
-      if (iso < "2026-11-30" || !["V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10", "V11", "V12"].includes(id)) continue;
+      if (iso < "2026-12-07" || !["V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10", "V11", "V12"].includes(id)) continue;
       if (dia(iso).diaSemana === "lunes") expect(reels[id].formato).toBe("A");
       if (dia(iso).diaSemana === "viernes") expect(reels[id].formato).toBe("B");
     }
-    expect(new Set(Object.values(publica)).size).toBe(14);
+    expect(new Set(Object.values(publica)).size).toBe(13);
   });
 
   it("puts yesterday's story sequence the day after each reel", () => {
-    const viernes = dia("2026-11-27");
-    const secuencia = viernes.historias.find((h) => h.clase === "secuencia");
+    const sabado = dia("2026-11-28");
+    const secuencia = sabado.historias.find((h) => h.clase === "secuencia");
     expect(secuencia?.reel?.id).toBe("V01");
     expect(secuencia?.detalle).toContain("Viernes, 21:30");
+    expect(dia("2026-12-04").historias.find((h) => h.clase === "secuencia")?.reel?.id).toBe("V05");
   });
 
-  it("produces V01 and V02 today, and each later reel the day before", () => {
-    expect(dia("2026-11-26").produce?.id).toBe("V01");
-    expect(dia("2026-11-26").produceTambien?.id).toBe("V02");
-    expect(dia("2026-12-03").produce?.id).toBe("V03");
+  it("produces V05 and V03 on Thursday 3/12, and each later reel the day before", () => {
+    expect(dia("2026-12-03").produce?.id).toBe("V05");
+    expect(dia("2026-12-03").produceTambien?.id).toBe("V03");
     for (const [iso, id] of Object.entries(publica)) {
-      if (iso <= "2026-11-27") continue;
+      if (iso <= "2026-12-04") continue; // V05 and V03 were produced on 3/12 (above)
       // Produced one or two days before (never the same day, never earlier).
       const days = Object.entries(produce)
         .filter(([f, p]) => p === id && f < iso)
@@ -69,7 +69,7 @@ describe("calendario de contenido", () => {
   });
 
   it("revives an old reel only on days without a new one, never a placeholder", () => {
-    expect(dia("2026-11-26").historias.some((h) => h.clase === "revivir")).toBe(false);
+    expect(dia("2026-11-27").historias.some((h) => h.clase === "revivir")).toBe(false);
     expect(dia("2026-11-28").historias.some((h) => h.clase === "revivir")).toBe(true);
     for (const d of dias) {
       const r = d.historias.find((h) => h.clase === "revivir")?.reel;
@@ -81,9 +81,9 @@ describe("calendario de contenido", () => {
   });
 
   it("renders on the server with today selected", () => {
-    const html = renderToString(createElement(CalendarioContenido, { dias, hoy: "2026-11-26" }));
+    const html = renderToString(createElement(CalendarioContenido, { dias, hoy: "2026-12-03" }));
     expect(html).toContain("Calendario de contenido");
-    expect(html).toContain("jueves 26 de noviembre");
+    expect(html).toContain("jueves 3 de diciembre");
     expect(html).toContain("Producir hoy (sale hoy a las 16)");
     expect(html).toContain("Producir también (sale mañana)");
   });

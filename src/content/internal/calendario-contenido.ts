@@ -75,19 +75,18 @@ export const reels: Record<string, Reel> = {
 /**
  * Qué reel sale cada día (a las 16). Los días que no están, no sale reel.
  *
- * Corrido el 2026-11-26: el 23 y el 25 no salió nada, así que se arranca el
- * jueves 26 con V01 y el viernes 27 con V02 (el corto, 10 minutos). Desde el
- * lunes 30 vuelve el ritmo de siempre: lunes el de alcance (A), miércoles el que
- * rota (C), viernes el de producto (B). Por eso V03, V06, V09 y V12 (los B) pasan
- * a los viernes y miércoles siguientes, y la lectura sigue el lunes 21/12.
+ * Lo que salió de verdad (Gastón, 2026-12-03): V01 el viernes 27/11, V02 el lunes
+ * 30 y V05 el jueves 3/12 (con otro gancho, para no arrancar igual que V02). Desde
+ * el lunes 7/12 vuelve el ritmo: lunes el de alcance (A), miércoles el que rota (C),
+ * viernes el de producto (B). Como se perdió un lunes, V07 pasa a después de la
+ * lectura ("Las siguientes" del backlog).
  */
 export const publica: Record<string, string> = {
-  "2026-11-26": "V01",
-  "2026-11-27": "V02",
-  "2026-11-30": "V04",
-  "2026-12-02": "V05",
+  "2026-11-27": "V01",
+  "2026-11-30": "V02",
+  "2026-12-03": "V05",
   "2026-12-04": "V03",
-  "2026-12-07": "V07",
+  "2026-12-07": "V04",
   "2026-12-09": "V08",
   "2026-12-11": "V06",
   "2026-12-14": "V10",
@@ -99,13 +98,12 @@ export const publica: Record<string, string> = {
   "2026-12-30": "RESUBIDA",
 };
 
-/** Qué se produce cada día: el reel del día siguiente (hoy, los dos primeros). */
+/** Qué se produce cada día: el reel que sale ese día o el siguiente. */
 export const produce: Record<string, string> = {
-  "2026-11-26": "V01",
-  "2026-11-29": "V04",
-  "2026-12-01": "V05",
-  "2026-12-03": "V03",
-  "2026-12-06": "V07",
+  "2026-11-27": "V01",
+  "2026-11-30": "V02",
+  "2026-12-03": "V05",
+  "2026-12-06": "V04",
   "2026-12-08": "V08",
   "2026-12-10": "V06",
   "2026-12-13": "V10",
@@ -117,25 +115,22 @@ export const produce: Record<string, string> = {
   "2026-12-29": "RESUBIDA",
 };
 
-/** Además de V01, hoy se produce V02 para mañana (es el corto de texto). */
+/** Un segundo reel para producir el mismo día: el jueves 3/12, V03 para el viernes. */
 export const produceTambien: Record<string, string> = {
-  "2026-11-26": "V02",
+  "2026-12-03": "V03",
 };
 
 /** Lo que pasa ese día además del contenido. */
 export const extras: Record<string, string[]> = {
-  "2026-11-26": [
-    "Arranque: editar y publicar V01 a las 16, y dejar listo V02 para mañana",
-    "Si todavía no lo hiciste: el logo del local de demostración, la bio y los links (04-contenido §9) y la cuenta de TikTok",
-  ],
   "2026-11-27": ["Informe del viernes: capturas de Estadísticas a Claude (05-medicion §4). Con dos reels, solo se anota"],
-  "2026-12-03": ["Grabar el tablero de la demo con 10 pedidos de prueba (sirve para V03 y V12); cancelarlos después"],
+  "2026-12-03": ["Publicar V05 a las 16 y editar V03 para mañana", "Grabar el tablero de la demo con 10 pedidos de prueba (sirve para V03 y V12); cancelarlos después"],
+  "2026-12-06": ["Antes de producir V04: confirmar el Pizza Tracker de Domino's en dos fuentes. Si no se confirma, el lunes sale V07"],
   "2026-12-04": ["Informe del viernes"],
   "2026-12-08": ["Feriado: se produce igual (el corto, 10 min)"],
   "2026-12-11": ["Control de los 6 reels (03-dia-por-dia §4)", "Informe del viernes"],
-  "2026-12-18": ["Informe del viernes · 11 reels afuera (el 12 sale el 23)"],
+  "2026-12-18": ["Informe del viernes · 10 reels afuera (V12 sale el 23)"],
   "2026-12-19": ["Claude corre matriz-analiticas sobre @vivomenu.app (dentro del plan gratis de Apify)"],
-  "2026-12-21": ["PRIMERA LECTURA de los 11 reels: tres decisiones y el calendario de enero"],
+  "2026-12-21": ["PRIMERA LECTURA de los 10 reels: tres decisiones y el calendario de enero"],
   "2026-12-24": ["Nochebuena: no se publica"],
   "2026-12-25": ["Navidad: no se publica"],
   "2026-12-31": ["No se publica"],

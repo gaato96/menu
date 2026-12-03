@@ -61,3 +61,13 @@ siguen en `manual-de-marca.md`.
 | El plan **Salón** era "el que hay que empujar en la venta"; el segmento B (salón) "duplica el universo de locales" | 2026-07-28 (`precios.md` §3, `product-marketing.md` §3) | **Se entra por delivery y mostrador; Salón es un adicional** | En Tucumán hay más delivery sin local al público que locales con salón (Gastón), el salón cae 7 meses seguidos y el delivery es hasta 80% de la facturación en hamburgueserías y sushi (fase 1) |
 | **Canal principal: venta directa presencial**, "cuando toques timbre ya te hayan visto" | 2026-07-28 (`product-marketing.md` §13) | Queda abierto hasta la fase 10 | Si el producto es autoinstalable, la visita deja de ser obligatoria para cerrar |
 | `marketing/precios.md` mandaba en los montos | 2026-11-18 (fase 0, `marketing/CLAUDE.md`) | **Ya no manda** | Los montos cambiaron (arriba) |
+
+## 2026-12-03 · El calendario se corrió con lo que salió de verdad
+
+**Lo que decía:** V01 el jueves 26/11, V02 el viernes 27, V04 el lunes 30, V05 el miércoles 2/12, V07
+el lunes 7/12 y V08 el miércoles 9; la lectura del 21/12 con 11 reels.
+
+**Por qué cambió:** V01 salió el viernes 27, V02 el lunes 30 y V05 el jueves 3/12 (con el gancho
+«Depende» no es un precio, para no arrancar igual que V02). V04 pasó al lunes 7/12, V08 al miércoles
+9, y V07 quedó para después de la lectura, porque se perdió un lunes. La lectura del 21/12 se hace con
+10 reels.
