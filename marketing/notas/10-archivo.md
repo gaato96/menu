@@ -67,7 +67,6 @@ siguen en `manual-de-marca.md`.
 **Lo que decía:** V01 el jueves 26/11, V02 el viernes 27, V04 el lunes 30, V05 el miércoles 2/12, V07
 el lunes 7/12 y V08 el miércoles 9; la lectura del 21/12 con 11 reels.
 
-**Por qué cambió:** V01 salió el viernes 27, V02 el lunes 30 y V05 el jueves 3/12 (con el gancho
-«Depende» no es un precio, para no arrancar igual que V02). V04 pasó al lunes 7/12, V08 al miércoles
-9, y V07 quedó para después de la lectura, porque se perdió un lunes. La lectura del 21/12 se hace con
-10 reels.
+**Por qué cambió:** V01 salió el viernes 27 y V02 el lunes 30. El jueves 3/12 sale V04; V05 (ya
+editado, con el gancho «Depende» no es un precio) pasa al miércoles 9, V07 queda el lunes 7, V08 pasa
+al miércoles 16, V11 al 23 y V12 a después de la lectura. La lectura del 21/12 se hace con 10 reels.

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Idea** | V05 · "Preguntaste cuánto sale el envío. Te dijeron 'depende'." (con otro gancho: el original arrancaba igual que el reel 02) |
-| **Publica** | Jueves 3/12, a las 16 (estaba para el miércoles 2) · historias: viernes 4/12, de 12 a 13 |
+| **Publica** | Miércoles 9/12, a las 16 (ya está editado: programalo) · historias: jueves 10/12, de 12 a 13 |
 | **Serie · rubro** | El chat del viernes · Sushi |
 | **Formato** | C · corto de texto: dos burbujas de chat sobre fondo noche, en bucle, sin voz |
 | **Duración** | 9 segundos (se lee entero antes del 4,5) |
@@ -26,12 +26,12 @@ textos y el dibujo del chat.
    sin cambiarle nada. Como dura 9 segundos, te muestra el video entero y frena: decile si te gusta o
    qué cambiar.
 4. **Portada:** el prompt de §5 en Nano Banana, o `portada.jpg` del render.
-5. **Publicar hoy, jueves 3/12, a las 16:** la descripción de §4, el mismo video en Instagram y en
+5. **Publicar el miércoles 9/12 a las 16** (programado): la descripción de §4, el mismo video en Instagram y en
    TikTok, y compartirlo en historias. **Música:** sumala desde la app al publicar (una tranquila,
    bajita): el video trae solo los efectos de los mensajes.
 6. **Comentarios:** los mensajes de §6 a cada uno que comente BIENVENIDA, el mismo día. Contestá en
    la primera hora.
-7. **Viernes 4/12, de 12 a 13:** la secuencia de §7.
+7. **Jueves 10/12, de 12 a 13:** la secuencia de §7.
 
 ## El gancho
 

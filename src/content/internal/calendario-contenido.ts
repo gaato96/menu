@@ -75,25 +75,24 @@ export const reels: Record<string, Reel> = {
 /**
  * Qué reel sale cada día (a las 16). Los días que no están, no sale reel.
  *
- * Lo que salió de verdad (Gastón, 2026-12-03): V01 el viernes 27/11, V02 el lunes
- * 30 y V05 el jueves 3/12 (con otro gancho, para no arrancar igual que V02). Desde
- * el lunes 7/12 vuelve el ritmo: lunes el de alcance (A), miércoles el que rota (C),
- * viernes el de producto (B). Como se perdió un lunes, V07 pasa a después de la
- * lectura ("Las siguientes" del backlog).
+ * Lo que salió de verdad: V01 el viernes 27/11 y V02 el lunes 30. El jueves 3/12
+ * (Gastón, ese día) sale V04 y V05, que ya estaba editado, pasa al miércoles 9.
+ * Desde el lunes 7/12 vuelve el ritmo: lunes el de alcance (A), miércoles el que
+ * rota (C), viernes el de producto (B). V12 pasa a después de la lectura.
  */
 export const publica: Record<string, string> = {
   "2026-11-27": "V01",
   "2026-11-30": "V02",
-  "2026-12-03": "V05",
+  "2026-12-03": "V04",
   "2026-12-04": "V03",
-  "2026-12-07": "V04",
-  "2026-12-09": "V08",
+  "2026-12-07": "V07",
+  "2026-12-09": "V05",
   "2026-12-11": "V06",
   "2026-12-14": "V10",
-  "2026-12-16": "V11",
+  "2026-12-16": "V08",
   "2026-12-18": "V09",
   "2026-12-21": "LECTURA",
-  "2026-12-23": "V12",
+  "2026-12-23": "V11",
   "2026-12-28": "LECTURA",
   "2026-12-30": "RESUBIDA",
 };
@@ -102,15 +101,15 @@ export const publica: Record<string, string> = {
 export const produce: Record<string, string> = {
   "2026-11-27": "V01",
   "2026-11-30": "V02",
-  "2026-12-03": "V05",
-  "2026-12-06": "V04",
-  "2026-12-08": "V08",
+  "2026-12-03": "V04",
+  "2026-12-06": "V07",
+  "2026-12-08": "V05",
   "2026-12-10": "V06",
   "2026-12-13": "V10",
-  "2026-12-15": "V11",
+  "2026-12-15": "V08",
   "2026-12-17": "V09",
   "2026-12-20": "LECTURA",
-  "2026-12-22": "V12",
+  "2026-12-22": "V11",
   "2026-12-27": "LECTURA",
   "2026-12-29": "RESUBIDA",
 };
@@ -123,12 +122,11 @@ export const produceTambien: Record<string, string> = {
 /** Lo que pasa ese día además del contenido. */
 export const extras: Record<string, string[]> = {
   "2026-11-27": ["Informe del viernes: capturas de Estadísticas a Claude (05-medicion §4). Con dos reels, solo se anota"],
-  "2026-12-03": ["Publicar V05 a las 16 y editar V03 para mañana", "Grabar el tablero de la demo con 10 pedidos de prueba (sirve para V03 y V12); cancelarlos después"],
-  "2026-12-06": ["Antes de producir V04: confirmar el Pizza Tracker de Domino's en dos fuentes. Si no se confirma, el lunes sale V07"],
+  "2026-12-03": ["V04: antes de editar, el dato del Pizza Tracker confirmado en dos fuentes. Si no se confirma, hoy sale V07", "Editar V03 para mañana y grabar el tablero de la demo con 10 pedidos de prueba; cancelarlos después", "V05 ya está editado: se programa para el miércoles 9"],
   "2026-12-04": ["Informe del viernes"],
-  "2026-12-08": ["Feriado: se produce igual (el corto, 10 min)"],
+  "2026-12-08": ["Feriado: V05 ya está editado, solo revisarlo y programarlo"],
   "2026-12-11": ["Control de los 6 reels (03-dia-por-dia §4)", "Informe del viernes"],
-  "2026-12-18": ["Informe del viernes · 10 reels afuera (V12 sale el 23)"],
+  "2026-12-18": ["Informe del viernes · 10 reels afuera (V11 sale el 23)"],
   "2026-12-19": ["Claude corre matriz-analiticas sobre @vivomenu.app (dentro del plan gratis de Apify)"],
   "2026-12-21": ["PRIMERA LECTURA de los 10 reels: tres decisiones y el calendario de enero"],
   "2026-12-24": ["Nochebuena: no se publica"],

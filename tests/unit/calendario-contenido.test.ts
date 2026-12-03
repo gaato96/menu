@@ -20,15 +20,16 @@ describe("calendario de contenido", () => {
 
   it("records what went out and then keeps Monday, Wednesday and Friday", () => {
     for (const iso of Object.keys(publica)) {
-      if (iso === "2026-12-03") continue; // V05 went out a day late
+      if (iso === "2026-12-03") continue; // V04 went out on a Thursday
       expect(["lunes", "miércoles", "viernes"]).toContain(dia(iso).diaSemana);
     }
     expect(dia("2026-11-26").reel).toBeUndefined();
     expect(dia("2026-11-27").reel?.id).toBe("V01");
     expect(dia("2026-11-30").reel?.id).toBe("V02");
-    expect(dia("2026-12-03").reel?.id).toBe("V05");
+    expect(dia("2026-12-03").reel?.id).toBe("V04");
     expect(dia("2026-12-04").reel?.id).toBe("V03");
-    expect(dia("2026-12-07").reel?.id).toBe("V04");
+    expect(dia("2026-12-07").reel?.id).toBe("V07");
+    expect(dia("2026-12-09").reel?.id).toBe("V05");
   });
 
   it("keeps the weekly roles: A on Monday, B on Friday", () => {
@@ -45,14 +46,14 @@ describe("calendario de contenido", () => {
     const secuencia = sabado.historias.find((h) => h.clase === "secuencia");
     expect(secuencia?.reel?.id).toBe("V01");
     expect(secuencia?.detalle).toContain("Viernes, 21:30");
-    expect(dia("2026-12-04").historias.find((h) => h.clase === "secuencia")?.reel?.id).toBe("V05");
+    expect(dia("2026-12-04").historias.find((h) => h.clase === "secuencia")?.reel?.id).toBe("V04");
   });
 
-  it("produces V05 and V03 on Thursday 3/12, and each later reel the day before", () => {
-    expect(dia("2026-12-03").produce?.id).toBe("V05");
+  it("produces V04 and V03 on Thursday 3/12, and each later reel the day before", () => {
+    expect(dia("2026-12-03").produce?.id).toBe("V04");
     expect(dia("2026-12-03").produceTambien?.id).toBe("V03");
     for (const [iso, id] of Object.entries(publica)) {
-      if (iso <= "2026-12-04") continue; // V05 and V03 were produced on 3/12 (above)
+      if (iso <= "2026-12-04") continue; // V04 and V03 were produced on 3/12 (above)
       // Produced one or two days before (never the same day, never earlier).
       const days = Object.entries(produce)
         .filter(([f, p]) => p === id && f < iso)
