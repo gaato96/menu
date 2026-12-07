@@ -70,3 +70,12 @@ el lunes 7/12 y V08 el miércoles 9; la lectura del 21/12 con 11 reels.
 **Por qué cambió:** V01 salió el viernes 27 y V02 el lunes 30. El jueves 3/12 sale V04; V05 (ya
 editado, con el gancho «Depende» no es un precio) pasa al miércoles 9, V07 queda el lunes 7, V08 pasa
 al miércoles 16, V11 al 23 y V12 a después de la lectura. La lectura del 21/12 se hace con 10 reels.
+
+## 2026-12-07 · El viernes 4 no salió nada
+
+**Lo que decía:** V03 el viernes 4/12, V07 el lunes 7, V05 el miércoles 9, V06 el viernes 11, V08 el
+miércoles 16, V09 el viernes 18 y V11 el miércoles 23; la lectura con 10 reels.
+
+**Por qué cambió:** el viernes 4 no se publicó (faltaba grabar V03). V05, que ya estaba editado, sale el
+lunes 7; V07 pasa al miércoles 9, V03 al viernes 11, V06 al 18 y V09 al miércoles 23. V11 pasa a después
+de la lectura, que se hace con 9 reels.

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Idea** | V03 · "Viernes, 21:34. Entra el pedido A-07." (el número de pedido sale de la grabación: en la demo los pedidos se numeran B-0001, B-0002…, así que el gancho no lo nombra) |
-| **Publica** | Hoy, viernes 4/12, a las 16 · historias: sábado 5/12, de 12 a 13 |
+| **Publica** | Viernes 11/12, a las 16 (se grabó y editó el jueves 10) · historias: sábado 12/12, de 12 a 13 |
 | **Serie · rubro** | Viernes 21:30 · Hamburguesería |
 | **Formato** | B · pantalla real: la grabación del local de demostración (carta en el celular, tablero en la tablet), con la hora, el contador y los pasos encima, y voz |
 | **Duración** | 30 a 36 segundos (la voz y los 2,6 s del cierre) |
@@ -32,11 +32,11 @@ grabaciones.
    sin cambiarle nada. **Primero te muestra una muestra de 7 segundos** (`renders/muestra-7s.mp4`) y
    frena: decile si te gusta o qué cambiar, y recién ahí sigue con el reel entero.
 4. **Portada:** el prompt de §5 en Nano Banana, o `portada.jpg` del render.
-5. **Publicar hoy, viernes 4/12, a las 16:** la descripción de §4, el mismo video en Instagram y en
+5. **Publicar el viernes 11/12 a las 16:** la descripción de §4, el mismo video en Instagram y en
    TikTok, y compartirlo en historias. **Música:** sumala desde la app, bajita.
 6. **Comentarios:** los mensajes de §6 a cada uno que comente CARTA, el mismo día. Contestá en la
    primera hora.
-7. **Sábado 5/12, de 12 a 13:** la secuencia de §7.
+7. **Sábado 12/12, de 12 a 13:** la secuencia de §7.
 
 ## El gancho
 
@@ -294,7 +294,7 @@ la carta con IA desde `/admin` (unos 10 minutos con la revisión) y le manda el 
 
 ## 7. La secuencia de historias
 
-**Sábado 5/12, de 12 a 13.** Las tres son del mismo mundo: una hamburguesería de delivery un viernes
+**Sábado 12/12, de 12 a 13.** Las tres son del mismo mundo: una hamburguesería de delivery un viernes
 a la noche, vista desde el lado del que pide y del que despacha (no las mismas tomas que la
 secuencia del reel 01).
 

@@ -13,10 +13,10 @@ y `04-contenido.md` (qué se publica y por qué). Las ideas de cada reel, en
 > lunes 30 vuelve el ritmo de lunes, miércoles y viernes con los mismos papeles: lunes el de
 > alcance (A), miércoles el que rota (C), viernes el de producto (B). Lo de antes, en `10-archivo.md`.
 >
-> **Corrido otra vez el 2026-12-03:** V01 salió el viernes 27 y V02 el lunes 30. El jueves 3/12 sale
-> V04, y sigue V03 el viernes 4, V07 el lunes 7, V05 el miércoles 9 (ya editado), V06 el viernes 11,
-> V10 el lunes 14, V08 el miércoles 16, V09 el viernes 18 y V11 el miércoles 23. V12 pasa a después
-> de la lectura.
+> **Corrido otra vez el 2026-12-07:** salieron V01 (viernes 27), V02 (lunes 30) y V04 (jueves 3/12); el
+> viernes 4 no salió nada. Sigue V05 hoy lunes 7 (ya editado), V07 el miércoles 9, V03 el viernes 11,
+> V10 el lunes 14, V08 el miércoles 16, V06 el viernes 18 y V09 el miércoles 23. V11 y V12 pasan a
+> después de la lectura, que se hace con 9 reels.
 > **Las tablas de semana de abajo quedaron viejas: manda el calendario del panel**
 > (`/interno-64a0f7d0/calendario`).
 

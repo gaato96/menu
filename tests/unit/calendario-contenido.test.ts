@@ -27,18 +27,19 @@ describe("calendario de contenido", () => {
     expect(dia("2026-11-27").reel?.id).toBe("V01");
     expect(dia("2026-11-30").reel?.id).toBe("V02");
     expect(dia("2026-12-03").reel?.id).toBe("V04");
-    expect(dia("2026-12-04").reel?.id).toBe("V03");
-    expect(dia("2026-12-07").reel?.id).toBe("V07");
-    expect(dia("2026-12-09").reel?.id).toBe("V05");
+    expect(dia("2026-12-04").reel).toBeUndefined();
+    expect(dia("2026-12-07").reel?.id).toBe("V05");
+    expect(dia("2026-12-09").reel?.id).toBe("V07");
+    expect(dia("2026-12-11").reel?.id).toBe("V03");
   });
 
   it("keeps the weekly roles: A on Monday, B on Friday", () => {
     for (const [iso, id] of Object.entries(publica)) {
-      if (iso < "2026-12-07" || !["V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10", "V11", "V12"].includes(id)) continue;
+      if (iso < "2026-12-09" || !["V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10", "V11", "V12"].includes(id)) continue;
       if (dia(iso).diaSemana === "lunes") expect(reels[id].formato).toBe("A");
       if (dia(iso).diaSemana === "viernes") expect(reels[id].formato).toBe("B");
     }
-    expect(new Set(Object.values(publica)).size).toBe(13);
+    expect(new Set(Object.values(publica)).size).toBe(12);
   });
 
   it("puts yesterday's story sequence the day after each reel", () => {
@@ -47,13 +48,15 @@ describe("calendario de contenido", () => {
     expect(secuencia?.reel?.id).toBe("V01");
     expect(secuencia?.detalle).toContain("Viernes, 21:30");
     expect(dia("2026-12-04").historias.find((h) => h.clase === "secuencia")?.reel?.id).toBe("V04");
+    expect(dia("2026-12-08").historias.find((h) => h.clase === "secuencia")?.reel?.id).toBe("V05");
   });
 
-  it("produces V04 and V03 on Thursday 3/12, and each later reel the day before", () => {
-    expect(dia("2026-12-03").produce?.id).toBe("V04");
-    expect(dia("2026-12-03").produceTambien?.id).toBe("V03");
+  it("produces each reel from 9/12 the day before (V05 was already edited)", () => {
+    expect(dia("2026-12-07").produce?.id).toBe("V05");
+    expect(dia("2026-12-08").produce?.id).toBe("V07");
+    expect(dia("2026-12-10").produce?.id).toBe("V03");
     for (const [iso, id] of Object.entries(publica)) {
-      if (iso <= "2026-12-04") continue; // V04 and V03 were produced on 3/12 (above)
+      if (iso <= "2026-12-07") continue; // up to V05, produced or edited on the day
       // Produced one or two days before (never the same day, never earlier).
       const days = Object.entries(produce)
         .filter(([f, p]) => p === id && f < iso)
@@ -82,10 +85,10 @@ describe("calendario de contenido", () => {
   });
 
   it("renders on the server with today selected", () => {
-    const html = renderToString(createElement(CalendarioContenido, { dias, hoy: "2026-12-03" }));
+    const html = renderToString(createElement(CalendarioContenido, { dias, hoy: "2026-12-07" }));
     expect(html).toContain("Calendario de contenido");
-    expect(html).toContain("jueves 3 de diciembre");
+    expect(html).toContain("lunes 7 de diciembre");
     expect(html).toContain("Producir hoy (sale hoy a las 16)");
-    expect(html).toContain("Producir también (sale mañana)");
+    expect(renderToString(createElement(CalendarioContenido, { dias, hoy: "2026-12-08" }))).toContain("Producir hoy (sale mañana)");
   });
 });
