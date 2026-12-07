@@ -79,3 +79,15 @@ miércoles 16, V09 el viernes 18 y V11 el miércoles 23; la lectura con 10 reels
 **Por qué cambió:** el viernes 4 no se publicó (faltaba grabar V03). V05, que ya estaba editado, sale el
 lunes 7; V07 pasa al miércoles 9, V03 al viernes 11, V06 al 18 y V09 al miércoles 23. V11 pasa a después
 de la lectura, que se hace con 9 reels.
+
+## 2026-12-07 · El corto de texto se pausa
+
+**Lo que decía:** un corto de texto (C, de 7 a 10 s, sin voz, el consejo en la descripción) cada
+miércoles de las semanas 1 a 4, para probarlo cuatro veces y decidir en la lectura del 21/12.
+
+**Por qué cambió:** Gastón lo decidió antes de la lectura. Con 21 seguidores, V02 (9 s) hizo 78 vistas
+contra 1.676 de V01 y 514 de V04, las dos historias animadas de unos 55 s. Es un reel por formato y en
+días distintos, así que no es una prueba completa, pero la diferencia es grande. Además, lo útil del C
+está en la descripción, que casi nadie lee, y el pedido de comentar rinde poco en una cuenta chica.
+V05 salió igual porque ya estaba programado. V08 y V11 quedan en pausa, y el miércoles pasa a ser
+historia animada (el 16, V14) o "Tu carta de Instagram".

@@ -15,8 +15,9 @@ y `04-contenido.md` (qué se publica y por qué). Las ideas de cada reel, en
 >
 > **Corrido otra vez el 2026-12-07:** salieron V01 (viernes 27), V02 (lunes 30) y V04 (jueves 3/12); el
 > viernes 4 no salió nada. Sigue V05 hoy lunes 7 (ya editado), V07 el miércoles 9, V03 el viernes 11,
-> V10 el lunes 14, V08 el miércoles 16, V06 el viernes 18 y V09 el miércoles 23. V11 y V12 pasan a
-> después de la lectura, que se hace con 9 reels.
+> V10 el lunes 14, V14 el miércoles 16, V06 el viernes 18 y V09 el miércoles 23. V11 y V12 pasan a
+> después de la lectura, que se hace con 9 reels. **El corto de texto se pausa** (ver `10-archivo.md`,
+> 2026-12-07): V08 no sale y el miércoles 16 va V14, una historia animada.
 > **Las tablas de semana de abajo quedaron viejas: manda el calendario del panel**
 > (`/interno-64a0f7d0/calendario`).
 

@@ -31,6 +31,7 @@ describe("calendario de contenido", () => {
     expect(dia("2026-12-07").reel?.id).toBe("V05");
     expect(dia("2026-12-09").reel?.id).toBe("V07");
     expect(dia("2026-12-11").reel?.id).toBe("V03");
+    expect(dia("2026-12-16").reel?.id).toBe("V14");
   });
 
   it("keeps the weekly roles: A on Monday, B on Friday", () => {

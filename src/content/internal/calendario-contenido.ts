@@ -67,6 +67,7 @@ export const reels: Record<string, Reel> = {
   V09: r({ id: "V09", gancho: "Tu carta está en una destacada. Ahí pierde pedidos.", serie: "Tu carta de Instagram", formato: "B", rubro: "Empanadas", palabra: "CARTA", antes: "Una carta armada para el reel (o la de un fundador con permiso)." }),
   V10: r({ id: "V10", gancho: "Sacaron el signo $ de la carta. Gastaron más.", serie: "El dato", formato: "A", rubro: "Amplio", palabra: "CARTA", antes: "Confirmar el estudio de Cornell en dos fuentes." }),
   V11: r({ id: "V11", gancho: "Pediste la carta y te llegaron seis fotos.", serie: "El chat del viernes", formato: "C", rubro: "Pizzería", palabra: "CARTA" }),
+  V14: r({ id: "V14", gancho: "El precio de la foto era de agosto.", serie: "Dos deliverys", formato: "A", rubro: "Rotisería", palabra: "CARTA" }),
   V12: r({ id: "V12", gancho: "Viernes, 22:05. Se terminó la doble.", serie: "Viernes 21:30", formato: "B", rubro: "Hamburguesería", palabra: "CARTA", antes: "Grabar en el local de demostración cómo se marca agotada." }),
   LECTURA: r({ id: "LECTURA", gancho: "El que diga la lectura del 21/12", serie: "Según la lectura", formato: "A", rubro: "—", palabra: "CARTA", antes: "Lo decide la lectura del lunes 21/12: lo que rompió la mediana ocupa dos de los tres lugares." }),
   RESUBIDA: r({ id: "RESUBIDA", gancho: "El reel con más envíos y seguidores, con otro gancho", serie: "Resubida", formato: "A", rubro: "—", palabra: "CARTA", antes: "Elegido en la lectura del 21/12. Un gancho nuevo; el video, el mismo." }),
@@ -80,6 +81,11 @@ export const reels: Record<string, Reel> = {
  * V07 pasa al miércoles 9 y V03 (que necesita grabar el tablero) al viernes 11.
  * V09 sale el miércoles 23 (los miércoles también pueden ser "Tu carta de
  * Instagram"); V11 y V12 pasan a después de la lectura.
+ *
+ * Desde el 2026-12-07 el corto de texto (C) se pausa: con 21 seguidores, V02
+ * (9 s) hizo 78 vistas contra 1.676 de V01 y 514 de V04 (historias animadas de
+ * unos 55 s). V05 sale porque ya estaba programado; el miércoles 16 va V14
+ * (historia animada) en lugar de V08.
  */
 export const publica: Record<string, string> = {
   "2026-11-27": "V01",
@@ -89,7 +95,7 @@ export const publica: Record<string, string> = {
   "2026-12-09": "V07",
   "2026-12-11": "V03",
   "2026-12-14": "V10",
-  "2026-12-16": "V08",
+  "2026-12-16": "V14",
   "2026-12-18": "V06",
   "2026-12-21": "LECTURA",
   "2026-12-23": "V09",
@@ -106,7 +112,7 @@ export const produce: Record<string, string> = {
   "2026-12-08": "V07",
   "2026-12-10": "V03",
   "2026-12-13": "V10",
-  "2026-12-15": "V08",
+  "2026-12-15": "V14",
   "2026-12-17": "V06",
   "2026-12-20": "LECTURA",
   "2026-12-22": "V09",
