@@ -20,7 +20,7 @@ describe("calendario de contenido", () => {
 
   it("records what went out and then keeps Monday, Wednesday and Friday", () => {
     for (const iso of Object.keys(publica)) {
-      if (iso === "2026-12-03") continue; // V04 went out on a Thursday
+      if (iso === "2026-12-03" || iso === "2026-12-12") continue; // V04 on a Thursday, V03 on a Saturday
       expect(["lunes", "miércoles", "viernes"]).toContain(dia(iso).diaSemana);
     }
     expect(dia("2026-11-26").reel).toBeUndefined();
@@ -30,7 +30,8 @@ describe("calendario de contenido", () => {
     expect(dia("2026-12-04").reel).toBeUndefined();
     expect(dia("2026-12-07").reel?.id).toBe("V05");
     expect(dia("2026-12-09").reel?.id).toBe("V07");
-    expect(dia("2026-12-11").reel?.id).toBe("V03");
+    expect(dia("2026-12-11").reel).toBeUndefined();
+    expect(dia("2026-12-12").reel?.id).toBe("V03");
     expect(dia("2026-12-16").reel?.id).toBe("V14");
   });
 
@@ -55,9 +56,9 @@ describe("calendario de contenido", () => {
   it("produces each reel from 9/12 the day before (V05 was already edited)", () => {
     expect(dia("2026-12-07").produce?.id).toBe("V05");
     expect(dia("2026-12-08").produce?.id).toBe("V07");
-    expect(dia("2026-12-10").produce?.id).toBe("V03");
+    expect(dia("2026-12-12").produce?.id).toBe("V03");
     for (const [iso, id] of Object.entries(publica)) {
-      if (iso <= "2026-12-07") continue; // up to V05, produced or edited on the day
+      if (iso <= "2026-12-07" || iso === "2026-12-12") continue; // produced or edited on the day
       // Produced one or two days before (never the same day, never earlier).
       const days = Object.entries(produce)
         .filter(([f, p]) => p === id && f < iso)
