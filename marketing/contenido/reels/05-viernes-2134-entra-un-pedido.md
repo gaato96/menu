@@ -20,14 +20,13 @@ grabación, no uno inventado.
 ## Antes de producir
 
 **La carpeta del reel ya está armada:** `marketing/contenido/reels/produccion/reel-05/`, con el
-molde, los efectos, el logo, el cierre y este paquete (`paquete.md`). Le faltan tu voz y las dos
-grabaciones.
+molde, los efectos, el logo, el cierre, este paquete (`paquete.md`) y **las dos grabaciones, que hizo
+Claude** el 14/12. Solo le falta tu voz.
 
 1. **Voz** (5 min): el bloque de §1 en ElevenLabs. Bajala **dentro de esa carpeta** con el nombre
    `voz.mp3`.
-2. **Grabar** (15 min): lo que dice §2, y guardá los dos videos en `pantallas/` dentro de esa
-   carpeta, con los nombres `p1-carta.mp4` y `p2-tablero.mp4`. Después cancelá los pedidos de
-   prueba.
+2. **Grabaciones:** ya están en `pantallas/` (`p1-carta.mp4` y `p2-tablero.mp4`), con los tiempos
+   reales en `pantallas/tiempos-grabacion.json`. Vos no grabás nada.
 3. **Edición:** abrí una sesión de Claude **en la carpeta `reel-05`** y pegá el prompt de §3 tal cual,
    sin cambiarle nada. **Primero te muestra una muestra de 7 segundos** (`renders/muestra-7s.mp4`) y
    frena: decile si te gusta o qué cambiar, y recién ahí sigue con el reel entero.
@@ -99,48 +98,30 @@ Nadie tuvo que preguntar nada por chat. Si tenés un local, comentá carta y te 
 
 ---
 
-## 2. Qué grabar
+## 2. Qué se grabó
 
-Dos videos, **los dos verticales**, con la grabación de pantalla del propio dispositivo, en modo no
-molestar (sin notificaciones). Lo mejor es grabar los dos a la vez: la tablet graba el tablero
-mientras pedís desde el celular.
+Lo grabó Claude el 14/12/2026 en el local de demostración, con un navegador automático, y quedó en
+`pantallas/`. Los pedidos de prueba se cancelaron y el horario temporal se sacó al terminar.
 
-**Antes de grabar (5 min, en la tablet o en la compu):**
-1. Entrá al panel del local de demostración desde `/admin` → el local → **"Entrar como el local"**.
-2. En Configuración, fijate que la carta tome pedidos ahora: "Local abierto ahora" prendido y el
-   horario de hoy incluyendo esta hora. Si cambiaste el horario, anotá cómo estaba y volvelo a dejar
-   igual al terminar.
-3. **Tres pedidos de prueba de fondo**, desde el celular, para que el tablero no esté vacío:
-   cualquier producto, "Retiro", nombre "Prueba". Cada vez que se abra WhatsApp, volvé atrás sin
-   mandar nada. En el tablero dejá uno en Nuevos, uno en En cocina y uno en Listos.
-4. Abrí el tablero en la tablet, **vertical**. Si el local está abierto se ve en modo noche (Plancha),
-   que es el que queremos.
+**`pantallas/p1-carta.mp4`** · tamaño celular, 1080×2340, 33 s: la carta de
+`vivomenu.com.ar/m/burger-house-tuc` → baja hasta las hamburguesas → **Doble Cheddar** → **A punto**,
+**Panceta** y **Sin tomate** → "Agregar — $ 15.700" → el pedido → **Delivery**, zona **Yerba Buena**
+(+$ 1.500) → nombre "Cliente de prueba", teléfono y "Calle Prueba 123" → **Efectivo** y "¿Con cuánto
+abonás?" **20000** → el resumen con el total **$ 17.200** → "Confirmar pedido". Se corta antes de
+WhatsApp (los primeros cuadros son la carga de la página y los últimos quedan en negro: se recortan).
 
-**`pantallas/p1-carta.mp4`** · celular · unos 40 s, sin apuro:
-1. Empezá a grabar con la carta ya abierta en `vivomenu.com.ar/m/burger-house-tuc`, arriba de todo.
-2. Bajá despacio hasta las hamburguesas y tocá **Doble Cheddar**.
-3. Elegí **A punto**, tildá **Panceta** y **Sin tomate**, y agregala.
-4. Abrí el carrito: **Delivery**, zona **Yerba Buena**, una dirección de prueba ("Calle Prueba 123"),
-   nombre "Prueba" y tu teléfono.
-5. Pago: **Efectivo**, y en **«¿Con cuánto abonás?»** poné **20.000**. Dejá que se vea el total 2
-   segundos.
-6. Tocá el botón para mandar el pedido y **cortá la grabación cuando se abre WhatsApp** (volvé atrás
-   sin mandar el mensaje). WhatsApp no tiene que aparecer en el video.
+**`pantallas/p2-tablero.mp4`** · tamaño tablet, 1080×1440, 68 s: el tablero en modo noche con tres
+pedidos de prueba de fondo (B-0001 en Nuevos, B-0002 en En cocina, B-0003 en Listos) → entra el pedido
+**B-0005** con el aviso grande **"Pedido nuevo"** → "Ver y aceptar" → la comanda con "Recién entra" →
+el detalle (la doble, la panceta, sin tomate, "Paga con $ 20.000 · vuelto $ 2.800") → **Confirmar** →
+**Pasar a cocina** → **Salió** → la tarjeta en Listos con el botón verde **"Avisar que salió"**.
 
-Si algún nombre es distinto en la carta (otro producto, otra zona), usá lo que haya y avisale a la
-sesión de edición: los pasos en pantalla tienen que decir lo que se ve.
+**`pantallas/tiempos-grabacion.json`**: el segundo de cada momento dentro de cada video. Del
+"Confirmar pedido" del celular al botón "Avisar que salió" pasaron **26 segundos reales**: ese es el
+número del contador.
 
-**`pantallas/p2-tablero.mp4`** · tablet, vertical · arrancá a grabar **antes** de mandar el pedido
-del celular:
-1. El tablero con los tres pedidos de fondo, quieto, hasta que entra el nuevo (con "Recién entra").
-2. Tocá la comanda nueva: que se vea el detalle (la doble, la panceta, sin tomate, la dirección,
-   "abona con $20.000") unos 3 segundos, y cerrala.
-3. **Confirmar** → **Pasar a cocina** → **Salió**, con un segundo entre cada toque.
-4. Dejá que se vea la tarjeta en Listos, con el botón verde **"Avisar que salió"**, 3 segundos.
-   **No lo toques** (abriría WhatsApp). Cortá.
-
-**Después:** cancelá los cuatro pedidos de prueba desde el tablero (en cada comanda, "Más opciones" → "Cancelar pedido"),
-y dejá el horario como estaba.
+Los pedidos de fondo muestran el aviso "Sin confirmar por WhatsApp" (la grabación no abrió WhatsApp).
+No hace falta taparlo: es real y el reel no habla de eso.
 
 ---
 
@@ -153,17 +134,17 @@ CONTEXTO
 VivoMenu ordena los pedidos de delivery de los locales de comida, sin comisión por pedido. Este reel muestra el recorrido real de un pedido en el local de demostración: el cliente arma una hamburguesa desde el link en el celular, el pedido entra al tablero de la tablet, se confirma, pasa a cocina, sale con la dirección y el cambio, y aparece el botón para avisarle al cliente que ya salió. La escena es un viernes a las 21:34 (se grabó a la tarde: por eso dice "local de demostración"). Le habla al dueño de un delivery y a cualquiera que pide. Voz rioplatense.
 
 MATERIAL
-Estás en la carpeta del reel (reel-05). Ya tiene todo: index.html (el molde de pantalla real: la grabación a pantalla completa, franja de arriba con la hora, el contador y "Local de demostración", y los pasos numerados abajo), compositions/cierre.html (el cierre fijo: logo, @vivomenu.app y Seguir), assets/fonts/ (con IBM Plex Mono), assets/sfx/, assets/logo-vivomenu.png, guion.txt (el texto de la voz, un párrafo por tramo), paquete.md (el paquete: §1 trae la voz con la tabla de tiempos y lo que se ve en cada tramo, y §2 qué se grabó), mi voz como voz.mp3 y las grabaciones pantallas/p1-carta.mp4 (celular) y pantallas/p2-tablero.mp4 (tablet). Si falta voz.mp3 o alguna de las dos grabaciones, frená y avisame: no las reemplaces con nada.
+Estás en la carpeta del reel (reel-05). Ya tiene todo: index.html (el molde de pantalla real: la grabación a pantalla completa, franja de arriba con la hora, el contador y "Local de demostración", y los pasos numerados abajo), compositions/cierre.html (el cierre fijo: logo, @vivomenu.app y Seguir), assets/fonts/ (con IBM Plex Mono), assets/sfx/, assets/logo-vivomenu.png, guion.txt (el texto de la voz, un párrafo por tramo), paquete.md (el paquete: §1 trae la voz con la tabla de tiempos y lo que se ve en cada tramo, y §2 qué se grabó), mi voz como voz.mp3 las grabaciones pantallas/p1-carta.mp4 (celular) y pantallas/p2-tablero.mp4 (tablet), y pantallas/tiempos-grabacion.json con el segundo de cada momento en cada video. Si falta voz.mp3 o alguna de las dos grabaciones, frená y avisame: no las reemplaces con nada.
 
 PASO 1 — PREPARAR
 1. npx hyperframes transcribe voz.mp3 --model small --language es. Con eso sacás el segundo en que empieza cada tramo de guion.txt.
-2. Mirá las dos grabaciones (snapshots cada 1 s) y anotá en qué segundo de cada una pasa cada cosa de la columna "Qué se ve" de §1 de paquete.md.
+2. Mirá las dos grabaciones (snapshots cada 1 s) y anotá en qué segundo de cada una pasa cada cosa de la columna "Qué se ve" de §1 de paquete.md. tiempos-grabacion.json ya trae el envío del pedido, la entrada al tablero (con el aviso grande "Pedido nuevo", que va en el tramo 4) y el botón "Avisar que salió".
 
 PASO 2 — EL MONTAJE
 - Dos <video> en la pista de la pantalla, uno después del otro: p1-carta.mp4 para los tramos 1 a 3 y p2-tablero.mp4 para los tramos 4 a 8. Con data-media-start y data-playback-rate (de 1 a 1,8: más rápido en lo que no importa, como el scroll o tipear la dirección) hacé que lo que dice la voz se vea justo cuando lo dice. Sin audio de las grabaciones (muted). El cambio de p1 a p2 con un corte con flash de 6 a 8 cuadros.
 - La franja de arriba tapa la barra de estado del celular y de la tablet (la hora real no se tiene que ver).
 - Arriba a la izquierda: «Viernes · 21:34» en IBM Plex Mono ember. Abajo: «Local de demostración».
-- Arriba a la derecha, el contador: el tiempo real que pasó en la grabación desde que el cliente manda el pedido (el corte de p1) hasta que aparece «Avisar que salió» en p2, en mm:ss. Antes de que se mande el pedido, queda en 00:00. Calculalo con los segundos de la grabación, no del reel acelerado. No inventes otro número.
+- Arriba a la derecha, el contador: el tiempo real que pasó en la grabación desde que el cliente manda el pedido (el corte de p1) hasta que aparece «Avisar que salió» en p2, en mm:ss. Antes de que se mande el pedido, queda en 00:00. Son 26 segundos reales (tiempo_real_segundos en tiempos-grabacion.json): el contador llega a 00:26. No inventes otro número.
 - Los pasos numerados abajo (las variables paso1…paso5 del molde; sumá los que falten con el mismo estilo), uno por tramo, cada uno por lo menos 1,5 s y el último 2 s:
   1 «La carta, desde el link»
   2 «Doble Cheddar · panceta · sin tomate»

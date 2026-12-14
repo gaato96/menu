@@ -6,8 +6,9 @@ description: Genera el paquete completo de un reel de VivoMenu para Instagram y 
 # Paquete de reel — VivoMenu (`paquete-reel-vivomenu`)
 
 Generás **un archivo por reel** en `marketing/contenido/reels/NN-slug.md`, con todo listo para
-copiar y pegar. Gastón no escribe nada: genera la voz, la portada y las historias, graba la
-pantalla cuando hace falta, edita con hyperframes, publica y contesta a los que comentan.
+copiar y pegar. Gastón no escribe nada ni graba nada: genera la voz, la portada y las historias, edita con
+hyperframes, publica y contesta a los que comentan. **Las grabaciones de pantalla las hace Claude**
+(Paso 4c).
 
 **Lo que no se olvida nunca:**
 - **El contenido posiciona, no vende.** Le deja algo útil al dueño de un delivery o de un local de
@@ -87,7 +88,7 @@ de archivos ajenos.
    - **"Tu carta de Instagram"** necesita la carta: una armada para el reel o la de un fundador con
      permiso. Si la fila no dice cuál, se arma una carta inventada de su rubro y se dice inventada.
    - **"Viernes 21:30"** necesita la grabación del tablero del local de demostración. El paquete
-     dice exactamente qué grabar (§2); Gastón lo graba.
+     dice qué se grabó (§2) y **Claude lo graba** en el Paso 4c, antes de entregar el paquete.
 3. **Si quedan menos de seis pendientes** en total, agregá seis ideas nuevas al final de "Las
    siguientes", marcadas `propuesta (rutina)`: con el gancho escrito por `referencias/ganchos.md`,
    la mitad del formato A, rotando el rubro, usando el último `marketing/investigacion/radar/` si
@@ -185,12 +186,12 @@ puede saber, en MAYÚSCULAS entre `⟨ ⟩` y explicado arriba del bloque.
 
 **La carpeta del reel ya está armada:** `marketing/contenido/reels/produccion/reel-NN/`, con el
 molde, los efectos, el logo⟨A: , el guion y las palabras clave⟩ y este paquete (`paquete.md`).
-⟨A y B: Solo le falta tu voz. · C: No le falta nada.⟩
+⟨A y B: Solo le falta tu voz. B: las grabaciones ya están en `pantallas/` (las hizo Claude). · C: No le falta nada.⟩
 
 1. ⟨A y B: **Voz:** el bloque de §1 en ElevenLabs. Bajala **dentro de esa carpeta** con el nombre
    `voz.mp3`. · C: no hay voz.⟩
-2. ⟨A: no hay clips: todo es motion graphics. · B: **Grabar:** lo que dice §2, y guardalo en
-   `pantallas/` dentro de esa carpeta con el nombre que dice §2. · C: nada.⟩
+2. ⟨A: no hay clips: todo es motion graphics. · B: **Las grabaciones ya están** en `pantallas/` (§2
+   dice qué se grabó). Vos no grabás nada. · C: nada.⟩
 3. **Edición:** abrí una sesión de Claude **en la carpeta `reel-NN`** y pegá el prompt de §3 tal cual,
    sin cambiarle nada. **Primero te muestra una muestra de 7 segundos** (`renders/muestra-7s.mp4`) y
    frena: decile si te gusta o qué cambiar, y recién ahí sigue con el reel entero.
@@ -236,7 +237,7 @@ cierra; dónde está el número; por qué alguien lo manda, lo guarda o comenta.
 
 ---
 
-## 2. ⟨A: "Las escenas" · B: "Qué grabar" · C: "La escena"⟩
+## 2. ⟨A: "Las escenas" · B: "Qué se grabó" · C: "La escena"⟩
 
 ⟨Ver las reglas de §2 abajo.⟩
 
@@ -347,11 +348,10 @@ El estilo:
 - números y horas en IBM Plex Mono (la letra del ticket), con contador animado;
 - **la comanda de papel con borde dentado** como motivo de marca (`manual-de-marca.md` §4).
 
-**B · pantalla real: "Qué grabar".** Exactamente qué grabar en el local de demostración
-(`vivomenu.com.ar/m/burger-house-tuc` y su panel), en qué dispositivo (celular para el menú, tablet
-para el tablero), con qué pedido de prueba y en qué orden. Cada toma con su nombre de archivo
-(`pantallas/p1-…mp4`). Grabación nativa del celular o la tablet, vertical, sin notificaciones. Si
-un pedido de prueba queda en el tablero, se cancela después.
+**B · pantalla real: "Qué se grabó".** Las tomas del local de demostración
+(`vivomenu.com.ar/m/burger-house-tuc` y su panel) que graba Claude en el Paso 4c: la carta en tamaño
+celular, el tablero en tamaño tablet, con qué pedido de prueba y en qué orden. Cada toma con su
+nombre de archivo (`pantallas/p1-…mp4`). **Gastón no graba desde su celular.**
 
 **C · corto de texto: "La escena".** Una burbuja de WhatsApp genérica (sin el logo ni los colores
 de WhatsApp: globo crema sobre fondo noche) con el mensaje del cliente, la hora en IBM Plex Mono, y
@@ -502,11 +502,34 @@ baje la voz ahí y pegue el prompt:
 3. A: escribí `guion.txt` con el texto de §1, un párrafo por tramo; `subtitulos.txt` con "Los
    subtítulos" de §2 (los mismos párrafos, con `|`, `[ … ]` y `{logo}`); `claves.txt` con las
    palabras clave; y `crema.txt` con los números de los tramos de fondo crema separados por espacios.
-   Borrá `voz-borrador.wav`. B: creá `pantallas/` vacía.
+   Borrá `voz-borrador.wav`. B: creá `pantallas/` y grabá las tomas (Paso 4c).
 4. Copiá el paquete como `paquete.md` y escribí `LEEME.txt` con tres líneas: qué bajar ahí y con qué
    nombre, que la sesión se abre en esa carpeta, y qué queda listo al final.
 5. `produccion/` no va al repo (`marketing/contenido/reels/.gitignore`): la carpeta vive en esta
    computadora. Si el paquete se corrige después, volvé a copiarlo como `paquete.md`.
+
+## Paso 4c — grabar las pantallas (formato B, siempre lo hace Claude)
+
+Gastón no graba desde su celular (2026-12-14). Las tomas de §2 las graba Claude con Playwright (sin
+ventana: no hace falta que Gastón mire ni toque nada), y quedan en `produccion/reel-NN/pantallas/` antes de entregar el paquete. La base es
+`referencias/grabar-pantallas.cjs` (la del reel 05): se copia y se cambian los pasos.
+
+1. **La carta pública** se graba sola: contexto de celular (393×852, escala 3, video 1080×2340).
+2. **El tablero** necesita una sesión del panel. **Claude no escribe ninguna contraseña ni le pide a
+   Gastón que inicie sesión:** con Claude in Chrome, en el Edge de Gastón (ya tiene la sesión de
+   superadmin), va a `/admin` → el local de demostración → «Entrar como el local» → «Copiar el link», y
+   guarda ese link de un solo uso en `link.txt` al lado del script. Así no se cierra la sesión de
+   superadmin de Gastón. Contexto de tablet (768×1024, escala 2, video 1080×1440). Al terminar se
+   borran `link.txt` y `estado.json`.
+3. **Si la carta está cerrada**, el script agrega un horario temporal de hoy (00:01–23:58) y prende
+   "Local abierto ahora"; al terminar los deja como estaban.
+4. **Pedidos de prueba:** tres de fondo (retiro, "Prueba 1/2/3") para que el tablero no esté vacío, y
+   el del reel. WhatsApp se bloquea (la redirección no se abre ni se graba). En el tablero salta el
+   aviso grande "Pedido nuevo": se deja 3 s en cámara y se cierra con "Ver y aceptar". Al terminar se
+   cancelan todos con el motivo "Error al cargar el pedido".
+5. Los videos pasan a mp4 (H.264) con su nombre, y `pantallas/tiempos-grabacion.json` guarda los
+   segundos reales (para el contador del reel).
+6. Claude mira los videos (snapshots) antes de dar el paquete por terminado.
 
 ## Paso 5 — dejarlo registrado
 
@@ -535,5 +558,5 @@ baje la voz ahí y pegue el prompt:
    Si el push falla, queda commiteado y se avisa.
 6. **El mensaje final a Gastón, corto:** qué reel, con el link al archivo y la ruta de su carpeta
    (`produccion/reel-NN/`, donde baja la voz); el gancho elegido, su
-   patrón y su objetivo, y la mejor opción descartada; la palabra y el recurso; qué hay que grabar o
-   generar; qué día salen las historias y con qué pregunta; la próxima idea de la cola.
+   patrón y su objetivo, y la mejor opción descartada; la palabra y el recurso; qué hay que
+   generar (las grabaciones ya están hechas); qué día salen las historias y con qué pregunta; la próxima idea de la cola.
