@@ -91,3 +91,12 @@ días distintos, así que no es una prueba completa, pero la diferencia es grand
 está en la descripción, que casi nadie lee, y el pedido de comentar rinde poco en una cuenta chica.
 V05 salió igual porque ya estaba programado. V08 y V11 quedan en pausa, y el miércoles pasa a ser
 historia animada (el 16, V14) o "Tu carta de Instagram".
+
+## 2026-12-14 · El fin de semana del 12 no salió nada
+
+**Lo que decía:** V03 el viernes 11 (después, el sábado 12) y V10 el lunes 14; la lectura del 21/12 con
+9 reels.
+
+**Por qué cambió:** ni el viernes ni el fin de semana se publicó. V03, que ya tenía paquete, sale el
+lunes 14; V10 pasa a después de la lectura. V14 (miércoles 16), V06 (viernes 18) y V09 (miércoles 23)
+siguen en su fecha. La lectura se hace con 8 reels.

@@ -82,7 +82,8 @@ export const reels: Record<string, Reel> = {
  * V09 sale el miércoles 23 (los miércoles también pueden ser "Tu carta de
  * Instagram"); V11 y V12 pasan a después de la lectura.
  *
- * El viernes 11 no salió V03: sale el sábado 12 (Gastón, ese día).
+ * El fin de semana del 12 y 13 no salió nada: V03 sale el lunes 14 (Gastón, ese
+ * día). V10 pasa a después de la lectura; V14, V06 y V09 siguen en su fecha.
  *
  * Desde el 2026-12-07 el corto de texto (C) se pausa: con 21 seguidores, V02
  * (9 s) hizo 78 vistas contra 1.676 de V01 y 514 de V04 (historias animadas de
@@ -95,8 +96,7 @@ export const publica: Record<string, string> = {
   "2026-12-03": "V04",
   "2026-12-07": "V05",
   "2026-12-09": "V07",
-  "2026-12-12": "V03",
-  "2026-12-14": "V10",
+  "2026-12-14": "V03",
   "2026-12-16": "V14",
   "2026-12-18": "V06",
   "2026-12-21": "LECTURA",
@@ -112,8 +112,7 @@ export const produce: Record<string, string> = {
   "2026-12-03": "V04",
   "2026-12-07": "V05",
   "2026-12-08": "V07",
-  "2026-12-12": "V03",
-  "2026-12-13": "V10",
+  "2026-12-14": "V03",
   "2026-12-15": "V14",
   "2026-12-17": "V06",
   "2026-12-20": "LECTURA",
@@ -131,13 +130,14 @@ export const extras: Record<string, string[]> = {
   "2026-12-04": ["No salió nada: V03 pasa al viernes 11"],
   "2026-12-07": ["V05 ya está editado: solo publicarlo a las 16. La descripción, la portada y las historias, en su paquete (reel 03)"],
   "2026-12-08": ["Feriado: Claude genera el paquete de V07; vos, la voz y la edición"],
-  "2026-12-11": ["V03 no salió: pasa a mañana sábado", "Informe del viernes"],
-  "2026-12-12": ["Grabar la carta en el celular y el tablero en la tablet para V03 (§2 de su paquete, reel 05), editar y publicar; cancelar los pedidos de prueba después"],
-  "2026-12-14": ["Control de los 6 reels (03-dia-por-dia §4)"],
+  "2026-12-11": ["V03 no salió", "Informe del viernes"],
+  "2026-12-12": ["No salió nada el fin de semana: V03 pasa al lunes 14"],
+  "2026-12-14": ["Grabar la carta en el celular y el tablero en la tablet para V03 (§2 de su paquete, reel 05), editar y publicar; cancelar los pedidos de prueba después", "Control de los 6 reels (03-dia-por-dia §4): con V03 son seis"],
+  "2026-12-15": ["Claude genera el paquete de V14; vos, la voz y la edición"],
   "2026-12-17": ["V06: antes de editar, hacer la prueba en el local de demostración y grabarla"],
-  "2026-12-18": ["Informe del viernes · 9 reels afuera (V09 sale el 23)"],
+  "2026-12-18": ["Informe del viernes · 8 reels afuera (V09 sale el 23)"],
   "2026-12-19": ["Claude corre matriz-analiticas sobre @vivomenu.app (dentro del plan gratis de Apify)"],
-  "2026-12-21": ["PRIMERA LECTURA de los 9 reels: tres decisiones y el calendario de enero"],
+  "2026-12-21": ["PRIMERA LECTURA de los 8 reels: tres decisiones y el calendario de enero"],
   "2026-12-24": ["Nochebuena: no se publica"],
   "2026-12-25": ["Navidad: no se publica"],
   "2026-12-31": ["No se publica"],
