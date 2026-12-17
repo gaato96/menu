@@ -20,7 +20,7 @@ describe("calendario de contenido", () => {
 
   it("records what went out and then keeps Monday, Wednesday and Friday", () => {
     for (const iso of Object.keys(publica)) {
-      if (iso === "2026-12-03") continue; // V04 went out on a Thursday
+      if (iso === "2026-12-03" || iso === "2026-12-17") continue; // V04 and V14 went out on a Thursday
       expect(["lunes", "miércoles", "viernes"]).toContain(dia(iso).diaSemana);
     }
     expect(dia("2026-11-26").reel).toBeUndefined();
@@ -33,7 +33,8 @@ describe("calendario de contenido", () => {
     expect(dia("2026-12-11").reel).toBeUndefined();
     expect(dia("2026-12-12").reel).toBeUndefined();
     expect(dia("2026-12-14").reel?.id).toBe("V03");
-    expect(dia("2026-12-16").reel?.id).toBe("V14");
+    expect(dia("2026-12-16").reel).toBeUndefined();
+    expect(dia("2026-12-17").reel?.id).toBe("V14");
   });
 
   it("keeps the weekly roles: A on Monday, B on Friday", () => {

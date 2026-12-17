@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Idea** | V14 · "El precio de la foto era de agosto." (esa frase quedó como regancho: el gancho nuevo le habla al que pide) |
-| **Publica** | Hoy, miércoles 16/12, a las 16 (si la edición no llega, antes de las 21) · historias: jueves 17/12, de 12 a 13 |
+| **Publica** | Hoy, jueves 17/12, a las 16 (el miércoles 16 no salió; si la edición no llega, antes de las 21) · historias: viernes 18/12, de 12 a 13 |
 | **Serie · rubro** | Dos deliverys · Rotisería |
 | **Formato** | A · historia animada: motion graphics 2D con tres fondos (noche, crema, verde), efectos de sonido y voz en off |
 | **Duración** | 60 a 66 segundos (la voz y los 2,6 s del cierre) |
@@ -33,12 +33,12 @@ molde, los efectos, el logo, el guion, los subtítulos, las palabras clave y est
    sin cambiarle nada. **Primero te muestra una muestra de 7 segundos** (`renders/muestra-7s.mp4`) y
    frena: decile si te gusta o qué cambiar, y recién ahí sigue con el reel entero.
 4. **Portada:** el prompt de §5 en Nano Banana, o `portada.jpg` del render.
-5. **Publicar hoy, miércoles 16/12, a las 16** (o apenas esté, antes de las 21): la descripción de §4,
+5. **Publicar hoy, jueves 17/12, a las 16** (o apenas esté, antes de las 21): la descripción de §4,
    el mismo video en Instagram y en TikTok, y compartirlo en historias. **Música:** sumala desde la
    app, bajita (el video ya trae los efectos).
 6. **Comentarios:** los mensajes de §6 a cada uno que comente CARTA, el mismo día. Contestá en la
    primera hora.
-7. **Jueves 17/12, de 12 a 13:** la secuencia de §7.
+7. **Viernes 18/12, de 12 a 13:** la secuencia de §7.
 
 ## El gancho
 
@@ -421,7 +421,7 @@ la carta con IA desde `/admin` (unos 10 minutos con la revisión) y le manda el 
 
 ## 7. La secuencia de historias
 
-**Jueves 17/12, de 12 a 13.** Las tres son del mismo mundo: una rotisería de barrio un domingo al
+**Viernes 18/12, de 12 a 13.** Las tres son del mismo mundo: una rotisería de barrio un domingo al
 mediodía, con el espiedo, el mostrador y la gente esperando. Es la primera secuencia de día: luz de
 sol que entra por la puerta, con las sombras cálidas de siempre.
 

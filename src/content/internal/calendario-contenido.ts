@@ -88,7 +88,8 @@ export const reels: Record<string, Reel> = {
  * Desde el 2026-12-07 el corto de texto (C) se pausa: con 21 seguidores, V02
  * (9 s) hizo 78 vistas contra 1.676 de V01 y 514 de V04 (historias animadas de
  * unos 55 s). V05 sale porque ya estaba programado; el miércoles 16 va V14
- * (historia animada) en lugar de V08.
+ * (historia animada) en lugar de V08. El miércoles 16 no salió: V14 sale el
+ * jueves 17 y V06 sigue el viernes 18.
  */
 export const publica: Record<string, string> = {
   "2026-11-27": "V01",
@@ -97,7 +98,7 @@ export const publica: Record<string, string> = {
   "2026-12-07": "V05",
   "2026-12-09": "V07",
   "2026-12-14": "V03",
-  "2026-12-16": "V14",
+  "2026-12-17": "V14",
   "2026-12-18": "V06",
   "2026-12-21": "LECTURA",
   "2026-12-23": "V09",
@@ -134,6 +135,7 @@ export const extras: Record<string, string[]> = {
   "2026-12-12": ["No salió nada el fin de semana: V03 pasa al lunes 14"],
   "2026-12-14": ["Grabar la carta en el celular y el tablero en la tablet para V03 (§2 de su paquete, reel 05), editar y publicar; cancelar los pedidos de prueba después", "Control de los 6 reels (03-dia-por-dia §4): con V03 son seis"],
   "2026-12-15": ["Claude genera el paquete de V14; vos, la voz y la edición"],
+  "2026-12-16": ["V14 no salió: pasa al jueves 17"],
   "2026-12-17": ["V06: antes de editar, hacer la prueba en el local de demostración y grabarla"],
   "2026-12-18": ["Informe del viernes · 8 reels afuera (V09 sale el 23)"],
   "2026-12-19": ["Claude corre matriz-analiticas sobre @vivomenu.app (dentro del plan gratis de Apify)"],
